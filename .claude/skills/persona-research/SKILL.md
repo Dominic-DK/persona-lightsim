@@ -1,99 +1,84 @@
 ---
 name: persona-research
-description: Orchestrator for market and use-case analysis of any product/service against the Nemotron-Personas 10-country dataset (data/nemotron-personas-*). Use this skill whenever the user asks for persona analysis, "sample N personas and derive use cases", "map product X onto users in each country", "willingness to pay by market", "quantify target segments", or follow-ups ("rerun", "redo Korea only", "update with a new brief", "add a country"). This is a lightweight track that runs on agent fan-out alone — no web app or simulation infrastructure required.
+description: Decision- and hypothesis-driven synthetic user research orchestrator v2 on NVIDIA Nemotron-Personas datasets (bring-your-own full 26-column datasets or the 63MB lite pack). Coordinates the full Research Ladder — Mode 1 country screening / quota survey, Mode 2 isolated 1:1 in-depth interviews (IDI), and Mode 3 4-8 person focus groups (FGI) — with deterministic 6-gate anti-trap auditing, local SQLite knowledge packs, and an offline interactive board. Use for persona research design, cross-market analysis, willingness-to-pay reading, segment quantification, or hypothesis testing.
 ---
 
-# Persona Research Orchestrator
+# Unified Persona Research Orchestrator v2 (persona-research)
 
-**Execution mode: hybrid** — sampling & brief (deterministic script + subagent) → country analysis (parallel subagent fan-out; cross-country analyses are deliberately blind and independent, so no inter-agent communication is needed) → synthesis (lead) → verification (QA subagent). Run agent calls on the strongest model available.
+- **Data home:** `data/nemotron-personas-*` at the repository root (override with `NEMOTRON_PERSONAS_BASE` to point at your own downloaded NVIDIA Nemotron-Personas datasets)
+- **Python runner:** `data/.venv-personas/bin/python` or `uv run --with pyarrow python3`
+- **Workspace & outputs:** `_workspace/` and `docs/research/` are always relative to the current working directory (CWD).
 
-## Data flow
+## Research Ladder (The Question Determines the Mode)
 
-File-based + return-value-based. Workspace: `_workspace/persona-research/`
+Every study starts with **"Decision to make -> Pre-sealed hypotheses (with falsification lines) -> Stakeholder map"**, then selects or chains the modes that fit the question:
+
+| Mode | When to use | Skill / Tools |
+|---|---|---|
+| **Mode 0 (Mandatory gate)** | Decision question, hypotheses (`H1..Hn`) with `falsify_if`, stakeholder map (explicitly separating real-research-only groups), non-leading guide lint | `interview_harness.py init-study` + `lint-guide` + `persona-brief-auditor` |
+| **Mode 1A (Country screening)** | Multi-country market comparison, native-language keyword real counts + subgroup splits + close reading of 30+ personas | `persona-country-analysis` + parallel `persona-country-analyst` fan-out |
+| **Mode 1B (Quota survey / LightSim)** | Stratified quota panel closed-question distribution, subgroup divergence alerts (`55+` vs `<55`, etc.), 2-pass mean-field opinion re-injection | `persona-lightsim` + `persona-batch-judge` + `aggregate_judgments.py` v2 |
+| **Mode 2 (1:1 In-Depth Interviews — IDI)** | Why users get stuck, confusing terms, two-sides stakeholder triangulation, live follow-up probing | `persona-idi` + `persona-idi-interviewer` + `persona-respondent` |
+| **Mode 3 (4-8 Person Focus Group — FGI)** | Emergent fault lines, pushback, trade-offs, minimum consensus conditions, and pre/post stance shifts | `persona-fgi` + `persona-fgi-moderator` |
+
+## Unified Workspace Contract
 
 ```
-_workspace/persona-research/
-├── brief.md                  # product reality brief (audited)
-├── personas/{country}.jsonl  # samples
-├── reports/{country}.md      # country reports (lead saves analyst return values)
-└── critic.md                 # QA findings
+_workspace/persona-study-{product-slug}/
+├── decision.json / hypotheses.json / stakeholders.json / guide.json / fact_check.json
+├── brief.md                              # Audited factual brief
+├── personas/{study}.jsonl (+ sample_manifest.json)
+├── reports/{country}.md                  # When Mode 1A is used
+├── judgments/ + aggregate/               # When Mode 1B is used
+├── idi/packets/ + idi/transcripts/       # When Mode 2 is used
+├── fgi/sessions/ + fgi/transcripts/      # When Mode 3 is used
+├── audit/audit_report.json / .md         # 6-gate anti-trap audit
+├── cards.json + persona_pack.sqlite3     # Reusable local SQLite knowledge pack
+└── research_board.html                   # Offline interactive research command board
 ```
 
-Only the final deliverable goes to `docs/research/persona-{product}-{YYYY-MM}.md`. Keep `_workspace/` as the audit trail.
+## Phase 0: Lock Decision, Hypotheses, and Stakeholders (Never Skip)
 
-## Phase 0: Context check
+1. Write the **Decision** in one concrete sentence (not "what are we curious about", but "what decision changes based on this result").
+2. For each hypothesis `H1..Hn`, lock: (a) target group, (b) closed question ("how many") + open question ("why/how"), and (c) **pre-sealed falsification condition (`falsify_if`)**.
+3. In `stakeholders.json`, separate synthetic-eligible segments from **groups that require real-world research** (e.g., external platform policy teams, auditors, ultra-rare niche specialists).
+4. Run `interview_harness.py lint-guide` to pass all 4 guide rules: recent concrete experience opener, solution presented last alongside 2-3 alternatives, zero leading phrasing, and explicit `falsify_if` on every hypothesis.
 
-1. Check whether `_workspace/persona-research/` exists:
-   - Exists + partial-change request ("redo Korea only", "refresh the brief") → **partial rerun**: re-invoke only the affected stage's agents, reuse everything else
-   - Exists + new product / new sample request → move the old workspace to `_workspace/persona-research_prev/`, then **fresh run**
-   - Missing → **initial run**
-2. Confirm the target product — get the repo/docs path for the brief from the user's request. If absent, ask this one question only.
-3. Confirm the analysis axis — default is "use cases + willingness to pay". If the request is a specific question (feature priority, pricing experiment, positioning), state that axis in the analyst prompts.
+## Phase 1: Factual Brief Audit
 
-## Phase 1: Brief (generate-then-verify pattern)
+Draft `brief.md` from actual product code or policy documents and audit it with `persona-brief-auditor`. Strip unverified claims or tag them `[Assumption]`.
 
-1. The lead drafts the brief from the product repo/docs — features / pricing / known real-world weaknesses, 1–2 pages
-2. Audit with the `persona-brief-auditor` agent — sentences without code-level evidence are removed or marked "assumption"
-3. Save the audited brief to `_workspace/persona-research/brief.md`
-
-Brief quality is the ceiling on the whole analysis. Do not skip this phase.
-
-## Phase 2: Sampling (deterministic)
+## Phase 2: Deterministic Sampling (`sample_personas.py` v2)
 
 ```bash
-data/.venv-personas/bin/python .claude/skills/persona-research/scripts/sample_personas.py \
-  --n 1000 --seed 42 --out _workspace/persona-research/personas [--countries korea,japan,...]
+SAMPLER=.claude/skills/persona-research/scripts/sample_personas.py
+# Quota-stratified + full 26-column untrimmed sampling (recommended with NVIDIA originals)
+uv run --with pyarrow python3 "$SAMPLER" \
+  --quota-spec _workspace/persona-study-<id>/quota.json --seed 42 --full \
+  --out _workspace/persona-study-<id>/personas
+
+# Uniform multi-country sampling (works identically on lite pack or full NVIDIA datasets)
+uv run --with pyarrow python3 "$SAMPLER" \
+  --n 1000 --seed 42 --out _workspace/persona-study-<id>/personas
 ```
+Any quota segment with `shortfall > 0` in `sample_manifest.json` is automatically flagged as "insufficient synthetic pool -> supplement with real-world research".
 
-- If the data is missing, first run: `python3 scripts/setup_data.py` (downloads the lite pack and sets up the venv)
-- If the venv is missing: `python3 -m venv data/.venv-personas && data/.venv-personas/bin/pip install pyarrow` (or ad hoc: `uv run --with pyarrow python3 ...`)
-- Running with bare `python3` dies on missing pyarrow — the script exits with both alternatives printed.
-- Samples are reproducible unless you change the seed. On reruns, reusing existing samples is the default.
-- At small N (<100), rounding allocation can leave a country a few personas short (normal). At N=1000 expect 996–1000.
-- Data location defaults to `data/`; override with the `NEMOTRON_PERSONAS_BASE` env var (works with both the lite pack and the full data).
+## Phase 3: Execute Selected Modes (Survey -> IDI / FGI Deepening Recommended)
 
-## Phase 3: Country analysis fan-out
+- **Single-country deep study:** Mode 1B (`persona-lightsim` quota survey) -> inspect subgroup divergences & counter-examples -> Mode 2 (`persona-idi` 6-10 isolated interviews + two-sides triangulation) -> optionally Mode 3 (`persona-fgi` 1-2 sessions).
+- **Cross-market scan:** Mode 1A (`persona-country-analyst` parallel blind fan-out per country) -> deepen top 1-2 target markets with Mode 2 (`persona-idi`).
 
-Spawn one `persona-country-analyst` per country, **all in a single message**. Each prompt includes:
-- Follow the agent definition (`.claude/agents/persona-country-analyst.md`) and the `persona-country-analysis` skill
-- Two inputs: `brief.md` + `personas/{country}.jsonl` (absolute paths)
-- The analysis axis (fixed in Phase 0)
-- Return: the 7-section report text
+## Phase 4: Public Fact-Check + 6-Gate Audit + Adversarial Critic
 
-The lead saves each return value to `reports/{country}.md`.
+1. Verify external factual claims raised by synthetic respondents against public sources in `fact_check.json` (`verified | partial | unverifiable | contradicted`).
+2. Run `interview_harness.py audit` to enforce all 6 deterministic gates (UUID grounding, verbatim quote grounding, subgroup divergence, model convergence, survey-vs-qualitative gap, epistemic/fact-check).
+3. Have `persona-synthesis-critic` adversarially audit the synthesis draft and 6-gate report before finalizing.
 
-## Phase 4: Cross-market synthesis (lead)
+## Phase 5: Decision Delta + Real-World Validation Plan + Board & Pack
 
-Read all 10 reports closely, then:
-1. **3–5 cross-market findings** — patterns recurring across countries; state the number of supporting countries for each
-2. **Action implications** — for marketing / product / pricing, each at immediately actionable level
-3. Preserve every country report verbatim as an appendix
-4. State data source, sampling method, and limitations ("directional hypotheses, validate with experiments") at the top of the document
-
-## Phase 5: Verification (QA)
-
-Hand the synthesis draft + country reports + sample paths to the `persona-synthesis-critic` agent for adversarial recheck. Apply REFUTED findings; note unresolved items as limitations. After passing, save the final document to `docs/research/` and report a summary to the user.
-
-## Phase 6 (optional): Lightweight simulation → card distillation → pack loading
-
-If the request goes beyond analysis — "judge personas' reactions to the product", "opinion re-injection 2-pass", "distill segment cards", "load a local pack" — continue with the `persona-lightsim` skill. That track consumes this skill's sample and brief artifacts directly (agents: `persona-batch-judge`, `persona-distiller`).
-
-## Error handling
-
-| Situation | Handling |
-|---|---|
-| One country analyst fails | Retry once → on second failure, proceed without that country and note the omission in the synthesis |
-| Sample file missing | Rerun Phase 2 (samples are always regenerable) |
-| Request for a country not on disk | Suggest `python3 scripts/setup_data.py --countries <country>`, confirm with the user |
-| Brief cannot be audited (no repo access) | Stop and ask the user to confirm product facts — never fan out with an unaudited brief |
-| Critic vs analyst verdict conflict | Keep both positions side by side with sources; do not delete |
-
-## Test scenarios
-
-1. **Happy path**: "Map product X onto 10-country personas and analyze use cases" → Phases 0–5, producing `docs/research/persona-X-YYYY-MM.md`
-2. **Partial rerun**: "Redo only the Korea report from a learning-tool angle" → Phase 0 detects partial rerun → respawn only the Korea analyst → update only Korea-related sentences in the synthesis → partial critic recheck
-3. **Error path**: Brazil analyst fails twice → synthesize from 9 countries, note "Brazil omitted" up front
-
-## Cost/time expectations
-
-Measured (original harness): a full 10-country parallel analysis fits in one session, ~30 minutes. No extra infrastructure — this skill uses only the data directory and agents.
+The final report (`docs/research/persona-{product}-{YYYY-MM}.md`) and `research_board.html` must always include:
+1. Top fixed banner: **"Synthetic Responses · Pre-Validation Hypotheses (Agreement is not fidelity)"**
+2. **Per-hypothesis signal summary** (`SUPPORT_SIGNAL | CONDITIONAL_SIGNAL | COUNTER_SIGNAL` — never state as proven fact)
+3. **Decision Delta:** pre-study default decision -> post-study candidate decision (pre-validation)
+4. **What synthetic research gave us vs. what it cannot tell us**
+5. **5-6 concrete real-world user validation actions** before committing to the decision (who, how, linked hypothesis)

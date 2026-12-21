@@ -1,155 +1,212 @@
-# persona-lightsim
+# persona-lightsim (v2)
 
 [English](README.md) | **한국어** | [日本語](README.ja.md) | [中文](README.zh.md)
 
-[Claude Code](https://claude.com/claude-code)용 경량 페르소나 시장조사·시뮬레이션 하네스. 임의 제품을 **10개국 합성 인구**(NVIDIA [Nemotron-Personas](https://huggingface.co/nvidia))에 대입해 유즈케이스 분석, 지불 의사 판독, 배치 판정 반응 시뮬레이션, 재사용 가능한 페르소나 카드를 산출한다 — **웹앱도, 시뮬레이션 서버도 없이, 데이터 63MB로.**
+NVIDIA [Nemotron-Personas](https://huggingface.co/nvidia) 데이터셋 위에서 동작하는 **결정·가설 기반 합성 사용자 조사 하네스**입니다. 각자 다운로드한 네모트론 원본 데이터셋(26컬럼 전체)을 그대로 연결하거나, 63MB 라이트 팩으로 1분 만에 시작해 **할당 설문 시뮬레이션, 1:1 격리 심층 인터뷰(IDI), 4-8인 표적 집단 면접(FGI), 6-게이트 함정 감사, 100% 로컬 SQLite 지식 팩, 오프라인 인터랙티브 리서치 보드**까지 한 번에 실행할 수 있습니다.
 
-## AI한테 시키기
+웹앱도, 시뮬레이션 서버도, 특정 유료 구독 모델 하드코딩도 없습니다. **Claude Code, Codex, Antigravity** 같은 코딩 에이전트 어디서나 바로 쓸 수 있고, **LM Studio · `llama-server` · Ollama** 같은 로컬 무료 LLM으로도 돌릴 수 있습니다.
 
-Claude Code(또는 아무 코딩 에이전트)에 이대로 붙여넣으면 된다:
+## v2에서 달라진 점
+
+v1이 무거운 SNS 시뮬레이션 없이 경량 배치 스크리닝을 가능하게 했다면, v2는 합성 리서치의 4대 함정(유도 질문, 평균 착시, UUID 날조·빈칸 채우기, 모델 수렴)을 기계적으로 차단하는 **4-Mode Research Ladder**로 전면 업그레이드되었습니다.
+
+| 항목 | v1 | v2 |
+|---|---|---|
+| 출발점 | `brief.md` 던지고 "쓸래/살래?" 판정 | **내려야 할 결정 + 사전 봉인 가설(`falsify_if`) + 비유도 가이드 린트** 먼저 잠금 |
+| 표본 추출 | 전체 무작위, 15컬럼 트림 | **할당 층화(`--quota-spec`) + `--full` 26컬럼 무손실** + 실물 `uuid` 고정 |
+| 정성 조사 | 설문·스크리닝만 지원 | 신규 **`persona-idi`**(1:1 격리 심층 + 라이브 대화) 및 **`persona-fgi`**(4-8인 과잉동조 차단 토론) |
+| 집계 분석 | 전체 평균 중심 | **서브그룹 교차표**(`<35`/`35-54`/`55+`, 성별, 권역, 할당) + 심슨 역설 분기 자동 경보 |
+| 품질 검증 | 사후 크리틱 리뷰 중심 | **결정론 6-게이트 감사**(UUID·인용·분포·수렴·설문-정성 괴리·팩트체크) + **오프라인 HTML 보드** |
+| 런타임·팩 | `model: opus` 고정 | **`model: inherit`**(구독 중립) + **로컬 LLM 런너**(`LM Studio`/`llama-server`/`Ollama`) + **100% 로컬 SQLite 팩**(8종 질의) |
+
+## 빠른 시작: 네모트론 데이터 준비
+
+네모트론 원본(26컬럼 무손실)은 가족 형태, 주거 형태, 여행·음식·취미·직업·문화 배경과 실물 `uuid`까지 모두 들어 있으므로, **각자 필요한 국가의 NVIDIA 원본을 내려받아 연결하는 방식을 권장**합니다.
+
+### 방법 A — 각자 받은 NVIDIA Nemotron-Personas 원본 연결 (권장 · 26컬럼 풀 기능)
+
+```bash
+git clone https://github.com/Dominic-DK/persona-lightsim && cd persona-lightsim
+
+# 1) 허깅페이스에서 필요한 국가의 NVIDIA 공식 데이터셋 다운로드
+#    (한국: nvidia/Nemotron-Personas-Korea, 그 외 미국·일본·프랑스·인도·브라질·싱가포르·벨기에·베트남·엘살바도르)
+hf download nvidia/Nemotron-Personas-Korea --repo-type dataset --local-dir data/nemotron-personas-korea
+
+#    이미 다른 폴더에 받아두셨다면 환경변수로 부모 디렉토리만 지정하면 됩니다:
+#    export NEMOTRON_PERSONAS_BASE=/path/to/your-nemotron-datasets
+#    (폴더명 대소문자 구분 없음, 루트 직하 parquet 및 HuggingFace data/ 하위 폴더 모두 자동 인식)
+
+# 2) 라이트 팩 다운로드 없이 pyarrow 가상환경만 구성 (uv 사용 시 생략 가능)
+python3 scripts/setup_data.py --venv-only
+
+# 3) 스킬·에이전트 문서를 한국어로 전환 (기본값은 영어)
+python3 scripts/set_language.py ko
+```
+
+### 방법 B — 63MB 10개국 라이트 팩으로 1분 만에 맛보기
+
+수 GB 원본을 받기 전에 먼저 파이프라인을 체험해 보고 싶다면 기존 라이트 팩으로 바로 시작할 수 있습니다.
+
+```bash
+git clone https://github.com/Dominic-DK/persona-lightsim && cd persona-lightsim
+python3 scripts/setup_data.py            # 63MB 라이트 팩(10개국 x 1만명, 15컬럼) + pyarrow venv 자동 구성
+python3 scripts/set_language.py ko       # 스킬 문서 한국어 전환
+```
+
+모든 스크립트는 63MB 라이트 팩과 26컬럼 NVIDIA 원본 모두에서 오류 없이 동작합니다(없는 컬럼은 자동 폴백, 단 심층 IDI/FGI와 주거·가족 조건 필터는 26컬럼 원본 권장).
+
+### 코딩 에이전트(Claude Code / Codex / Antigravity)에 바로 시키기
 
 ```
 https://github.com/Dominic-DK/persona-lightsim 셋업해줘:
 1. git clone https://github.com/Dominic-DK/persona-lightsim && cd persona-lightsim
-2. python3 scripts/setup_data.py        # 허깅페이스에서 63MB 라이트 데이터 다운로드 + pyarrow venv 생성
-3. 셋업이 출력하는 스모크 테스트 명령을 실행하고 결과를 보여줘.
-스킬 문서를 한국어로: python3 scripts/set_language.py ko (기본은 영어).
+2. 내가 받아둔 NVIDIA Nemotron-Personas 폴더를 NEMOTRON_PERSONAS_BASE로 연결하고
+   `python3 scripts/setup_data.py --venv-only` 실행(없으면 `python3 scripts/setup_data.py`로 63MB 라이트 팩 다운로드)
+3. `python3 scripts/set_language.py ko` 실행 후 `python3 -m unittest discover -s tests`로 검증하고 결과를 보여줘.
 ```
 
-끝. 레포를 Claude Code로 열고 이렇게 요청하면 된다:
+## 5개 스킬 사용법 (Research Ladder)
 
-- *"제품 X를 10개국 페르소나에 대입해서 유즈케이스랑 지불 의사 분석해줘"* → `persona-research` 스킬 (국가별 분석가 병렬 팬아웃)
-- *"이 브리프로 한국 100명 경량 시뮬 돌리고 팩 만들어줘"* → `persona-lightsim` 스킬 (배치 판정 → mean-field 2차 패스 → 카드 증류 → sqlite 팩)
-
-## 사용법
-
-레포를 Claude Code로 열고 한 문장으로 지시하면 된다. 요청은 슬롯 네 개로 이뤄진다:
-
-> **{제품 — 그리고 코드나 문서가 어디 있는지}** → **{어느 국가}** → **{국가당 몇 명}** → **{진짜 궁금한 질문}**
-
-필수는 제품 하나뿐이다. 국가는 10개국 전체, 표본은 국가당 n=1000, 분석 축은 "유즈케이스 + 지불 의사"가 기본값이다. 비워둔 슬롯은 기본값으로 채우거나 딱 한 번 되묻는다.
-
-### 전체 시장 스캔
-
-[`examples/quest15/`](examples/quest15/)를 만든 그 요청이다:
+레포를 **Claude Code, Codex, Antigravity**로 열고 질문의 성격에 맞는 스킬을 부르거나, 넓은 분포에서 좁은 심층 인터뷰까지 순서대로 연결해 실행합니다.
 
 ```
-Projects/Quest15는 지금 서 있는 자리에서 10~15분짜리 작은 모험 하나를 뽑아주는
-iOS 앱이야. 레포 읽고 실제 코드에서 제품 브리프 만든 다음, 10개국 전체에
-n=1000으로 대입해서 유즈케이스랑 지불 의사 분석해줘.
+Mode 0 (필수 관문)  init-study -> decision.json + hypotheses.json(기각선) + lint-guide
+        │
+        ├── Mode 1A  persona-research / persona-country-analysis   (다국가 시장 스캔, 현지어 실카운트 + 서브그룹 분기)
+        ├── Mode 1B  persona-lightsim                              (할당 설문 + 2-pass 여론 재주입 + 분기 경보)
+        ├── Mode 2   persona-idi                                   (1:1 격리 심층 인터뷰 + 실시간 라이브 대화)
+        └── Mode 3   persona-fgi                                   (4-8인 표적 집단 면접, 블라인드 사전 입장 + 동조 분리)
+        │
+        ▼
+6-게이트 결정론 감사 -> 100% 로컬 SQLite 지식 팩(8종 질의) -> 오프라인 research_board.html
 ```
 
-하네스는 코드베이스에서 브리프를 초안하고, `persona-brief-auditor`가 코드 근거 없는 문장을 걷어내고, 국가당 약 1,000명을 표집하고, 국가 분석가 10명을 서로 안 보이게 병렬로 돌리고, 교차 종합한 뒤, 최종 문서를 쓰기 전에 적대 크리틱에 넘긴다. 처음부터 끝까지 대략 30분.
-
-### 국가를 좁히고 질문을 벼리기
+### 1. 결정·가설 기반 통합 리서치 (`persona-research`)
 
 ```
-TripRoll 브리프로 한국·일본·베트남만, 각 1000명씩 돌려줘. 일반적인 유즈케이스는
-됐고, 여행당 9,900원 단건 과금이 월 구독보다 잘 먹히는지를 세 시장 각각에서
-판정해줘.
+../my-app 레포를 읽고 제품 브리프를 감사해줘. 우리가 내려야 할 결정은
+"한국 출시 과금을 여행당 9,900원 단건으로 갈지, 월 4,900원 구독으로 갈지"야.
+persona-research로 결정·가설(기각선 포함) 잠그고 가이드 린트 통과한 뒤,
+한국 할당 표본 60명(--full) 뽑아서 설문 돌리고, 의견 갈리는 6명은 1:1 IDI까지
+심화해서 6-게이트 감사랑 research_board.html 만들어줘.
 ```
 
-축을 지정하면 모든 분석가가 그 축을 기준으로 표본을 뒤진다. 잘 먹히는 축: 가격 구조 비교, 기능 우선순위, 포지셔닝·메시지, 이탈 위험, 특정 세그먼트의 실제 크기.
-
-### 세그먼트에 집중
+### 2. 할당 설문 · 경량 2-pass 시뮬레이션 (`persona-lightsim`)
 
 ```
-같은 TripRoll 브리프로 한국 + 싱가포르, n=1000. 여럿이 같이 여행하는 사람들 —
-친구·커플·대가족 — 에 초점 맞춰줘. 결론 내리기 전에 그 세그먼트가 각 표본에서
-실제로 몇 %인지부터 세고.
+이 브리프로 한국 연령대별(<35, 35-54, 55+) 할당 100명 persona-lightsim 돌려줘.
+1차 배치 판정 후 서브그룹 분기 경보 확인하고, 중립 여론 재주입 2차 패스,
+세그먼트 카드 증류, 로컬 SQLite 팩 빌드, 6-게이트 감사까지 한 번에 실행해줘.
 ```
 
-### 경량 시뮬레이션과 재사용 팩
+100명 기준 패스당 4회 호출(1회=25명)로 끝나며, 중간에 결정론 집계 스크립트가 연령·성별·권역·할당 교차표와 20%p 이상(또는 점수 0.8 이상) 분기 경보를 자동으로 산출합니다.
+
+### 3. 1:1 격리 심층 인터뷰 · 라이브 대화 (`persona-idi`)
 
 ```
-감사 끝난 Quest15 브리프로 한국 100명 경량 시뮬 돌려줘: 배치 판정, 여론 재주입
-2차 패스, 세그먼트 카드 증류, sqlite 팩 빌드까지. 1·2차 패스 각각의 수용/지불
-분포 보여줘.
+persona-idi로 26컬럼 한국 페르소나 6명(이용자 3명 + 실무 담당자 3명) 패킷을 뽑아
+양쪽 이해관계자 교차 검증(Two-Sides Triangulation)을 돌려줘.
+최근 경험 회상으로 시작해 5-7턴 꼬리 질문하고, 마지막에만 대안 3종을 비교한 뒤
+원문 인용 정성 코딩과 6-게이트 감사까지 끝내줘.
 ```
 
-100명은 패스당 에이전트 호출 4회(1호출이 25명 판정)라 2패스면 8회, 그 사이에 결정적 집계 한 단계가 들어간다. 산출물은 개인별 수용/지불/반론 판정, 1차 패스 여론 요약을 2차에 재주입한 결과, 표본 원문 인용을 달고 있는 세그먼트 카드, 그리고 질의 가능한 sqlite 팩이다.
+직접 네모트론 페르소나와 **실시간 대화(라이브 IDI)**를 해보고 싶다면 두 가지 방법이 있습니다.
+- **코딩 에이전트 세션에서 바로 대화:** *"idi/packets/IDI-01.md 페르소나로 라이브 IDI 시작하자. persona-respondent 규칙대로 1인칭 구어체로 답하고, 내가 종료하면 녹취 JSON으로 저장해줘."*
+- **터미널에서 로컬 무료 LLM(LM Studio / llama-server / Ollama)으로 직접 대화:**
+```bash
+python3 .claude/skills/persona-lightsim/scripts/interview_harness.py live-idi \
+  --packet _workspace/persona-study-demo/idi/packets/IDI-01.json \
+  --out _workspace/persona-study-demo/idi/transcripts
+```
 
-### 아직 레포가 없을 때
+### 4. 4-8인 표적 집단 면접 (`persona-fgi`)
 
 ```
-코드는 없어, 아직 아이디어 단계야. [뭘 하는 건지, 누구를 위한 건지, 얼마 받을
-건지 구체적 사실 3~4문장.] 이걸로 브리프 만들되 검증 못 하는 건 전부 가정으로
-표시하고, 프랑스랑 벨기에 n=1000으로 유즈케이스랑 가격 돌려줘.
+persona-fgi로 26컬럼 표본에서 연령·직업·지역이 다른 6명 패널을 구성해줘.
+Round 0 블라인드 사전 입장 먼저 고정하고, 소수의견 보호하면서 3라운드 토론한 뒤,
+Round 4 사후 디브리핑에서 진정 논거 변화와 단순 집단 동조를 분리해 6-게이트 감사해줘.
 ```
 
-이 경우 감사자가 대조할 코드가 없으므로 문장을 가정으로 표시하고 분석가들도 가정으로 취급한다. 브리프가 분석 전체의 천장이다 — 흐릿하게 넣으면 흐릿하게 나온다.
+### 5. 다국가 시장 스캔 (`persona-country-analysis`)
 
-### 후속 요청
+```
+감사 완료된 브리프로 한국·일본·미국 각 1,000명씩 persona-country-analysis 돌려줘.
+현지어 키워드 실카운트, 연령·지역 서브그룹 교차, 오탐 정직 보고, 30명 이상 정독,
+적대적 크리틱 재검까지 포함해줘.
+```
 
-두 스킬 모두 기존 `_workspace/`를 감지해 바뀐 부분만 다시 돌린다:
+## 로컬 무료 LLM으로 오프라인 실행하기 (추가 API 비용 0)
 
-- *"한국 리포트만 다시, 이번엔 혼행족 관점으로."*
-- *"기존 런에 인도 추가해줘."*
-- *"브리프 바뀌었어 — 이제 광고 무료 모델이야. 판정만 갱신하고 표본이랑 카드 불변부는 유지해."*
-- *"카드 다시 증류해줘, 카드당 근거 인용 3개 이상으로."*
-- *"팩에서 지불 세그먼트 질의해줘."* — 팩이 답하는 질의는 `payment_segments`, `top_objections`, `card_evidence --card <card_id>`
+OpenAI 호환 로컬 서버(**LM Studio**, **`llama-server`**, **Ollama**)가 켜져 있으면 설문·IDI·라이브 IDI·FGI를 터미널에서 바로 돌릴 수 있습니다.
 
-### "조건"이 실제로 적용되는 방식
+```bash
+HARNESS=.claude/skills/persona-lightsim/scripts/interview_harness.py
+python3 "$HARNESS" detect-local                                                    # 로컬 서버·모델 자동 탐색
+python3 "$HARNESS" run-survey --study-dir <dir> --personas <jsonl> --batch-size 5  # 로컬 배치 설문
+python3 "$HARNESS" run-idi    --packet <dir>/idi/packets/IDI-01.json --out <dir>/idi/transcripts --turns 5
+python3 "$HARNESS" live-idi   --packet <dir>/idi/packets/IDI-01.json --out <dir>/idi/transcripts
+python3 "$HARNESS" run-fgi    --session <dir>/fgi/sessions/FGI-01.json --out <dir>/fgi/transcripts
+```
 
-샘플러가 받는 인자는 `--countries`, `--n`, `--seed`뿐이다 — 인구통계 필터가 없다. 그래서 "30대 여성만", "여럿이 여행하는 사람" 같은 조건은 표집이 아니라 **분석 단계에서** 적용된다: 키워드·인구통계 스크리닝으로 걸러 대표 표본 안에서의 실제 카운트를 리포트가 명시한다. 보통은 이게 원하는 결과다 — 미리 걸러낸 풀 안의 비율이 아니라 인구 안의 비율이니까.
+## 결정론 CLI 도구 & 6-게이트 감사 (LLM 호출 0회)
 
-정말로 하드 필터가 필요하면 명시적으로 요청하면 된다("30~39세만 남기고 분석해줘"). 에이전트가 표본 JSONL을 후처리 필터링한다. 다만 그 리포트의 %는 필터링된 풀 기준이므로 전체 표본 런과 직접 비교할 수 없다.
+표본 추출, 비유도 가이드 린트, 패킷 생성, 서브그룹 집계, 6-게이트 함정 감사, SQLite 지식 팩 적재, 오프라인 HTML 보드 렌더링은 전부 Python 결정론 스크립트로 재현됩니다.
 
-### 디스크에 남는 것
+```bash
+SAMPLER=.claude/skills/persona-research/scripts/sample_personas.py
+HARNESS=.claude/skills/persona-lightsim/scripts/interview_harness.py
+AGG=.claude/skills/persona-lightsim/scripts/aggregate_judgments.py
+PACK=.claude/skills/persona-lightsim/scripts/build_opencrab_pack.py
 
-| 경로 | 내용 |
-|---|---|
-| `_workspace/persona-research/` | 브리프, 국가별 표본, 국가별 리포트, 크리틱 판정 — 감사 추적용 |
-| `docs/research/persona-{제품}-{YYYY-MM}.md` | 최종 교차시장 문서 |
-| `_workspace/persona-lightsim/` | 슬라이스, 1·2차 판정, 집계, `cards.json` |
-| `_workspace/persona-lightsim/persona_pack.sqlite3` | 질의 가능한 팩 (+ `_nodes.json` 익스포트) |
+# 1) 연구 작업공간 초기화 및 질문 가이드·가설 린트
+python3 "$HARNESS" init-study --study-dir _workspace/demo --study-id demo --decision "출시 과금 모델 선택" --owner "PM"
+python3 "$HARNESS" lint-guide --guide _workspace/demo/guide.json --hypotheses _workspace/demo/hypotheses.json
 
-표본은 시드로 재현되므로, 재실행 시 기본적으로 다시 뽑지 않고 기존 표본을 재사용한다.
+# 2) 할당(Quota) 층화 + 26컬럼 무손실 표본 추출
+data/.venv-personas/bin/python "$SAMPLER" --quota-spec _workspace/demo/quota.json --seed 42 --full --out _workspace/demo/personas
 
-## 구성
+# 3) 1:1 IDI 격리 패킷 및 4-8인 FGI 세션 생성
+python3 "$HARNESS" prepare-idi --personas _workspace/demo/personas/demo.jsonl --guide _workspace/demo/guide.json --n 6 --out _workspace/demo/idi/packets
+python3 "$HARNESS" prepare-fgi --personas _workspace/demo/personas/demo.jsonl --guide _workspace/demo/guide.json --size 6 --out _workspace/demo/fgi/sessions
+
+# 4) 서브그룹 분기 경보 + 모델 수렴도 + 가설 신호 결정론 집계
+python3 "$AGG" --judgments _workspace/demo/judgments --pass-name pass1 --personas _workspace/demo/personas/demo.jsonl --hypotheses _workspace/demo/hypotheses.json --out _workspace/demo/aggregate
+
+# 5) 6-게이트 함정 감사 및 오프라인 인터랙티브 HTML 보드 생성
+python3 "$HARNESS" audit        --study-dir _workspace/demo --personas _workspace/demo/personas/demo.jsonl
+python3 "$HARNESS" render-board --study-dir _workspace/demo --personas _workspace/demo/personas/demo.jsonl
+
+# 6) 100% 로컬 SQLite 지식 팩 적재 및 8종 질의
+python3 "$PACK" build --brief _workspace/demo/brief.md --brief-id demo --study-dir _workspace/demo --pack _workspace/demo/persona_pack.sqlite3
+python3 "$PACK" query --pack _workspace/demo/persona_pack.sqlite3 --q hypothesis_signals
+```
+
+내장 SQLite 질의(`--q`): `payment_segments`, `top_objections`, `card_evidence`, `hypothesis_signals`, `idi_codes`, `fgi_shifts`, `fact_checks`, `study_overview`.
+
+## 레포 구성
 
 | 구성요소 | 역할 |
 |---|---|
-| `.claude/skills/persona-research` | 오케스트레이터: 브리프 감사 → 샘플링 → 국가별 분석 팬아웃 → 종합 → QA |
-| `.claude/skills/persona-country-analysis` | 단위 방법론: 실카운트 스크리닝 → 정독 → 7섹션 리포트 |
-| `.claude/skills/persona-lightsim` | 대화 없는 시뮬: 배치 판정(1호출=25명) → 결정적 집계 → 여론 재주입 2차 패스 → 세그먼트 카드 → 로컬 팩 |
-| `.claude/agents/persona-*` (5종) | brief-auditor / country-analyst / synthesis-critic / batch-judge / distiller |
-| `scripts/setup_data.py` | 라이트 데이터 다운로드(sha256 고정 매니페스트) + venv 구성 |
-| `scripts/set_language.py` | 활성 스킬·에이전트 문서를 `en`/`ko`로 전환 |
-
-원 하네스에서 파이프라인 전체를 실측한 수치: 배치 판정 스키마 유효 99/99, 2차 패스 의견 변화율 24.2%(0%도 100%도 아님 — mean-field 재주입이 실제로 작동함을 실증), 카드 근거 인용 39/39 표본 원문 대조 검증.
-
-## 데이터
-
-`scripts/setup_data.py`가 받는 것은 **라이트 팩** — [`dominicDK94/nemotron-personas-lite`](https://huggingface.co/datasets/dominicDK94/nemotron-personas-lite) — NVIDIA Nemotron-Personas(CC-BY-4.0)의 파생 재배포판이다:
-
-- 10개국: 벨기에·브라질·엘살바도르·프랑스·인도·일본·한국·싱가포르·미국·베트남
-- 국가당 10,000명, 원본 0.1M~1.2M에서 시드 42 고정 추출
-- 26개 컬럼 중 하네스가 읽는 15개만 유지, 긴 서사 필드는 300~400자 트림
-- 원본 샤드 구조 보존(벨기에 언어 쿼터, 인도 영어 전용) — 샘플러가 라이트/풀 데이터에서 무수정 동작
-- **총 ~63MB** (원본은 ~24GB)
-
-무트림 풀 데이터가 필요하면 NVIDIA 원본을 허깅페이스에서 받아 환경변수로 지정한다:
-
-```bash
-export NEMOTRON_PERSONAS_BASE=/path/to/full-data   # nemotron-personas-*/ 들의 부모 디렉토리
-```
+| `.claude/skills/persona-research` | 통합 리서치 오케스트레이터 + `sample_personas.py` v2 (균등/조건/할당/`--full` 26컬럼) |
+| `.claude/skills/persona-lightsim` | 할당 설문·2-pass 시뮬 + `interview_harness.py`, `aggregate_judgments.py`, `build_opencrab_pack.py`, `local_llm.py` |
+| `.claude/skills/persona-idi` | 1:1 격리 심층 인터뷰, 양쪽 이해관계자 교차 검증, 실시간 라이브 IDI |
+| `.claude/skills/persona-fgi` | 4-8인 표적 집단 면접(블라인드 사전 입장, 소수의견 보호, 사후 동조 분리) |
+| `.claude/skills/persona-country-analysis` | 국가 단위 현지어 실카운트 스크리닝 + 서브그룹 교차 + 7섹션 리포트 |
+| `.claude/agents/persona-*` (8종) | `brief-auditor`, `country-analyst`, `batch-judge`, `distiller`, `idi-interviewer`, `respondent`, `fgi-moderator`, `synthesis-critic` (전부 `model: inherit`) |
+| `locales/{en,ko}/` + `scripts/set_language.py` | 영·한 스킬/에이전트 정본 (`python3 scripts/set_language.py en\|ko`) |
+| `scripts/setup_data.py` | 선택형 63MB 라이트 팩 다운로더(sha256 검증) + `--venv-only` pyarrow venv 구성 |
+| `tests/` | 선언형 에이전트 계약 테스트 + v2 하네스 결정론 E2E 테스트 |
 
 ## 실사용 산출물 예시
 
-이 하네스로 실제 수행한 무편집 리서치 런 — 각 런에 감사 완료 브리프, 10개국 리포트,
-교차 종합, 적대 크리틱 판정이 들어 있다:
+v1 하네스로 수행한 무편집 10개국 리서치 런(감사 브리프, 10개국 리포트, 교차 종합, 적대 크리틱 판정):
 
 - [`examples/quest15/`](examples/quest15/) — 위치 기반 마이크로 퀘스트 iOS 앱
 - [`examples/triproll/`](examples/triproll/) — 여행 공동 필름롤 iOS 앱
-- [`examples/sample-personas.md`](examples/sample-personas.md) — 실제 사용한 국가당 n=1,000 표본 (seed 42)
+- [`examples/sample-personas.md`](examples/sample-personas.md) — 국가당 n=1,000(seed 42) 표본 형식 예시
 
-## 주의와 한계
+## 주의·한계 및 출처
 
-- 페르소나는 합성 인구 구성이지 행동 로그가 아니다. 모든 스킬이 결론을 **"방향 가설"**로 쓰고 실험으로 검증하도록 강제한다.
-- 경량 시뮬레이션은 **mean-field 근사**다: 동조·경화 같은 1차 사회효과는 잡히고, 에코챔버·전파 역학 같은 구조 효과는 범위 밖이다.
-- 에이전트 정의 기본값은 `model: opus` — `.claude/agents/*.md`에서 수정.
-
-## 라이선스
-
-코드: [MIT](LICENSE). 라이트 데이터셋: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/), NVIDIA Nemotron-Personas(© NVIDIA, CC-BY-4.0) 파생 — 출처표기 상세는 데이터셋 카드 참조.
+- **Agreement is not fidelity:** 합성 페르소나는 통계 기반 인구 구성이지 실제 행동 로그가 아닙니다. 모든 보고서와 HTML 보드는 **"합성 응답 · 검증 전 가설"** 배너를 고정하고, 최종 의사결정 전 실제 사용자 검증 체크리스트를 강제합니다.
+- **방법론 출처:** v2의 결정·가설 우선 설계, 할당 층화, 1:1 IDI 및 FGI 프로토콜, 4대 함정 방어 체계는 마켓핏랩(MarketFitLab)의 대한민국 퍼소나 데이터셋 사용자 조사 실전 방법론에서 영감을 받아 결정론 하네스로 구현했습니다.
+- **라이선스:** 코드 [MIT](LICENSE). 데이터는 NVIDIA [Nemotron-Personas](https://huggingface.co/nvidia) ([CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)) 및 파생 라이트 팩 [`dominicDK94/nemotron-personas-lite`](https://huggingface.co/datasets/dominicDK94/nemotron-personas-lite).

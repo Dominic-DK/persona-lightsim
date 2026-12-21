@@ -1,145 +1,89 @@
-# persona-lightsim
+# persona-lightsim (v2)
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | **中文**
 
-面向 [Claude Code](https://claude.com/claude-code) 的轻量级用户画像市场调研与仿真框架。将任意产品映射到**10个国家的合成人口**(NVIDIA [Nemotron-Personas](https://huggingface.co/nvidia))上,产出用例分析、付费意愿判读、批量判定的反应仿真,以及可复用的画像卡片 — **无需 Web 应用、无需仿真服务器,数据仅 63MB。**
+基于 NVIDIA [Nemotron-Personas](https://huggingface.co/nvidia) 数据集的**决策与假设驱动型合成用户研究框架**。直接接入你自己下载的 NVIDIA 完整 26 列原始数据集（或用 63MB 精简包 60 秒快速体验），即可一站式运行**配额问卷仿真、1:1 隔离深度访谈（IDI）、4-8 人焦点小组（FGI）、6 门禁确定性防陷阱审计、100% 本地 SQLite 知识包与离线交互式研究看板**。
 
-## 让 AI 帮你完成安装
+无需 Web 应用、无需仿真服务器、无需绑定特定付费模型订阅。适用于 **Claude Code / Codex / Antigravity** 等任意编码智能体，也支持通过 **LM Studio / `llama-server` / Ollama** 本地离线运行。
 
-把下面的内容直接粘贴给 Claude Code(或任何编码智能体):
+## v2 核心升级
 
-```
-帮我安装 https://github.com/Dominic-DK/persona-lightsim:
-1. git clone https://github.com/Dominic-DK/persona-lightsim && cd persona-lightsim
-2. python3 scripts/setup_data.py        # 从 HuggingFace 下载 63MB 精简数据集 + 创建 pyarrow venv
-3. 运行安装脚本输出的冒烟测试命令,并把结果给我看。
-技能文档切换语言: python3 scripts/set_language.py ko (默认为英文)。
-```
+| 维度 | v1 | v2 |
+|---|---|---|
+| 起点 | 丢入 `brief.md` 问“会不会买？” | 先锁定**待做决策 + 事前封印假设（`falsify_if`）+ 非诱导提纲 Lint** |
+| 抽样 | 全局随机、15 列截断 | **配额分层（`--quota-spec`）+ `--full` 完整 26 列无截断** + 真实 `uuid` 绑定 |
+| 定性深度 | 仅问卷与筛选 | 新增 **`persona-idi`**（1:1 隔离深访 + 实时对话）与 **`persona-fgi`**（4-8 人防盲从焦点小组） |
+| 汇总分析 | 全局均值为主 | **子群体交叉表**（`<35`/`35-54`/`55+`、性别、地区、配额）+ 分化自动告警 |
+| 质量控制 | 人工/评审检查 | **确定性 6 门禁审计**（UUID、原话引用、分布、模型收敛、定性定量背离、事实核查）+ **离线 HTML 看板** |
+| 运行时与知识包 | 硬编码 `model: opus` | **`model: inherit`**（多运行时通用）+ **本地 LLM 运行器** + **100% 本地 SQLite 包**（8 种内置查询） |
 
-就这样。用 Claude Code 打开仓库后即可提出请求:
+## 快速开始：准备 Nemotron 数据
 
-- *"把产品 X 映射到 10 国画像上,分析用例和付费意愿"* → `persona-research` 技能(按国家并行扇出分析)
-- *"用这份产品简报对 100 个韩国画像跑一次轻量仿真并生成 pack"* → `persona-lightsim` 技能(批量判定 → mean-field 二次遍历 → 卡片蒸馏 → sqlite pack)
+### 方式 A — 接入自己下载的 NVIDIA 完整原始数据（26 列，推荐）
 
-## 使用方法
+```bash
+git clone https://github.com/Dominic-DK/persona-lightsim && cd persona-lightsim
 
-用 Claude Code 打开仓库,一句话说清要跑什么。一次请求由四个槽位组成:
+# 1) 从 HuggingFace 下载所需国家的 NVIDIA 官方数据集
+hf download nvidia/Nemotron-Personas-Korea --repo-type dataset --local-dir data/nemotron-personas-korea
 
-> **{产品 — 以及它的代码或文档在哪}** → **{哪些国家}** → **{每国多少人}** → **{你真正想问的问题}**
+#    如果已下载到其他目录，只需通过环境变量指向父目录即可：
+#    export NEMOTRON_PERSONAS_BASE=/path/to/your-nemotron-datasets
+#    （自动兼容平铺 parquet 与 HuggingFace data/ 子目录结构，且忽略目录名大小写）
 
-必填的只有产品。国家默认全部 10 个,样本默认每国 n=1000,分析轴默认是"用例 + 付费意愿"。留空的槽位要么走默认值,要么只追问一次。
-
-### 全市场扫描
-
-生成 [`examples/quest15/`](examples/quest15/) 的那次请求:
-
-```
-Projects/Quest15 是一个 iOS 应用,在你当前所在的位置给出一个 10~15 分钟的
-小冒险。读一下仓库,从真实代码构建产品简报,然后映射到全部 10 个国家,
-n=1000,分析用例和付费意愿。
+# 2) 仅创建 pyarrow 虚拟环境，不下载精简包（使用 uv 时可跳过）
+python3 scripts/setup_data.py --venv-only
 ```
 
-框架会从代码库起草简报,由 `persona-brief-auditor` 剔除所有没有代码级证据的陈述,每国抽样约 1,000 人,让 10 位国别分析师彼此不可见地并行工作,做跨市场综合,再把草稿交给对抗式评审,最后才写出终稿。全程约 30 分钟。
+### 方式 B — 使用 63MB 十国精简包 60 秒上手
 
-### 收窄国家,磨利问题
-
-```
-用 TripRoll 简报只跑韩国、日本、越南,每国 1000 人。不要泛泛的用例 —
-我要知道在这三个市场里,每次旅行一次性收 9,900 韩元和按月订阅哪个更行得通。
+```bash
+git clone https://github.com/Dominic-DK/persona-lightsim && cd persona-lightsim
+python3 scripts/setup_data.py        # 下载 63MB 精简包（10 国 x 1 万人，15 列）+ 创建 pyarrow venv
 ```
 
-指定分析轴会改变所有分析师的检索方向。好用的轴包括:价格结构对比、功能优先级、定位与信息传达、流失风险、某个细分人群的真实规模。
+所有脚本均同时兼容 63MB 精简包与 26 列官方完整数据（深度 IDI/FGI 与家庭/住房配额筛选强烈推荐 26 列完整版）。切换技能文档语言：`python3 scripts/set_language.py en` 或 `ko`。
 
-### 聚焦某个细分人群
+## 5 个技能的使用方式（Research Ladder）
 
-```
-同一份 TripRoll 简报,韩国 + 新加坡,n=1000。聚焦结伴出行的人 —
-朋友、情侣、大家庭。在下任何结论之前,先量化这个人群在各自样本中
-到底占多少。
-```
+1. **`persona-research`（统一编排器）：** 从决策、假设（`falsify_if`）、非诱导提纲 Lint 出发，按问题类型串联问卷、IDI、FGI、6 门禁审计与 `research_board.html` 生成。
+2. **`persona-lightsim`（配额问卷与 2-Pass 轻量仿真）：** 每次 25 人并行批量判定 → 含子群体分化告警的确定性汇总 → mean-field 二次再注入 → 细分画像卡片蒸馏 → 本地 SQLite 知识包（8 种查询）。
+3. **`persona-idi`（1:1 隔离深度访谈与实时对话）：** 严格 1 人 1 隔离上下文，从最近一次真实经历切入 5-7 轮追问，仅在末尾并列对比 2-3 个备选方案；支持双边利益相关者交叉验证及终端/智能体**实时对话（`live-idi`）**。
+4. **`persona-fgi`（4-8 人焦点小组）：** Round 0 盲态记录初始立场 → 保护少数派观点的 3 轮讨论 → Round 4 独立复盘，区分“基于新信息的真实转变”与“群体从众”。
+5. **`persona-country-analysis`（单国市场分析）：** 本地语言实数筛选 + 子群体交叉表 + 误报坦诚披露 + 30 人以上精读，输出 7 段式标准报告。
 
-### 轻量仿真与可复用 pack
+## 使用本地免费 LLM 离线运行（零 API 费用）
 
-```
-用审核过的 Quest15 简报对 100 个韩国画像跑轻量仿真:批量判定、意见再注入
-的二次遍历、蒸馏细分卡片、构建 sqlite pack。把两次遍历各自的接受度和
-付费分布给我看。
-```
+启动 LM Studio、`llama-server` 或 Ollama 后，可直接从命令行运行：
 
-100 人意味着每次遍历 4 次智能体调用(一次判定 25 人),两次遍历共 8 次,中间夹一步确定性聚合。产出包括逐人的接受/付费/异议判定、把首轮意见摘要再注入的二次结果、带样本原文引用的细分卡片,以及一个可查询的 sqlite pack。
-
-### 还没有仓库时
-
-```
-还没有代码,只是个想法。[用 3~4 句具体事实说明:它做什么、给谁用、
-打算怎么收费。] 用这些构建简报,凡是无法核实的都标为假设,然后跑
-法国和比利时,n=1000,分析用例和定价。
+```bash
+HARNESS=.claude/skills/persona-lightsim/scripts/interview_harness.py
+python3 "$HARNESS" detect-local
+python3 "$HARNESS" run-survey --study-dir <dir> --personas <jsonl> --batch-size 5
+python3 "$HARNESS" run-idi    --packet <dir>/idi/packets/IDI-01.json --out <dir>/idi/transcripts --turns 5
+python3 "$HARNESS" live-idi   --packet <dir>/idi/packets/IDI-01.json --out <dir>/idi/transcripts
+python3 "$HARNESS" run-fgi    --session <dir>/fgi/sessions/FGI-01.json --out <dir>/fgi/transcripts
 ```
 
-这种情况下审核者没有可对照的代码,于是把这些陈述标为假设,分析师也按假设处理。简报是整个分析的天花板 — 输入含糊,输出也含糊。
-
-### 后续请求
-
-两个技能都会检测已有的 `_workspace/`,只重跑发生变化的部分:
-
-- *"只重做韩国报告,这次从独自旅行者的视角。"*
-- *"给现有的这次运行加上印度。"*
-- *"简报变了 — 现在是广告免费模式。只刷新判定,样本和卡片的不变部分保留。"*
-- *"重新蒸馏卡片,每张至少 3 条证据引用。"*
-- *"查询 pack 里的付费细分。"* — pack 支持的查询是 `payment_segments`、`top_objections`、`card_evidence --card <card_id>`
-
-### "条件"实际是怎么生效的
-
-采样器只接受 `--countries`、`--n`、`--seed`,没有任何人口统计过滤器。因此"只要 30 多岁女性""结伴出行的人"这类条件是在**下游**生效的:在分析阶段用关键词与人口统计做筛查,报告会给出该人群在代表性样本中的真实计数。这通常正是你想要的 — 是在人口中的占比,而不是在预先过滤后的池子里的占比。
-
-如果你确实需要硬过滤,明确说出来即可("只保留 30~39 岁的画像再分析"),智能体会对样本 JSONL 做后置过滤。但那份报告里的百分比是过滤后池子的占比,不能再和全样本的运行直接比较。
-
-### 会留在磁盘上的东西
-
-| 路径 | 内容 |
-|---|---|
-| `_workspace/persona-research/` | 简报、各国样本、各国报告、评审意见 — 审计线索 |
-| `docs/research/persona-{product}-{YYYY-MM}.md` | 最终的跨市场文档 |
-| `_workspace/persona-lightsim/` | 切片、两轮判定、聚合结果、`cards.json` |
-| `_workspace/persona-lightsim/persona_pack.sqlite3` | 可查询的 pack(外加 `_nodes.json` 导出) |
-
-样本可由种子复现,所以重跑时默认复用已有样本,而不是重新抽取。
-
-## 组成
+## 仓库结构
 
 | 组件 | 作用 |
 |---|---|
-| `.claude/skills/persona-research` | 编排器: 简报审计 → 采样 → 按国家扇出分析 → 综合 → QA |
-| `.claude/skills/persona-country-analysis` | 单元方法论: 实计数筛查 → 精读 → 7 节结构化报告 |
-| `.claude/skills/persona-lightsim` | 无对话仿真: 批量判定(1 次调用=25 人) → 确定性聚合 → 舆论再注入二次遍历 → 分群卡片 → 本地 pack |
-| `.claude/agents/persona-*` (5 个) | brief-auditor / country-analyst / synthesis-critic / batch-judge / distiller |
-| `scripts/setup_data.py` | 下载精简数据集(sha256 固定清单) + 构建 venv |
-| `scripts/set_language.py` | 在 `en`/`ko` 之间切换当前生效的技能/智能体文档 |
+| `.claude/skills/persona-research` | 统一编排器 + `sample_personas.py` v2（随机/条件/配额/`--full` 26 列） |
+| `.claude/skills/persona-lightsim` | 配额问卷与 2-Pass + `interview_harness.py` / `aggregate_judgments.py` / `build_opencrab_pack.py` / `local_llm.py` |
+| `.claude/skills/persona-idi` | 1:1 隔离深度访谈、双边交叉验证与实时对话 |
+| `.claude/skills/persona-fgi` | 4-8 人焦点小组（盲态初衷、少数派保护、独立复盘） |
+| `.claude/skills/persona-country-analysis` | 单国实数筛选、子群体交叉与 7 段式报告 |
+| `.claude/agents/persona-*` (8 个) | `brief-auditor` / `country-analyst` / `batch-judge` / `distiller` / `idi-interviewer` / `respondent` / `fgi-moderator` / `synthesis-critic`（全部 `model: inherit`） |
+| `tests/` | 声明式智能体契约测试 + v2 确定性端到端测试 |
 
-原框架对整条流水线的实测数据: 批量判定 schema 有效率 99/99,二次遍历意见变化率 24.2%(既非 0% 也非 100% — 证明 mean-field 再注入确实生效),卡片证据引用 39/39 与样本原文逐字核验。
+## 真实运行示例
 
-## 数据
+- [`examples/quest15/`](examples/quest15/) — 基于位置的微冒险 iOS 应用（十国运行实录）
+- [`examples/triproll/`](examples/triproll/) — 旅途共创胶卷 iOS 应用（十国运行实录）
+- [`examples/sample-personas.md`](examples/sample-personas.md) — 每国 n=1,000（seed 42）样本格式参考
 
-`scripts/setup_data.py` 获取的是**精简包** — [`dominicDK94/nemotron-personas-lite`](https://huggingface.co/datasets/dominicDK94/nemotron-personas-lite) — NVIDIA Nemotron-Personas(CC-BY-4.0)的衍生再分发版:
+## 注意事项与开源协议
 
-- 10 个国家: 比利时、巴西、萨尔瓦多、法国、印度、日本、韩国、新加坡、美国、越南
-- 每国 10,000 人,从 0.1M~1.2M 原始数据以固定种子 42 抽样
-- 仅保留 26 列中本框架实际读取的 15 列,长叙事字段截断至 300~400 字符
-- 保留原始分片结构(比利时语言配额、印度仅英语) — 采样器在精简/完整数据上无需修改即可运行
-- **总计 ~63MB**(原始数据 ~24GB)
-
-如需未截断的完整数据,请从 HuggingFace 下载 NVIDIA 原始数据集并用环境变量指定:
-
-```bash
-export NEMOTRON_PERSONAS_BASE=/path/to/full-data   # nemotron-personas-*/ 的父目录
-```
-
-## 注意与局限
-
-- 画像是合成的人口构成,不是行为日志。所有技能都强制将结论写成**"方向性假设"**,需以实验验证。
-- 轻量仿真是 **mean-field 近似**: 能捕捉从众、硬化等一阶社会效应;回音室、传播动力学等结构效应不在范围内。
-- 智能体定义默认 `model: opus` — 可在 `.claude/agents/*.md` 中修改。
-
-## 许可
-
-代码: [MIT](LICENSE)。精简数据集: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/),衍生自 NVIDIA Nemotron-Personas(© NVIDIA, CC-BY-4.0) — 署名细节见数据集卡片。
+- **Agreement is not fidelity：** 合成画像代表统计人口结构而非真实行为日志。所有报告与 HTML 看板均固定标注“待验证假设”，并要求在最终决策前执行真实用户验证清单。
+- **协议：** 代码采用 [MIT](LICENSE)；数据集遵循 NVIDIA [Nemotron-Personas](https://huggingface.co/nvidia) 的 [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)（以及衍生精简包 [`dominicDK94/nemotron-personas-lite`](https://huggingface.co/datasets/dominicDK94/nemotron-personas-lite)）。

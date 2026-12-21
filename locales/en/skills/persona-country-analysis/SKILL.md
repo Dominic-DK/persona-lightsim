@@ -1,43 +1,42 @@
 ---
 name: persona-country-analysis
-description: Methodology for analyzing one country's Nemotron-Personas sample (~1,000-person JSONL) via quantitative screening + qualitative close reading into a 7-section structured report. When a persona-country-analyst agent is assigned a country analysis, it must follow this skill. The unit methodology for "persona analysis", "use-case derivation", and "segment quantification" work.
+description: Unit methodology v2 for analyzing a single country's Nemotron-Personas sample (~1,000 JSONL rows) via quantitative screening + subgroup distribution checks + qualitative close reading into a structured 7-section report. Required whenever `persona-country-analyst` is assigned a country. Use for per-country persona analysis, use-case discovery, and segment quantification.
 ---
 
-# Country-Level Persona Analysis Methodology
+# Per-Country Persona Analysis Methodology v2
 
-A procedure validated on a 10-country analysis with the original harness. The core is three stages — **real counts → close reading → structured output** — and no stage may be skipped.
+Combines the proven **real counts -> close reading -> structured output** 3-step pipeline with synthetic research anti-trap discipline (**subgroup divergence checks + grounded UUID citations + epistemic labeling**).
 
-## Stage 1: Quantitative screening
+## Step 1: Quantitative Screening + Subgroup Cross-Tabs
 
-Write the screening script with the python3 standard library only (json, re, collections). No pandas needed — the sample is ~2MB of JSONL.
+Write a screening script using Python 3 standard library only (`json`, `re`, `collections`).
 
-**Text fields**: concatenate `persona`, `professional_persona`, `arts_persona`, `hobbies_and_interests_list`, `skills_and_expertise_list`, `career_goals_and_ambitions` into one blob for matching. Demographics come from `sex/age/education_level/occupation/province`.
+- **Text fields:** Concatenate all available narrative fields (`persona`, `professional_persona`, `family_persona`, `arts_persona`, `sports_persona`, `travel_persona`, `culinary_persona`, `cultural_background`, `hobbies_and_interests_list`, `skills_and_expertise_list`, `career_goals_and_ambitions`). Demographics: `sex`, `age`, `education_level`, `occupation`, `province`, `district`, `family_type`, `housing_type`.
+- **Keyword dictionary rules:**
+  - Author keywords directly in natural local/native idioms (never literal English translations).
+  - Tie every segment directly to a product capability, pricing model, or decision hypothesis in the brief.
+  - Count at the persona level (multiple hits inside one persona count once).
+- **Mandatory subgroup distribution check (anti-average trap):** Never report overall percentages alone. Cross-tabulate at minimum by age band (`<35`, `35-54`, `55+`), sex, and metro vs. non-metro. Promote any `>=20%p` gap as a core finding.
+- **False-positive audit:** Visually inspect hits on small or ambiguous keywords and report excluded false positives transparently.
 
-**Keyword dictionary design principles**:
-- Always design directly in that country's idiomatic language. Not translations of English keywords, but the words that culture actually uses (Korean '자격증'·'인강', Japanese '資格取得'·'買い切り', French 'club de lecture'·'VO').
-- Anchor segments to the product brief's features and pricing — not "hobby taxonomy" but "reasons this person would or wouldn't use this product".
-- Count at persona granularity (multiple hits from the same person count once).
+## Step 2: Qualitative Close Reading (Grounded UUIDs)
 
-**False-positive verification is mandatory**: for core keywords with small hit counts, eyeball every hit context. Known false-positive patterns — homographs (Korean 원서 = job application vs. original-language book), verb conjugations (anime = conjugation of French animer), metaphorical idioms ("translate vision into..."), place names (Promenade des Anglais). Report excluded false positives honestly in the report.
+Read **30+ raw persona profiles** across target segments and age bands. Every scenario citation must pair the real `idx`, first 8 chars of `uuid`, occupation, and age (zero fabricated IDs; zero invented attributes outside the profile). Record 3-5 representative and counter-example `idx` candidates for `persona-idi` handoff.
 
-## Stage 2: Qualitative close reading
+## Step 3: Structured 7-Section Report (Max 140 Lines)
 
-Pull signal-bearing personas per segment and **close-read 30+ in full**. Goal: find what percentages cannot tell you — triggers, usage contexts, payment psychology, churn points — in the actual narratives. Collect quotes for scenarios at this stage (persona text verbatim, with occupation and age noted).
+Pin `> Synthetic Responses · Pre-Validation Hypotheses (directional — validate with real experiments/interviews)` at the very top, followed by these exact 7 sections:
 
-## Stage 3: 7-section structured report (≤120 lines)
+1. **Sample Demographic Snapshot** — 3-4 sentences on age, education, occupation, and regional mix
+2. **Target Segment Quantification + Subgroup Splits** — Table: Segment | % (n) | Age/Region Delta | Key Native Patterns & Real Counts, plus honest false-positive exclusions
+3. **5-7 Representative Use-Case Scenarios** — Grounded citation (`idx`/`uuid[:8]`, occupation, age) + trigger + flow + frequency + willingness to pay + churn risk (include at least 1 counter-example / anti-persona)
+4. **Market Strengths** — 3-5 items
+5. **Weaknesses, Blockers, and What Synthetic Data Cannot Tell Us** — 3-5 items
+6. **Willingness-to-Pay Reading (Including Subgroup Gaps)** — Pricing model comparison with evidence
+7. **1-2 Killer Insights + 3-5 `persona-idi` Deep-Dive Candidate `idx` Values**
 
-No introduction, conclusion, or disclaimers — exactly this order:
+## Hard Rules
 
-1. **Sample demographic snapshot** — only the distinctive features of age/education/occupation distributions, 3–4 sentences
-2. **Target segment quantification** — table: segment | % (n) | representative evidence keywords with real counts. Include excluded false positives
-3. **5–7 representative use-case scenarios** — each: real quote (occupation, age) + trigger + usage flow (in product-feature units) + frequency + willingness to pay + churn risk. One counter-example (anti-persona) recommended
-4. **Strengths in this market** 3–5
-5. **Weaknesses/blockers** 3–5
-6. **Willingness-to-pay reading** — verdict across pricing-structure alternatives, with evidence
-7. **1–2 killer insights** — findings visible only in this market that change what you would do
-
-## Rules
-
-- **No fabricated numbers**: every % comes only from Stage 1 script output. Market-knowledge inference (device penetration, payment culture) must be labeled "inference".
-- **The brief is the entirety of the facts**: assume only the features/pricing/weaknesses written in the brief. No scenarios assuming features absent from the brief.
-- **Synthetic-data limits**: personas are population composition, not behavioral logs. Write conclusions as "directional hypotheses".
+- **Never invent numbers:** Every `%` and `n` must come directly from Step 1 stdout. Tag external market knowledge as `[Inference]`.
+- **The brief is the entire factual truth:** Never assume unstated features.
+- **Synthetic limits:** Personas represent statistical population composition, not behavioral logs. Frame every conclusion as a pre-validation hypothesis.

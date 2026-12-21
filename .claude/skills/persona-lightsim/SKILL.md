@@ -1,96 +1,128 @@
 ---
 name: persona-lightsim
-description: Lightweight persona simulation with no node-to-node dialogue — batch judgment (one agent call judges 25 personas) → deterministic aggregation → opinion re-injection second pass (mean-field) → segment representative card distillation → local pack (sqlite) loading. Use this skill for "lightweight simulation", "simulate without dialogue", "judge persona reactions/receptivity", "make persona cards", "load into a pack", "query the pack", and follow-ups ("redo just the second pass", "re-distill cards", "rebuild the pack", "refresh judgments with a different brief"). Questions needing real-time agent-interaction simulation (diffusion/intervention dynamics) are out of scope — that is an OASIS-style multi-agent simulation track.
+description: Decision- and hypothesis-driven lightweight persona simulation v2 — quota-stratified sampling -> non-leading guide lint -> batch judgment (25/call, grounded UUIDs) -> deterministic subgroup cross-tabs, Simpson's paradox alerts, and model convergence checks -> 2-pass mean-field opinion re-injection -> segment card distillation -> 6-gate anti-trap audit -> 100% local SQLite knowledge pack and offline interactive HTML board. Use for dialogue-free persona reaction simulation, quota surveys, card distillation, or local pack builds. Use `persona-idi` for 1:1 in-depth interviews and `persona-fgi` for 4-8 person focus groups.
 ---
 
-# Lightweight Persona Simulation (persona-lightsim)
+# Lightweight Persona Simulation v2 (persona-lightsim)
 
-**Execution mode: subagents** (batch judgment and distillation are independent fan-outs — no team communication needed. Aggregation and loading are deterministic scripts).
+**Execution mode: Independent subagent fan-out** (batch judgment and distillation run without inter-worker chat; quota sampling, guide linting, aggregation, 6-gate auditing, SQLite pack building, and board rendering are deterministic Python scripts).
 
-Two core ideas:
-1. **The unit of an LLM call is a batch.** Not one call per persona: one `persona-batch-judge` call judges 25 personas — a 100-persona sample is 4 calls per pass.
-2. **Interaction is a mean-field approximation.** Instead of making nodes talk, aggregate the first-pass judgments deterministically and re-inject the result as an "opinion summary" in a second pass. First-order social effects (conformity, hardening) are captured; structural effects (echo chambers) are given up — that belongs to the interaction-simulation track.
+Data defaults to `data/nemotron-personas-*` at the repository root and can be pointed at your own downloaded NVIDIA Nemotron-Personas datasets via `NEMOTRON_PERSONAS_BASE`. Workspaces are relative to CWD.
+
+**Runtime policy (subscription-neutral · 100% local pack):**
+- Runs on your active host coding-agent session model (`model: inherit` — Claude Code, Codex, Antigravity, etc.) with no hardcoded proprietary model tiers.
+- For high-volume or offline runs, `interview_harness.py run-survey` runs directly against any OpenAI-compatible local LLM (LM Studio, `llama-server`, Ollama) auto-detected via `detect-local`.
+- The knowledge pack (`persona_pack.sqlite3` + `_nodes.json`) is a **100% local SQLite store** with zero external servers or billing calls.
+
+## Key Upgrades in v2 (Decision-based Synthetic Research)
+
+1. **Decision & hypotheses first, brief second:** Never start by pitching a brief and asking "would you buy?". Lock `decision.json` and `hypotheses.json` (with pre-sealed `falsify_if`) first, then audit factual claims and question bias via `persona-brief-auditor`.
+2. **Quota stratification over naive random draws:** Unfiltered random samples are often 60-70% indifferent, washing out niche segment signal. Use `--quota-spec quota.json` to sample by stakeholder, age, occupation, housing, or regex criteria, and explicitly route shortfall segments to real-world research.
+3. **Subgroup distributions over global averages:** A global average hides sharp splits across age, region, or segment (`Agreement is not fidelity`). `aggregate_judgments.py` v2 computes cross-tabs by age band (`<35`/`35-54`/`55+`), sex, region, and quota segment and fires automatic divergence alerts (`>=20%p` or score delta `>=0.8`).
+4. **Deterministic 6-gate anti-trap audit:** `interview_harness.py audit` mechanically checks UUID/idx grounding (0 fabricated IDs), verbatim quote grounding, model convergence (Jaccard / repeated 3-grams), survey-vs-qualitative gaps, and fact-check coverage. Every artifact carries the **"Synthetic Responses · Pre-Validation Hypotheses"** banner.
 
 ## Pipeline
 
-Workspace: `_workspace/persona-lightsim/` (or a per-run directory). Artifact contract:
+Workspace: `_workspace/persona-study-{slug}/`
 
 ```
-brief.md                      # product facts brief (persona-brief-auditor audit required)
-personas/{country}.jsonl      # sample (persona-research sampler)
-slices/batch{i}.jsonl         # 25-persona slices (with idx field)
+decision.json / hypotheses.json / stakeholders.json / guide.json / fact_check.json
+brief.md                              # Audited factual brief
+personas/{study}.jsonl (+ sample_manifest.json)
+slices/batch{i}.jsonl                 # 25-persona slices (with idx + uuid)
 judgments/pass1_batch{i}.jsonl
 aggregate/pass1_aggregate.json / pass1_opinion_summary.md
 judgments/pass2_batch{i}.jsonl
 aggregate/pass2_aggregate.json
-cards.json                    # distilled persona cards
+cards.json                            # Immutable/mutable split persona cards
+audit/audit_report.json / audit_report.md
 persona_pack.sqlite3 (+ _nodes.json)
+research_board.html                   # Offline interactive research board
 ```
 
-### Step 1: Sample + slice
-Sample with the `persona-research` skill's sampler, then split into 25-persona slices, assigning `idx` to each row. idx is the join key for judgments and evidence quotes.
-
+### Step 0: Lock Decision & Hypotheses + Lint Guide
 ```bash
-# The sampler needs pyarrow — always run through the dedicated venv (bare python3 → ModuleNotFoundError)
-data/.venv-personas/bin/python .claude/skills/persona-research/scripts/sample_personas.py \
+SCRIPTS=.claude/skills/persona-lightsim/scripts
+python3 "$SCRIPTS/interview_harness.py" init-study \
+  --study-dir <run dir> --study-id <slug> --decision "<decision to make>" --owner "<owner>"
+# After editing decision.json, hypotheses.json, stakeholders.json, guide.json:
+python3 "$SCRIPTS/interview_harness.py" lint-guide \
+  --guide <run dir>/guide.json --hypotheses <run dir>/hypotheses.json
+```
+Do not proceed to Step 1 until `lint-guide` passes (recent experience opener, >=2 alternatives, zero leading phrasing, every hypothesis has `falsify_if`).
+
+### Step 1: Quota or Uniform Sampling + Slicing
+```bash
+SAMPLER=.claude/skills/persona-research/scripts/sample_personas.py
+# Quota-stratified + full 26-column untrimmed (recommended with NVIDIA full data)
+uv run --with pyarrow python3 "$SAMPLER" \
+  --quota-spec <run dir>/quota.json --seed <seed> --full --out <run dir>/personas
+
+# Uniform random sampling (works on both lite pack and full NVIDIA data)
+uv run --with pyarrow python3 "$SAMPLER" \
   --countries korea --n 100 --seed <seed> --out <run dir>/personas
-# Without a venv: uv run --with pyarrow python3 <same args>
-# No data at all yet? First: python3 scripts/setup_data.py
 ```
+Each output line carries `idx`, `uuid`, `persona_name`, and `quota_segment`. Split into 25-row slices (`slices/batch{i}.jsonl`).
 
-Slicing reads the sample JSONL in line order, cuts every 25 rows, and writes `slices/batch{i}.jsonl` with `idx` (global running number from 0) added to each row. The original sample file has no idx — line order IS idx.
-
-### Step 2: Batch judgment (pass 1)
-Spawn one `persona-batch-judge` agent per slice, concurrently. Judgment schema:
-
+### Step 2: Batch Judgment (Pass 1 — Closed-Question Quantitative Screening)
+Spawn one `persona-batch-judge` per slice in parallel. Required JSONL schema per line:
 ```json
-{"idx": int, "adoption": "yes|maybe|no", "payment": "lifetime|monthly|free_ads|none",
- "reason": "one sentence quoting concrete elements of the persona text", "objection": "one sentence or null", "segment": "short label"}
+{
+  "idx": 0,
+  "uuid": "exact uuid copied from sample",
+  "adoption": "yes|maybe|no",
+  "payment": "lifetime|monthly|free_ads|paid|freemium|none",
+  "score": 1,
+  "preferred_solution": "alternative label (optional)",
+  "awareness": "prior awareness state (optional)",
+  "reason": "1 sentence citing concrete attributes from the persona text",
+  "objection": "1 sentence or null",
+  "segment": "short label"
+}
 ```
+Rules: never alter or fabricate `idx`/`uuid`, never invent unstated product features, enforce `adoption == "no" -> payment == "none"`, allow realistic indifference (no forced optimism), and drop zero rows.
 
-Discipline: no assuming features beyond the brief; if no then payment=none; a majority of indifference is realistic (no forced yes); no missing persons.
-
-### Step 3: Aggregation (deterministic, 0 LLM calls)
+### Step 3: Deterministic Aggregation + Subgroup Divergence + Hypothesis Signals (0 LLM Calls)
 ```bash
-python3 .claude/skills/persona-lightsim/scripts/aggregate_judgments.py \
-  --judgments <judgments dir> --pass-name pass1 --out <aggregate dir> --expected-n <sample size>
+python3 "$SCRIPTS/aggregate_judgments.py" \
+  --judgments <run dir>/judgments --pass-name pass1 \
+  --personas <run dir>/personas/<study>.jsonl \
+  --hypotheses <run dir>/hypotheses.json \
+  --out <run dir>/aggregate --expected-n <N>
 ```
-Doubles as the schema-validity ≥95% gate (on FAIL, rerun the offending batch). Among the outputs, `pass1_opinion_summary.md` is the re-injection payload.
+Gate thresholds: schema validity `>=95%`, **0 ID/UUID violations**, expected count `>=95%`. `pass1_opinion_summary.md` provides a neutral distribution summary for Pass 2.
 
-### Step 4: Opinion re-injection (pass 2)
-Re-judge the same slices with `pass1_opinion_summary.md` added. The pass-2 schema is pass 1 + `"opinion_shift": "none|softened|hardened"` + `"shift_reason"` (when shifted). Validation: the shift rate must be neither 0% nor 100% — 0% signals the summary was ignored, 100% signals over-conformity.
+### Step 4: Mean-Field Opinion Re-Injection (Pass 2)
+Re-judge the same slices with `pass1_opinion_summary.md` attached. Add `"opinion_shift": "none|softened|hardened"` and `"shift_reason"`. If shift rate is 0% or 100%, check the prompt framing and rerun once.
 
-### Step 5: Distillation
-One `persona-distiller` agent reads the 2-pass judgments + the original sample and builds segment representative cards. **Immutable/variable separation** is the heart of the schema:
+### Step 5: Qualitative Deepening (Recommended: `persona-idi` / `persona-fgi`)
+Hand off diverging subgroups (e.g., `55+` vs `<55`) or counter-example personas directly to `persona-idi` (1:1 in-depth interviews) or `persona-fgi` (4-8 person focus groups) to uncover why they responded that way.
 
-```json
-{"cards": [{"card_id": "kr-learning-aspiration-midlife", "segment": "...", "size_pct": 13.0, "country": "korea",
-  "immutable": {"label": "...", "demographics": "...", "narrative": "..."},
-  "evidence": [{"persona_idx": 12, "quote": "verbatim quote", "field": "persona"}],
-  "judgment": {"adoption": "...", "payment": "...", "key_reason": "...", "key_objection": "...", "opinion_shift": "..."}}]}
-```
-
-Immutable (immutable/evidence) is demographics and narrative — reusable regardless of product. Variable (judgment) is bound to this brief — when the product changes, rerun only steps 2–5 to refresh judgments.
-
-### Step 6: Pack loading + queries
+### Step 6: Card Distillation + 6-Gate Audit + Local SQLite Pack + Board
 ```bash
-python3 .claude/skills/persona-lightsim/scripts/build_opencrab_pack.py build \
-  --cards cards.json --brief brief.md --brief-id <product-slug> --pack persona_pack.sqlite3
-python3 ...build_opencrab_pack.py query --pack ... --q payment_segments   # 3 verification queries
+# 1) Distill cards.json via persona-distiller (strict immutable/mutable split + grounded UUIDs)
+# 2) Run 6-gate anti-trap audit
+python3 "$SCRIPTS/interview_harness.py" audit \
+  --study-dir <run dir> --personas <run dir>/personas/<study>.jsonl
+
+# 3) Build & query local SQLite knowledge pack
+python3 "$SCRIPTS/build_opencrab_pack.py" build \
+  --cards <run dir>/cards.json --brief <run dir>/brief.md \
+  --brief-id <slug> --study-dir <run dir> --pack <run dir>/persona_pack.sqlite3
+python3 "$SCRIPTS/build_opencrab_pack.py" query --pack <run dir>/persona_pack.sqlite3 --q payment_segments
+python3 "$SCRIPTS/build_opencrab_pack.py" query --pack <run dir>/persona_pack.sqlite3 --q hypothesis_signals
+
+# 4) Render offline interactive HTML board
+python3 "$SCRIPTS/interview_harness.py" render-board \
+  --study-dir <run dir> --personas <run dir>/personas/<study>.jsonl
 ```
-Node grammar is the space/node_type/node_id/properties graph-pack format — it produces both sqlite and a `_nodes.json` export, so it can be imported into an external knowledge-graph system. Whether to import is a manual decision outside this pipeline.
 
-## Error handling
+## Error Handling
 
-| Situation | Handling |
+| Condition | Action |
 |---|---|
-| Batch judgment validity <95% | Respawn only that batch once; on second failure, proceed without it (note the gap in aggregation) |
-| Pass-2 shift rate 0% or 100% | Check the re-injection prompt, rerun that pass once; if it repeats, note the warning in results |
-| Card with <2 evidence quotes | Ask the distiller to reinforce only the deficient cards |
-| Empty pack query results | Check cards.json ↔ pack schema consistency (rerun build) |
-
-## Test scenarios
-
-1. **Happy path**: "Run a 100-persona Korea light sim on brief X and build a pack" → steps 1–6, all 3 pack queries pass (original-harness measurements: 99/99 valid, 24.2% pass-2 shift rate, 8 cards with 39/39 evidence quotes verified verbatim)
-2. **Judgment refresh**: "The brief changed — refresh judgments only" → reuse existing samples and card immutables, rerun steps 2–5, then `build` updates only the Judgment nodes
-3. **Error**: batch2 validity 80% → respawn batch2 only → after passing, rerun aggregation
+| Guide lint FAIL | Fix leading language, premature pitch, or missing `falsify_if` and re-lint before judging |
+| Any UUID/idx mismatch or fabrication (`>=1`) | Immediate FAIL — discard batch and rerun with exact source `idx`/`uuid` |
+| Model convergence warning (`convergence.warning=true`) | Surface prominently in report/board and prioritize for real user interviews |
+| Subgroup divergence alert fired | Never quote global mean alone — report split axes and follow up with `persona-idi` |
+| Pass 2 shift rate 0% or 100% | Inspect neutral framing of opinion summary, rerun once, and flag if persistent |

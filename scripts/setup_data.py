@@ -7,13 +7,14 @@ What it does:
 2. Creates the data/.venv-personas virtualenv and installs pyarrow (skip with --no-venv)
 
 Standard library only - runs with bare python3:
-  python3 scripts/setup_data.py                     # all 10 countries (~63MB)
+  python3 scripts/setup_data.py                     # all 10 countries (~63MB lite pack) + pyarrow venv
   python3 scripts/setup_data.py --countries korea,japan
+  python3 scripts/setup_data.py --venv-only         # only create the pyarrow venv (bring-your-own NVIDIA full dataset)
   python3 scripts/setup_data.py --no-venv
 
-If you need the full data (0.1-8.9GB per country, 26 columns, untrimmed),
-download the NVIDIA originals instead and point NEMOTRON_PERSONAS_BASE at
-them - see the README.
+If you need the full data (0.1-8.9GB per country, 26 columns, untrimmed — recommended for IDI/FGI),
+download the NVIDIA originals from HuggingFace and point NEMOTRON_PERSONAS_BASE at
+their parent directory (or place them under data/nemotron-personas-<country>/) - see the README.
 """
 import argparse
 import hashlib
@@ -62,32 +63,34 @@ def main():
     ap.add_argument('--countries', default='', help='comma-separated (e.g. korea,japan); empty = all')
     ap.add_argument('--data-dir', default=os.path.join(REPO_ROOT, 'data'))
     ap.add_argument('--no-venv', action='store_true')
+    ap.add_argument('--venv-only', action='store_true', help='skip lite pack download and only create the pyarrow venv')
     args = ap.parse_args()
 
-    if 'PLACEHOLDER' in HF_DATASET:
-        sys.exit("HF_DATASET is not configured yet (pre-release repo). "
-                 "Set the PERSONA_LITE_DATASET env var or contact the maintainer.")
-
-    manifest = json.load(open(MANIFEST, encoding='utf-8'))
-    wanted = {c.strip().lower() for c in args.countries.split(',') if c.strip()}
-
-    files = []
-    for f in manifest['files']:
-        country = f['path'].split('/')[0].replace('nemotron-personas-', '')
-        if wanted and country not in wanted:
-            continue
-        files.append(f)
-    if not files:
-        sys.exit(f"no such countries in the manifest: {sorted(wanted)}")
-
-    total_mb = sum(f['bytes'] for f in files) / 1e6
-    print(f"lite pack download: {len(files)} files, {total_mb:.1f}MB -> {args.data_dir}")
-    for i, f in enumerate(files, 1):
-        dest = os.path.join(args.data_dir, f['path'])
-        status = download(f"{BASE_URL}/{f['path']}", dest, f['sha256'], f['bytes'])
-        print(f"  [{i}/{len(files)}] {f['path']} ({f['bytes']//1024}KB) {status}")
-
     venv_python_rel = os.path.join('Scripts', 'python.exe') if os.name == 'nt' else os.path.join('bin', 'python')
+
+    if not args.venv_only:
+        if 'PLACEHOLDER' in HF_DATASET:
+            sys.exit("HF_DATASET is not configured yet (pre-release repo). "
+                     "Set the PERSONA_LITE_DATASET env var or contact the maintainer.")
+
+        manifest = json.load(open(MANIFEST, encoding='utf-8'))
+        wanted = {c.strip().lower() for c in args.countries.split(',') if c.strip()}
+
+        files = []
+        for f in manifest['files']:
+            country = f['path'].split('/')[0].replace('nemotron-personas-', '')
+            if wanted and country not in wanted:
+                continue
+            files.append(f)
+        if not files:
+            sys.exit(f"no such countries in the manifest: {sorted(wanted)}")
+
+        total_mb = sum(f['bytes'] for f in files) / 1e6
+        print(f"lite pack download: {len(files)} files, {total_mb:.1f}MB -> {args.data_dir}")
+        for i, f in enumerate(files, 1):
+            dest = os.path.join(args.data_dir, f['path'])
+            status = download(f"{BASE_URL}/{f['path']}", dest, f['sha256'], f['bytes'])
+            print(f"  [{i}/{len(files)}] {f['path']} ({f['bytes']//1024}KB) {status}")
 
     if not args.no_venv:
         venv = os.path.join(args.data_dir, '.venv-personas')

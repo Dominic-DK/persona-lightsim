@@ -1,146 +1,89 @@
-# persona-lightsim
+# persona-lightsim (v2)
 
 [English](README.md) | [한국어](README.ko.md) | **日本語** | [中文](README.zh.md)
 
-[Claude Code](https://claude.com/claude-code)向けの軽量ペルソナ市場調査・シミュレーションハーネス。任意のプロダクトを**10か国の合成人口**(NVIDIA [Nemotron-Personas](https://huggingface.co/nvidia))に写像し、ユースケース分析・支払い意思の判定・バッチ判定による反応シミュレーション・再利用可能なペルソナカードを生成する — **ウェブアプリもシミュレーションサーバーも不要、データはわずか63MB。**
+NVIDIA [Nemotron-Personas](https://huggingface.co/nvidia) データセット上で動作する**意思決定・仮説駆動型の合成ユーザーリサーチ・ハーネス**です。各自でダウンロードした NVIDIA 公式データセット（全26カラム・無トリム）をそのまま接続するか、63MB ライトパックで1分体験を始められ、**割当サーベイ、1:1 隔離デプスインタビュー（IDI）、4〜8人フォーカスグループ（FGI）、6ゲート決定論監査、100%ローカル SQLite ナレッジパック、オフライン対話型リサーチボード**まで一気通貫で実行できます。
 
-## AIに任せるセットアップ
+Web アプリもシミュレーションサーバーも有料モデル固定も不要です。**Claude Code / Codex / Antigravity** など任意のコーディングエージェント、または **LM Studio / `llama-server` / Ollama** といったローカル LLM で動作します。
 
-Claude Code(または任意のコーディングエージェント)にそのまま貼り付ける:
+## v2 の主な進化
 
-```
-https://github.com/Dominic-DK/persona-lightsim をセットアップして:
-1. git clone https://github.com/Dominic-DK/persona-lightsim && cd persona-lightsim
-2. python3 scripts/setup_data.py        # HuggingFaceから63MBのライトデータをダウンロード + pyarrow venv作成
-3. セットアップが出力するスモークテストを実行して結果を見せて。
-スキル文書の言語切替: python3 scripts/set_language.py ko (デフォルトは英語)。
-```
+| 項目 | v1 | v2 |
+|---|---|---|
+| 出発点 | `brief.md` を渡して「買うか？」を判定 | **意思決定＋事前封印仮説（`falsify_if`）＋非誘導ガイドリント**を先に固定 |
+| サンプリング | 均等ランダム・15カラム省略版 | **割当層化（`--quota-spec`）＋ `--full` 全26カラム無トリム**＋実物 `uuid` 固定 |
+| 定性調査 | サーベイ／スクリーニングのみ | 新規 **`persona-idi`**（1:1 隔離深掘り＋ライブ対話）と **`persona-fgi`**（4〜8人過度同調防止パネル） |
+| 集計分析 | 全体平均が中心 | **サブグループクロス集計**（`<35`/`35-54`/`55+`・性別・地域・割当）＋分岐自動アラート |
+| 品質保証 | クリティックレビュー中心 | **決定論6ゲート監査**（UUID・引用・分布・収束・定量定性乖離・ファクトチェック）＋ **オフライン HTML ボード** |
+| 実行環境・パック | `model: opus` 固定 | **`model: inherit`**（エージェント非依存）＋ **ローカル LLM ランナー** ＋ **100%ローカル SQLite パック**（8種クエリ） |
 
-以上。レポジトリをClaude Codeで開き、こう依頼するだけ:
+## クイックスタート：Nemotron データの準備
 
-- *「プロダクトXを10か国のペルソナに当ててユースケースと支払い意思を分析して」* → `persona-research`スキル(国別アナリストの並列ファンアウト)
-- *「このブリーフで韓国100人の軽量シミュレーションを回してパックを作って」* → `persona-lightsim`スキル(バッチ判定 → mean-field 2次パス → カード蒸留 → sqliteパック)
+### 方法 A — NVIDIA 公式フルデータ（26カラム・推奨）を各自で用意する
 
-## 使い方
+```bash
+git clone https://github.com/Dominic-DK/persona-lightsim && cd persona-lightsim
 
-レポジトリをClaude Codeで開き、一文で依頼すればいい。リクエストは4つのスロットからなる:
+# 1) 必要な国の NVIDIA Nemotron-Personas データセットを HuggingFace から取得
+hf download nvidia/Nemotron-Personas-Japan --repo-type dataset --local-dir data/nemotron-personas-japan
 
-> **{プロダクト — そのコードや文書がどこにあるか}** → **{どの国}** → **{国ごとに何人}** → **{本当に知りたい問い}**
+#    すでに別フォルダに保存済みなら親ディレクトリを環境変数で指定するだけ:
+#    export NEMOTRON_PERSONAS_BASE=/path/to/your-nemotron-datasets
+#    (ルート直下 parquet / HuggingFace の data/ サブフォルダ・大文字小文字を自動認識)
 
-必須はプロダクトだけ。国は10か国全部、標本は国あたりn=1000、分析軸は「ユースケース + 支払い意思」がデフォルトになる。省いたスロットはデフォルトで埋めるか、一度だけ聞き返す。
-
-### 市場全体のスキャン
-
-[`examples/quest15/`](examples/quest15/) を生んだ依頼そのもの:
-
-```
-Projects/Quest15 は、今いる場所で10〜15分の小さな冒険をひとつ出すiOSアプリ。
-レポジトリを読んで実際のコードからプロダクトブリーフを作り、10か国全部に
-n=1000で当ててユースケースと支払い意思を分析して。
+# 2) ライトパックを落とさず pyarrow 仮想環境のみ作成（uv 利用時は省略可）
+python3 scripts/setup_data.py --venv-only
 ```
 
-ハーネスはコードベースからブリーフを起草し、`persona-brief-auditor` がコード上の根拠を欠く文を削り、国ごとに約1,000人を標本抽出し、10人の国別アナリストを互いに見えない状態で並列に走らせ、市場横断で統合し、最終文書を書く前に敵対的クリティックへ渡す。通しでおよそ30分。
+### 方法 B — 63MB 10か国ライトパックで60秒体験
 
-### 国を絞り、問いを研ぐ
-
-```
-TripRollのブリーフで韓国・日本・ベトナムだけ、各1000人。一般的なユースケースは
-不要 — 旅行1回9,900ウォンの単発課金と月額サブスクのどちらが刺さるかを、
-3市場それぞれで判定して。
+```bash
+git clone https://github.com/Dominic-DK/persona-lightsim && cd persona-lightsim
+python3 scripts/setup_data.py        # 63MB ライトパック(10か国×1万人, 15カラム) + pyarrow venv 作成
 ```
 
-軸を指定すると、全アナリストがその軸で標本を洗う。効く軸: 価格構造の比較、機能の優先順位、ポジショニングとメッセージ、離脱リスク、特定セグメントの実サイズ。
+全スクリプトは63MB ライトパックと26カラム公式データの両方で動作します（深い IDI/FGI や世帯・住居条件フィルタには公式26カラム版を推奨）。スキル文書の言語切替: `python3 scripts/set_language.py en` / `ko`。
 
-### セグメントに絞る
+## 5つのスキルの使い方（Research Ladder）
 
+1. **`persona-research`（統合オーケストレーター）:** 意思決定・仮説（`falsify_if`）・ガイドリントから、サーベイ・IDI・FGI・6ゲート監査・`research_board.html` 生成までを一貫進行。
+2. **`persona-lightsim`（割当サーベイ＆2パス軽量シミュレーション）:** 25人単位の並列バッチ判定 → サブグループ分岐アラート付き決定論集計 → mean-field 2パス再注入 → セグメントカード蒸留 → ローカル SQLite パック（8種クエリ）。
+3. **`persona-idi`（1:1 隔離デプスインタビュー＆ライブ対話）:** 1人1隔離コンテキストで最近の具体体験から5〜7ターン深掘りし、最後に2〜3案を比較。両側ステークホルダー交差検証や、ターミナル／エージェント上での**ライブ対話（`live-idi`）**にも対応。
+4. **`persona-fgi`（4〜8人フォーカスグループ）:** Round 0 ブラインド事前立場固定 → 少数意見保護付き3ラウンド議論 → Round 4 個別デブリーフで「真の論拠による変化」と「同調」を分離計測。
+5. **`persona-country-analysis`（国別スクリーニング）:** 現地語キーワード実カウント＋サブグループクロス集計＋誤検出の正直報告＋30人以上の精読で7セクションレポートを作成。
+
+## ローカル LLM でのオフライン実行（API コスト 0）
+
+LM Studio・`llama-server`・Ollama が起動していれば、端末から直接実行できます。
+
+```bash
+HARNESS=.claude/skills/persona-lightsim/scripts/interview_harness.py
+python3 "$HARNESS" detect-local
+python3 "$HARNESS" run-survey --study-dir <dir> --personas <jsonl> --batch-size 5
+python3 "$HARNESS" run-idi    --packet <dir>/idi/packets/IDI-01.json --out <dir>/idi/transcripts --turns 5
+python3 "$HARNESS" live-idi   --packet <dir>/idi/packets/IDI-01.json --out <dir>/idi/transcripts
+python3 "$HARNESS" run-fgi    --session <dir>/fgi/sessions/FGI-01.json --out <dir>/fgi/transcripts
 ```
-同じTripRollブリーフで韓国 + シンガポール、n=1000。複数人で旅行する層 —
-友人・カップル・親族 — に焦点を当てて。結論を出す前に、そのセグメントが
-各標本で実際に何%なのかを数えて。
-```
-
-### 軽量シミュレーションと再利用パック
-
-```
-監査済みのQuest15ブリーフで韓国100人の軽量シミュレーションを回して:
-バッチ判定、意見再注入の2次パス、セグメントカード蒸留、sqliteパックのビルドまで。
-1次・2次それぞれの受容と支払いの分布を見せて。
-```
-
-100人はパスあたりエージェント呼び出し4回(1回で25人を判定)、2パスで8回、その間に決定的な集計が1段入る。得られるのは個人ごとの受容/支払い/反論の判定、1次パスの意見要約を2次に再注入した結果、標本原文の引用を伴うセグメントカード、そしてクエリ可能なsqliteパック。
-
-### まだレポジトリがない場合
-
-```
-コードはまだない、アイデア段階。[何をするものか、誰のためか、いくら取るか、
-具体的な事実を3〜4文。] これでブリーフを作って、検証できないものは全部
-「仮定」と印を付けて、フランスとベルギーをn=1000でユースケースと価格。
-```
-
-この場合、監査者が突き合わせるコードがないので文は仮定として印付けされ、アナリストも仮定として扱う。ブリーフが分析全体の天井になる — 曖昧に入れれば曖昧に出てくる。
-
-### 追加依頼
-
-どちらのスキルも既存の `_workspace/` を検出し、変わった部分だけ回し直す:
-
-- *「韓国レポートだけやり直して、今度はひとり旅の観点で」*
-- *「既存のランにインドを追加して」*
-- *「ブリーフが変わった — 広告付き無料モデルになった。判定だけ更新して、標本とカードの不変部は残して」*
-- *「カードを蒸留し直して、1枚あたり根拠引用3つ以上で」*
-- *「パックに支払いセグメントを問い合わせて」* — パックが答えるクエリは `payment_segments`、`top_objections`、`card_evidence --card <card_id>`
-
-### 「条件」が実際に適用される場所
-
-サンプラーが取る引数は `--countries`、`--n`、`--seed` だけで、人口統計フィルタは存在しない。したがって「30代女性だけ」「複数人で旅行する層」といった条件は抽出ではなく**分析段階で**適用される: キーワードと人口統計のスクリーニングで絞り、代表標本の中での実カウントをレポートが明示する。たいていはこれが欲しい結果だ — 事前に絞ったプール内の比率ではなく、人口内の比率なので。
-
-本当にハードフィルタが要るなら明示的に頼めばいい(「30〜39歳だけ残して分析して」)。エージェントが標本JSONLを後処理でフィルタする。ただしそのレポートの%はフィルタ後プール基準になり、全標本ランとは直接比較できない。
-
-### ディスクに残るもの
-
-| パス | 内容 |
-|---|---|
-| `_workspace/persona-research/` | ブリーフ、国別標本、国別レポート、クリティック所見 — 監査証跡 |
-| `docs/research/persona-{product}-{YYYY-MM}.md` | 最終の市場横断ドキュメント |
-| `_workspace/persona-lightsim/` | スライス、1次・2次の判定、集計、`cards.json` |
-| `_workspace/persona-lightsim/persona_pack.sqlite3` | クエリ可能なパック(+ `_nodes.json` エクスポート) |
-
-標本はシードから再現できるため、再実行時は既定で引き直さず既存標本を再利用する。
 
 ## 構成
 
-| 要素 | 役割 |
+| コンポーネント | 役割 |
 |---|---|
-| `.claude/skills/persona-research` | オーケストレーター: ブリーフ監査 → サンプリング → 国別分析ファンアウト → 統合 → QA |
-| `.claude/skills/persona-country-analysis` | 単位方法論: 実カウントスクリーニング → 精読 → 7セクションレポート |
-| `.claude/skills/persona-lightsim` | 対話なしシミュレーション: バッチ判定(1呼び出し=25人) → 決定的集計 → 世論再注入2次パス → セグメントカード → ローカルパック |
-| `.claude/agents/persona-*` (5種) | brief-auditor / country-analyst / synthesis-critic / batch-judge / distiller |
-| `scripts/setup_data.py` | ライトデータのダウンロード(sha256固定マニフェスト) + venv構成 |
-| `scripts/set_language.py` | アクティブなスキル・エージェント文書を`en`/`ko`で切替 |
+| `.claude/skills/persona-research` | 統合オーケストレーター + `sample_personas.py` v2（均等／条件／割当／`--full` 26カラム） |
+| `.claude/skills/persona-lightsim` | 割当サーベイ＆2パス + `interview_harness.py` / `aggregate_judgments.py` / `build_opencrab_pack.py` / `local_llm.py` |
+| `.claude/skills/persona-idi` | 1:1 隔離深掘りインタビュー・両側交差検証・ライブ対話 |
+| `.claude/skills/persona-fgi` | 4〜8人フォーカスグループ（ブラインド事前立場・少数保護・事後デブリーフ） |
+| `.claude/skills/persona-country-analysis` | 国別実カウントスクリーニング・サブグループ集計・7セクションレポート |
+| `.claude/agents/persona-*` (8種) | `brief-auditor` / `country-analyst` / `batch-judge` / `distiller` / `idi-interviewer` / `respondent` / `fgi-moderator` / `synthesis-critic`（すべて `model: inherit`） |
+| `tests/` | エージェント契約テスト + v2 ハーネス決定論 E2E テスト |
 
-元ハーネスでのパイプライン全体の実測値: バッチ判定スキーマ有効99/99、2次パスの意見変化率24.2%(0%でも100%でもない — mean-field再注入が実際に機能することを実証)、カードの根拠引用39/39をサンプル原文と照合検証。
+## 実使用サンプル出力
 
-## データ
+- [`examples/quest15/`](examples/quest15/) — 位置ベース・マイクロクエスト iOS アプリ（10か国ラン）
+- [`examples/triproll/`](examples/triproll/) — 旅行共同フィルムロール iOS アプリ（10か国ラン）
+- [`examples/sample-personas.md`](examples/sample-personas.md) — 国あたり n=1,000（seed 42）標本フォーマット例
 
-`scripts/setup_data.py`が取得するのは**ライトパック** — [`dominicDK94/nemotron-personas-lite`](https://huggingface.co/datasets/dominicDK94/nemotron-personas-lite) — NVIDIA Nemotron-Personas(CC-BY-4.0)の派生再配布版:
+## 注意事項とライセンス
 
-- 10か国: ベルギー・ブラジル・エルサルバドル・フランス・インド・日本・韓国・シンガポール・米国・ベトナム
-- 国あたり10,000人、原本0.1M~1.2Mからシード42固定抽出
-- 26カラム中ハーネスが読む15カラムのみ保持、長い叙述フィールドは300~400字にトリム
-- 原本のシャード構造を保存(ベルギーの言語クォータ、インドの英語のみ) — サンプラーはライト/フルデータで無修正で動作
-- **合計~63MB**(原本は~24GB)
-
-トリムなしのフルデータが必要な場合はNVIDIAの原本をHuggingFaceから取得し、環境変数で指定する:
-
-```bash
-export NEMOTRON_PERSONAS_BASE=/path/to/full-data   # nemotron-personas-*/ の親ディレクトリ
-```
-
-## 注意と限界
-
-- ペルソナは合成された人口構成であり行動ログではない。すべてのスキルが結論を**「方向性の仮説」**として書き、実験での検証を強制する。
-- 軽量シミュレーションは**mean-field近似**: 同調・硬化といった1次の社会効果は捉えるが、エコーチェンバー・伝播力学といった構造効果は範囲外。
-- エージェント定義のデフォルトは`model: opus` — `.claude/agents/*.md`で変更可能。
-
-## ライセンス
-
-コード: [MIT](LICENSE)。ライトデータセット: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)、NVIDIA Nemotron-Personas(© NVIDIA, CC-BY-4.0)の派生 — 帰属表示の詳細はデータセットカードを参照。
+- **Agreement is not fidelity:** ペルソナは統計ベースの合成人口であり、実際の行動ログではありません。全レポートと HTML ボードに「検証前の仮説」ラベルを固定し、最終判断前の実ユーザー検証チェックリストを必須としています。
+- **ライセンス:** コード [MIT](LICENSE)。データセット [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)（NVIDIA [Nemotron-Personas](https://huggingface.co/nvidia) および派生ライトパック [`dominicDK94/nemotron-personas-lite`](https://huggingface.co/datasets/dominicDK94/nemotron-personas-lite)）。
