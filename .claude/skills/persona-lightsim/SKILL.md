@@ -126,3 +126,24 @@ python3 "$SCRIPTS/interview_harness.py" render-board \
 | Model convergence warning (`convergence.warning=true`) | Surface prominently in report/board and prioritize for real user interviews |
 | Subgroup divergence alert fired | Never quote global mean alone — report split axes and follow up with `persona-idi` |
 | Pass 2 shift rate 0% or 100% | Inspect neutral framing of opinion summary, rerun once, and flag if persistent |
+
+## Stage 2 (v2.1): Monetization Elasticity & Model-Fit Ladder (`scripts/monetization_ladder.py`)
+
+After Stage 1 Pass 2 equilibrium identifies active users and free-tier cannibalization, run a paired Stage 2 stress-test across **3 price points** (Low discounted / Base / High premium with quality proof) and **5 monetization models** (`free_rewarded_ad`, `micro_credit`, `subscription`, `lifetime`, `free_only`/`reject`):
+
+```bash
+python3 scripts/monetization_ladder.py prepare \
+  --personas <run dir>/personas/<study>.jsonl \
+  --baseline-judgments <run dir>/judgments --baseline-pass pass2 \
+  --config <run dir>/monetization_config.json --scope active_only \
+  --out <run dir>/stage2_monetization
+
+python3 scripts/monetization_ladder.py aggregate \
+  --personas <run dir>/personas/<study>.jsonl \
+  --baseline-judgments <run dir>/judgments --baseline-pass pass2 \
+  --ladder-judgments <run dir>/stage2_monetization/judgments \
+  --spec <run dir>/stage2_monetization/ladder_spec.json \
+  --out <run dir>/stage2_monetization/aggregate
+```
+
+Outputs include price elasticity revenue indices, rewarded-ad viral vs brand-damage churn (`churn_brand_damage`), free-limit paradox rate (`free_limit_paradox`), Exact two-sided McNemar `p`-value vs Stage 1, and `stage3_idi_recommended_idxs` for Stage 3 isolated `persona-idi`.
