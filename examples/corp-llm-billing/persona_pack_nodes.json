@@ -1,0 +1,1891 @@
+{
+  "resource::pp:brief:corp-llm-billing": {
+    "space": "resource",
+    "node_type": "ProductBrief",
+    "node_id": "pp:brief:corp-llm-billing",
+    "properties": {
+      "name": "corp-llm-billing",
+      "source_path": "examples/corp-llm-billing/brief.md",
+      "loaded_at": "2026-12-30T04:36:39.883071+00:00"
+    },
+    "updated_at": "2026-12-30T04:36:39.883162+00:00"
+  },
+  "concept::pp:segment:비용충격-하이브리드선회-임원": {
+    "space": "concept",
+    "node_type": "Segment",
+    "node_id": "pp:segment:비용충격-하이브리드선회-임원",
+    "properties": {
+      "label": "비용충격_하이브리드선회_임원",
+      "country": "korea",
+      "size_pct": 25.0
+    },
+    "updated_at": "2026-12-30T04:36:39.883330+00:00"
+  },
+  "concept::pp:card:exec-hybrid-pivot": {
+    "space": "concept",
+    "node_type": "PersonaCard",
+    "node_id": "pp:card:exec-hybrid-pivot",
+    "properties": {
+      "label": "서성묵 (38세·남·전북 부안·기업 고위 임원)",
+      "country": "korea",
+      "demographics": "38세 남자, 전북 부안군, 4년제 대학교, 기업 고위 임원",
+      "narrative": "부안 금속 제련 공장에서 수학적 모델링으로 생산 수율을 0.1%라도 끌어올리려 매달리며 전 공정 스마트 팩토리 자동화를 추진하는 젊은 임원."
+    },
+    "updated_at": "2026-12-30T04:36:39.883339+00:00"
+  },
+  "resource::pp:evidence:exec-hybrid-pivot:0": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:exec-hybrid-pivot:0",
+    "properties": {
+      "quote": "서성묵 씨는 부안의 금속 제련 공장에서 수학적 모델링을 활용해 생산 수율을 0.1%라도 더 끌어올리는 정밀한 공정 관리에 집착합니다.",
+      "persona_idx": 8,
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "field": "professional_persona"
+    },
+    "updated_at": "2026-12-30T04:36:39.883368+00:00"
+  },
+  "concept::pp:judgment:corp-llm-billing:exec-hybrid-pivot": {
+    "space": "concept",
+    "node_type": "Judgment",
+    "node_id": "pp:judgment:corp-llm-billing:exec-hybrid-pivot",
+    "properties": {
+      "adoption": "yes",
+      "payment": "freemium",
+      "key_reason": "반복 에이전트 과금이 정액 대비 수십-수백 배 뛸 수 있다는 실측을 보고 순수 API 고집을 접고 설비 파이프라인만 캐싱 API, 개인 분석은 정액 플랜으로 분리하는 하이브리드로 선회.",
+      "key_objection": "공정 센서 로그 연동 파이프라인에 무한 재시도 방지와 토큰 상한 경보를 촘촘히 설계해야 한다.",
+      "opinion_shift": "softened"
+    },
+    "updated_at": "2026-12-30T04:36:39.883376+00:00"
+  },
+  "concept::pp:segment:섀도우묵인철회-차단선회-임원": {
+    "space": "concept",
+    "node_type": "Segment",
+    "node_id": "pp:segment:섀도우묵인철회-차단선회-임원",
+    "properties": {
+      "label": "섀도우묵인철회_차단선회_임원",
+      "country": "korea",
+      "size_pct": 18.0
+    },
+    "updated_at": "2026-12-30T04:36:39.883386+00:00"
+  },
+  "concept::pp:card:exec-shadow-to-block": {
+    "space": "concept",
+    "node_type": "PersonaCard",
+    "node_id": "pp:card:exec-shadow-to-block",
+    "properties": {
+      "label": "류광수 (57세·남·경남 창원·기업 고위 임원)",
+      "country": "korea",
+      "demographics": "57세 남자, 경남 창원시 마산합포구, 4년제 대학교, 기업 고위 임원",
+      "narrative": "창원 물류센터 현장에서 작업복 차림으로 현장 직원들과 믹스커피를 마시며 운송 병목과 갈등을 중재하는 실무형 베테랑 임원."
+    },
+    "updated_at": "2026-12-30T04:36:39.883390+00:00"
+  },
+  "resource::pp:evidence:exec-shadow-to-block:0": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:exec-shadow-to-block:0",
+    "properties": {
+      "quote": "류광수 씨는 창원 물류센터 현장에서 작업복 차림으로 노동자들과 믹스커피를 마시며 갈등을 중재하는 유연한 임원입니다.",
+      "persona_idx": 18,
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "field": "professional_persona"
+    },
+    "updated_at": "2026-12-30T04:36:39.883397+00:00"
+  },
+  "concept::pp:judgment:corp-llm-billing:exec-shadow-to-block": {
+    "space": "concept",
+    "node_type": "Judgment",
+    "node_id": "pp:judgment:corp-llm-billing:exec-shadow-to-block",
+    "properties": {
+      "adoption": "no",
+      "payment": "none",
+      "key_reason": "직원의 개인 계정 사용·공유가 Shadow AI 유출과 약관 위반에 해당하고 API 비용 폭증 위험도 크다는 사실에 부담을 느껴, 기존 묵인에서 전사 지침 수립 전 사용 중단으로 방어 태세를 굳힘.",
+      "key_objection": "서류 행정 여력이 부족한 물류센터에서 별도 보안 감사와 월 과금 통제를 자체 수행하기 어렵다.",
+      "opinion_shift": "hardened"
+    },
+    "updated_at": "2026-12-30T04:36:39.883403+00:00"
+  },
+  "concept::pp:segment:보안통제-엔터프라이즈구독확정-임원": {
+    "space": "concept",
+    "node_type": "Segment",
+    "node_id": "pp:segment:보안통제-엔터프라이즈구독확정-임원",
+    "properties": {
+      "label": "보안통제_엔터프라이즈구독확정_임원",
+      "country": "korea",
+      "size_pct": 24.0
+    },
+    "updated_at": "2026-12-30T04:36:39.883411+00:00"
+  },
+  "concept::pp:card:exec-enterprise-seat": {
+    "space": "concept",
+    "node_type": "PersonaCard",
+    "node_id": "pp:card:exec-enterprise-seat",
+    "properties": {
+      "label": "한정민 (52세·여·대전 서구·기업 고위 임원)",
+      "country": "korea",
+      "demographics": "52세 여자, 대전 서구, 4년제 대학교, 기업 고위 임원",
+      "narrative": "대전 금융권에서 복잡한 자금 흐름 속 리스크를 냉철하게 찾아내고 차분한 논리로 협상을 주도하는 리스크 관리 중심 임원."
+    },
+    "updated_at": "2026-12-30T04:36:39.883414+00:00"
+  },
+  "resource::pp:evidence:exec-enterprise-seat:0": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:exec-enterprise-seat:0",
+    "properties": {
+      "quote": "한정민 씨는 금융권 임원으로서 복잡한 자금 흐름 속에서 리스크를 귀신같이 찾아내며, 차가운 논리로 협상을 주도합니다.",
+      "persona_idx": 22,
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "field": "professional_persona"
+    },
+    "updated_at": "2026-12-30T04:36:39.883431+00:00"
+  },
+  "concept::pp:judgment:corp-llm-billing:exec-enterprise-seat": {
+    "space": "concept",
+    "node_type": "Judgment",
+    "node_id": "pp:judgment:corp-llm-billing:exec-enterprise-seat",
+    "properties": {
+      "adoption": "yes",
+      "payment": "monthly",
+      "key_reason": "헤비 API 비용 폭증 위험을 피하면서도 기업용 팀·엔터프라이즈 구독으로 DPA·학습 미사용·관리자 통제를 적법하게 확보할 수 있음을 확인해 타진에서 정식 좌석 도입 찬성으로 확정.",
+      "key_objection": "임직원 개인 계정 접속을 네트워크 단에서 차단하고 좌석당 사용 로그를 분기마다 점검해야 한다.",
+      "opinion_shift": "softened"
+    },
+    "updated_at": "2026-12-30T04:36:39.883437+00:00"
+  },
+  "concept::pp:segment:erp통합-게이트웨이api고수-ict임원": {
+    "space": "concept",
+    "node_type": "Segment",
+    "node_id": "pp:segment:erp통합-게이트웨이api고수-ict임원",
+    "properties": {
+      "label": "ERP통합_게이트웨이API고수_ICT임원",
+      "country": "korea",
+      "size_pct": 5.0
+    },
+    "updated_at": "2026-12-30T04:36:39.883445+00:00"
+  },
+  "concept::pp:card:exec-pure-api-gateway": {
+    "space": "concept",
+    "node_type": "PersonaCard",
+    "node_id": "pp:card:exec-pure-api-gateway",
+    "properties": {
+      "label": "김광명 (49세·남·경기 이천·기업 고위 임원)",
+      "country": "korea",
+      "demographics": "49세 남자, 경기 이천시, 4년제 대학교, 기업 고위 임원",
+      "narrative": "이천 기계 설비 공장에서 자동화율 95% 달성을 목표로 공정 데이터를 매일 분석하며 스마트 팩토리와 ERP 고도화를 지휘하는 ICT 전략가."
+    },
+    "updated_at": "2026-12-30T04:36:39.883449+00:00"
+  },
+  "resource::pp:evidence:exec-pure-api-gateway:0": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:exec-pure-api-gateway:0",
+    "properties": {
+      "quote": "김광명 씨는 이천의 기계 설비 공장에서 생산 라인의 병목 구간을 찾아내어 실시간으로 해결하는 스마트 팩토리 구축의 핵심 전략가입니다.",
+      "persona_idx": 16,
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "field": "professional_persona"
+    },
+    "updated_at": "2026-12-30T04:36:39.883454+00:00"
+  },
+  "concept::pp:judgment:corp-llm-billing:exec-pure-api-gateway": {
+    "space": "concept",
+    "node_type": "Judgment",
+    "node_id": "pp:judgment:corp-llm-billing:exec-pure-api-gateway",
+    "properties": {
+      "adoption": "yes",
+      "payment": "paid",
+      "key_reason": "ERP·설비 제어 통합의 상업 API 필수성과 라이트 사무직 월 2-5달러 원가 우위가 공장 구조에 맞아 캐싱·상한 조건부 단일 사내 API 게이트웨이 입장을 유지.",
+      "key_objection": "일부 개발·설비 담당자의 반복 쿼리가 급증할 때 자동 차단되는 토큰 상한 장치를 게이트웨이에 필수 탑재해야 한다.",
+      "opinion_shift": "none"
+    },
+    "updated_at": "2026-12-30T04:36:39.883459+00:00"
+  },
+  "concept::pp:segment:코딩비용충격-하이브리드설계-관리자-개발자": {
+    "space": "concept",
+    "node_type": "Segment",
+    "node_id": "pp:segment:코딩비용충격-하이브리드설계-관리자-개발자",
+    "properties": {
+      "label": "코딩비용충격_하이브리드설계_관리자·개발자",
+      "country": "korea",
+      "size_pct": 14.0
+    },
+    "updated_at": "2026-12-30T04:36:39.883466+00:00"
+  },
+  "concept::pp:card:mgr-it-hybrid-architect": {
+    "space": "concept",
+    "node_type": "PersonaCard",
+    "node_id": "pp:card:mgr-it-hybrid-architect",
+    "properties": {
+      "label": "권경민 (39세·남·울산 남구·전산 개발 관리자) / 이승환 (44세·남·광주·SW 프로그래머)",
+      "country": "korea",
+      "demographics": "39-44세 남자, 비수도권 제조·인쇄 SW 실무 및 전산 관리자",
+      "narrative": "공정 자동화·소프트웨어 설계를 담당해 기술 구조는 이해하지만, 경영진의 변동비 예산 경계와 개발자 헤비 토큰 소모 사이에서 현실적 균형을 찾는 실무 리더."
+    },
+    "updated_at": "2026-12-30T04:36:39.883470+00:00"
+  },
+  "resource::pp:evidence:mgr-it-hybrid-architect:0": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:mgr-it-hybrid-architect:0",
+    "properties": {
+      "quote": "권경민 씨는 인쇄 공정 자동화 시스템의 설계부터 배포까지 도맡았던 꼼꼼한 관리자로, 현재는 울산 남구의 도서관으로 매일 아침 출근하며 전산 팀장으로의 복귀를 준비하고 있습니다.",
+      "persona_idx": 47,
+      "persona_uuid": "09aae3842174430b8315c273f3e62434",
+      "field": "professional_persona"
+    },
+    "updated_at": "2026-12-30T04:36:39.883475+00:00"
+  },
+  "resource::pp:evidence:mgr-it-hybrid-architect:1": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:mgr-it-hybrid-architect:1",
+    "properties": {
+      "quote": "이승환 씨는 광주 광산구의 인쇄 업체에서 복제 공정을 최적화하는 소프트웨어를 짜며 수학적 분석력을 발휘하지만",
+      "persona_idx": 63,
+      "persona_uuid": "ff314abd699445f2a651526c5b682c15",
+      "field": "professional_persona"
+    },
+    "updated_at": "2026-12-30T04:36:39.883480+00:00"
+  },
+  "concept::pp:judgment:corp-llm-billing:mgr-it-hybrid-architect": {
+    "space": "concept",
+    "node_type": "Judgment",
+    "node_id": "pp:judgment:corp-llm-billing:mgr-it-hybrid-architect",
+    "properties": {
+      "adoption": "yes",
+      "payment": "freemium",
+      "key_reason": "개발자 코딩 에이전트를 순수 API로 돌리면 1인당 월 500-2,500달러 이상 치솟는 실측과 경영진의 변동비 경계를 보고 개발 보조는 정액 좌석, 사내봇·시제품 연동만 상한 API로 쪼개는 하이브리드로 선회.",
+      "key_objection": "중소·중견기업 임원에게 변동비 예산 승인을 받으려면 호출 상한 잠금과 부서별 과금 배분을 먼저 증명해야 한다.",
+      "opinion_shift": "softened"
+    },
+    "updated_at": "2026-12-30T04:36:39.883485+00:00"
+  },
+  "concept::pp:segment:섀도우이탈-공식구독요구vs사용중단-일반사무직": {
+    "space": "concept",
+    "node_type": "Segment",
+    "node_id": "pp:segment:섀도우이탈-공식구독요구vs사용중단-일반사무직",
+    "properties": {
+      "label": "섀도우이탈_공식구독요구vs사용중단_일반사무직",
+      "country": "korea",
+      "size_pct": 14.0
+    },
+    "updated_at": "2026-12-30T04:36:39.883492+00:00"
+  },
+  "concept::pp:card:staff-shadow-split": {
+    "space": "concept",
+    "node_type": "PersonaCard",
+    "node_id": "pp:card:staff-shadow-split",
+    "properties": {
+      "label": "이정훈 (33세·남·경기 파주·회계 사무원) / 정정순 (50세·여·경기 화성·영업원)",
+      "country": "korea",
+      "demographics": "33-50세 남녀, 수도권 중소업체 회계·공단 영업 일반 직장인",
+      "narrative": "1차에서는 무료·개인 계정으로 엑셀 함수나 카탈로그 문구를 가볍게 물어보던 Shadow AI 사용자였으나, 보안·약관 경고를 듣고 두 갈래로 극명하게 갈라진 일반 직장인."
+    },
+    "updated_at": "2026-12-30T04:36:39.883496+00:00"
+  },
+  "resource::pp:evidence:staff-shadow-split:0": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:staff-shadow-split:0",
+    "properties": {
+      "quote": "이정훈 씨는 파주의 한 소매업체에서 엑셀 피벗 테이블과 복잡한 함수를 자유자재로 활용해 월별 매출 보고서를 뽑아내는 회계 사무원입니다.",
+      "persona_idx": 76,
+      "persona_uuid": "1a8656e182694ae99ea7477229a2de48",
+      "field": "professional_persona"
+    },
+    "updated_at": "2026-12-30T04:36:39.883501+00:00"
+  },
+  "resource::pp:evidence:staff-shadow-split:1": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:staff-shadow-split:1",
+    "properties": {
+      "quote": "정정순 씨는 화성시 공단 지역의 거친 현장 분위기를 꿰뚫고 있으며, 복잡한 합성 고무의 물성을 현장 작업자들이 단번에 알아듣게 설명하는 능력이 탁월합니다.",
+      "persona_idx": 87,
+      "persona_uuid": "407d7b53393d4c61b6c0ed85e3c23837",
+      "field": "professional_persona"
+    },
+    "updated_at": "2026-12-30T04:36:39.883505+00:00"
+  },
+  "concept::pp:judgment:corp-llm-billing:staff-shadow-split": {
+    "space": "concept",
+    "node_type": "Judgment",
+    "node_id": "pp:judgment:corp-llm-billing:staff-shadow-split",
+    "properties": {
+      "adoption": "maybe",
+      "payment": "monthly",
+      "key_reason": "30대 디지털 친화 사무직(이정훈)은 유출 우려를 털어낼 공식 팀 구독 지원을 요구한 반면, 50대 현장 영업직(정정순)은 사양서 유출·징계 위험을 감수할 이유가 없다며 개인 활용마저 중단으로 돌아섬.",
+      "key_objection": "소규모 사업장 대표에게 인당 월 20-25달러 구독비를 정식 경비로 설득하거나, 사내 공식 지침이 나오기 전까지 기밀 입력 기준이 불명확함.",
+      "opinion_shift": "softened"
+    },
+    "updated_at": "2026-12-30T04:36:39.883510+00:00"
+  },
+  "concept::pp:decision:corp-llm-billing": {
+    "space": "concept",
+    "node_type": "Decision",
+    "node_id": "pp:decision:corp-llm-billing",
+    "properties": {
+      "study_id": "corp-llm-billing",
+      "created_at": "2026-12-23T09:15:00+09:00",
+      "owner": "DK",
+      "epistemic_label": "합성 응답 · 검증 전 가설",
+      "decision": "한국 기업의 직급별(실무자·IT·관리자·임원/오너) LLM 도입 방식(구독제 vs API vs 하이브리드)에서, 비용 폭증 구조와 적법 서빙·약관 제약 브리핑 전후의 인식 격차와 의향 전환선을 검증한다",
+      "decision_before": "회사 레벨에서 적법하게 LLM을 쓰려면 결국 API로 가야 하며, 임원·오너가 비용 폭증과 약관 제약을 알게 되면 도입 의향이 크게 흔들릴 것이다",
+      "decision_after_candidate": "임원·오너의 84%는 사전에 헤비 사용 API 비용 폭증과 구독 공유·백엔드 서빙 약관 제약을 온전히 알지 못했으나, 사실을 브리핑하면 52%가 입장을 바꾸며(전체 52%), 순수 전사 API(전체 7명→5명, 임원 2명→1명)로 쏠리지 않고 ① 개인 구독 섀도우 붕괴(17명→3명), ② 하이브리드 분리(16명→25명, 임원 4명→7명) 및 기업용 팀·엔터프라이즈 정액 구독(23명→24명)으로의 양성화, ③ 비용·보안 이중 부담에 따른 방어적 차단·보류(37명→43명, 임원 9명→11명)로 양극화된다. 따라서 B2B 제안·사내 도입 전략은 '전사 API 강제 전환'이 아니라 '업무 보조용 팀/엔터프라이즈 구독 + 자동화·서빙 구간 상한 통제 API의 하이브리드 분리'로 프레이밍해야 경영진 저항을 돌파할 수 있다(합성 응답 가설 · 실제 임원 인터뷰 검증 필요).",
+      "baseline_market_reality": {
+        "source_summary": "삼성SDS 국내 기업 생성형 AI 도입 의사결정권자 설문 및 메가존클라우드·IDG·글로벌 벤더(OpenAI/Anthropic) 공개 정책 종합(2025-2026)",
+        "korea_enterprise_adoption_rate": "약 55-61% 도입 중(준비 포함 85% 이상 전망), 전사 내재화 단계는 약 6-7%",
+        "korea_billing_split_overall": {
+          "enterprise_product_or_api": "약 26%",
+          "self_built_onprem_or_custom": "약 25%",
+          "employee_subscription_support": "약 25%",
+          "evaluating_or_not_yet": "약 24%"
+        },
+        "korea_split_by_company_size": {
+          "large_enterprise": "자체 구축 43% 중심",
+          "mid_sized": "기업용 상품·API 37% vs 구독 지원 36% vs 자체 구축 27%",
+          "smb_startup": "임직원 구독료 지원 50%로 압도적 1위"
+        }
+      },
+      "next_real_validations": [
+        "국내 중소·중견기업 대표이사·임원 8-10명 대상 실제 LLM 비용·약관 인지 및 결제 방식(법인카드 개인구독 vs Team/Enterprise vs API) 인터뷰",
+        "개발팀 보유 기업 CTO·팀장 5-8명 대상 코딩 에이전트(Claude Code/Codex 등) API 종량제 실과금 vs 정액 구독 비교 사례 수집",
+        "기업 정보보안·법무 담당자 3-5명 대상 섀도우 AI(개인 구독 계정 공유 및 OAuth 우회 자동화) 감사 기준 확인",
+        "일반 비개발 사무직 10명 대상 실제 월간 LLM 토큰 사용량 로그 측정(라이트 유저 API 원가 vs 인당 $25 구독료 손익분기 검증)",
+        "실제 국내 기업 대상 구독제→하이브리드(팀 구독 + 서빙 API) 전환 시 도입 장벽 및 예산 승인 절차 확인"
+      ]
+    },
+    "updated_at": "2026-12-30T04:36:39.883564+00:00"
+  },
+  "concept::pp:hypothesis:corp-llm-billing:h1": {
+    "space": "concept",
+    "node_type": "Hypothesis",
+    "node_id": "pp:hypothesis:corp-llm-billing:h1",
+    "properties": {
+      "id": "H1",
+      "statement": "임원·오너(exec_owner) 그룹의 60% 이상은 사전에 헤비 사용 시 API 비용 폭증 구조와 구독 공유·백엔드 서빙의 약관 제약을 동시에 정확히 인지하지 못한다",
+      "target_group": "executive_owner",
+      "closed_question": "사전 인지 상태(awareness)가 both_aware가 아닌 비율",
+      "open_question": "현재 회사에서 직원들이 쓰는 LLM을 어떤 과금·보안 구조로 이해하고 있는가",
+      "falsify_if": "1차 블라인드 판정에서 exec_owner의 both_aware 비율이 40% 이상이면 가설을 기각한다",
+      "metric_rule": {
+        "type": "rate_equals",
+        "quota_segment": "exec_owner",
+        "field": "awareness",
+        "values": [
+          "neither_aware",
+          "cost_only",
+          "compliance_only"
+        ],
+        "falsify_op": "<",
+        "falsify_threshold": 0.6
+      },
+      "signal_eval": {
+        "id": "H1",
+        "statement": "임원·오너(exec_owner) 그룹의 60% 이상은 사전에 헤비 사용 시 API 비용 폭증 구조와 구독 공유·백엔드 서빙의 약관 제약을 동시에 정확히 인지하지 못한다",
+        "signal": "COUNTER_SIGNAL",
+        "observed_value": 0.28,
+        "threshold": "< 0.6",
+        "n": 25,
+        "falsify_if": "1차 블라인드 판정에서 exec_owner의 both_aware 비율이 40% 이상이면 가설을 기각한다",
+        "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+      }
+    },
+    "updated_at": "2026-12-30T04:36:39.883701+00:00"
+  },
+  "concept::pp:hypothesis:corp-llm-billing:h2": {
+    "space": "concept",
+    "node_type": "Hypothesis",
+    "node_id": "pp:hypothesis:corp-llm-billing:h2",
+    "properties": {
+      "id": "H2",
+      "statement": "IT·개발 실무자(it_dev)와 임원·오너(exec_owner) 사이에 API·적법 아키텍처 전환 수용성 및 사전 인지에서 20%p 이상의 뚜렷한 직급 분기가 존재한다",
+      "target_group": "it_practitioner vs executive_owner",
+      "closed_question": "직급(quota_segment)별 API·적법 전환 의향(yes+maybe) 및 사전 인지 격차",
+      "open_question": "실무 기술 관점과 경영·예산 관점에서 어디서 인식이 갈리는가",
+      "falsify_if": "quota_segment 축에서 최대-최소 집단 간 yes_maybe_rate 격차가 20%p 미만이면 직급 분기 가설을 기각한다",
+      "metric_rule": {
+        "type": "rate_equals",
+        "quota_segment": "it_dev",
+        "field": "adoption",
+        "values": [
+          "yes",
+          "maybe"
+        ],
+        "falsify_op": "<",
+        "falsify_threshold": 0.55,
+        "subgroup_guard_axis": "quota_segment"
+      },
+      "signal_eval": {
+        "id": "H2",
+        "statement": "IT·개발 실무자(it_dev)와 임원·오너(exec_owner) 사이에 API·적법 아키텍처 전환 수용성 및 사전 인지에서 20%p 이상의 뚜렷한 직급 분기가 존재한다",
+        "signal": "SUPPORT_SIGNAL",
+        "observed_value": 0.72,
+        "threshold": "< 0.55",
+        "n": 25,
+        "falsify_if": "quota_segment 축에서 최대-최소 집단 간 yes_maybe_rate 격차가 20%p 미만이면 직급 분기 가설을 기각한다",
+        "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+      }
+    },
+    "updated_at": "2026-12-30T04:36:39.883714+00:00"
+  },
+  "concept::pp:hypothesis:corp-llm-billing:h3": {
+    "space": "concept",
+    "node_type": "Hypothesis",
+    "node_id": "pp:hypothesis:corp-llm-billing:h3",
+    "properties": {
+      "id": "H3",
+      "statement": "비용 폭증 현실(헤비 유저 월 500-2,500달러+ API 소진)과 적법 서빙 제약(개인/팀 구독 공용 공유·OAuth 백엔드 서빙 금지)을 브리핑하면 임원·오너의 35% 이상이 입장을 바꾸며, 순수 전사 API 대신 하이브리드(사람은 팀 구독 + 자동화/서빙만 API) 또는 팀 구독으로 재편된다",
+      "target_group": "executive_owner",
+      "closed_question": "2차 사실 브리프 주입 후 exec_owner의 입장 변화율 및 하이브리드/팀구독 선택 비율",
+      "open_question": "비용 폭증과 약관 리스크 중 무엇이 최종 의사결정을 더 강하게 꺾었는가",
+      "falsify_if": "2차 패스에서 exec_owner의 하이브리드·팀구독(freemium+monthly) 선택 비율이 40% 미만이거나 입장 변화율이 25% 미만이면 기각한다",
+      "metric_rule": {
+        "type": "rate_equals",
+        "quota_segment": "exec_owner",
+        "field": "payment",
+        "values": [
+          "freemium",
+          "monthly"
+        ],
+        "falsify_op": "<",
+        "falsify_threshold": 0.4
+      },
+      "signal_eval": {
+        "id": "H3",
+        "statement": "비용 폭증 현실(헤비 유저 월 500-2,500달러+ API 소진)과 적법 서빙 제약(개인/팀 구독 공용 공유·OAuth 백엔드 서빙 금지)을 브리핑하면 임원·오너의 35% 이상이 입장을 바꾸며, 순수 전사 API 대신 하이브리드(사람은 팀 구독 + 자동화/서빙만 API) 또는 팀 구독으로 재편된다",
+        "signal": "SUPPORT_SIGNAL",
+        "observed_value": 0.48,
+        "threshold": "< 0.4",
+        "n": 25,
+        "falsify_if": "2차 패스에서 exec_owner의 하이브리드·팀구독(freemium+monthly) 선택 비율이 40% 미만이거나 입장 변화율이 25% 미만이면 기각한다",
+        "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+      }
+    },
+    "updated_at": "2026-12-30T04:36:39.883726+00:00"
+  },
+  "concept::pp:hypothesis:corp-llm-billing:h4": {
+    "space": "concept",
+    "node_type": "Hypothesis",
+    "node_id": "pp:hypothesis:corp-llm-billing:h4",
+    "properties": {
+      "id": "H4",
+      "statement": "일반 사무·영업 직장인(office_staff)은 순수 API 종량제 직접 전환보다 회사가 안전하게 제공하는 팀 구독이나 사내 지정 도구를 선호하며, 순수 API(paid) 선택 비율은 25% 미만이다",
+      "target_group": "general_worker",
+      "closed_question": "office_staff의 payment=paid(순수 API) 및 preferred_solution 분포",
+      "open_question": "일반 사무직 입장에서 과금 방식보다 더 중요한 업무 마찰은 무엇인가",
+      "falsify_if": "office_staff의 순수 API(paid) 선택 비율이 25% 이상이면 기각한다",
+      "metric_rule": {
+        "type": "rate_equals",
+        "quota_segment": "office_staff",
+        "field": "payment",
+        "values": [
+          "paid"
+        ],
+        "falsify_op": ">=",
+        "falsify_threshold": 0.25
+      },
+      "signal_eval": {
+        "id": "H4",
+        "statement": "일반 사무·영업 직장인(office_staff)은 순수 API 종량제 직접 전환보다 회사가 안전하게 제공하는 팀 구독이나 사내 지정 도구를 선호하며, 순수 API(paid) 선택 비율은 25% 미만이다",
+        "signal": "SUPPORT_SIGNAL",
+        "observed_value": 0.08,
+        "threshold": ">= 0.25",
+        "n": 25,
+        "falsify_if": "office_staff의 순수 API(paid) 선택 비율이 25% 이상이면 기각한다",
+        "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+      }
+    },
+    "updated_at": "2026-12-30T04:36:39.883735+00:00"
+  },
+  "resource::pp:idi:corp-llm-billing:idi-01": {
+    "space": "resource",
+    "node_type": "InterviewTranscript",
+    "node_id": "pp:idi:corp-llm-billing:idi-01",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_idx": 8,
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "persona_name": "서성묵",
+      "quota_segment": "exec_owner",
+      "stakeholder_group": "executive_owner",
+      "one_liner": "수율 0.3% 올려서 연 1억 5천 아끼자고 API 종량제나 로컬 서버에 수억씩 태우면 그건 스마트 팩토리가 아니라 분식용 쇼룸입니다. 거창한 공정 AX는 접고 엔지니어 몇 명 정액 팀 구독만 씁니다.",
+      "stance_summary": {
+        "adoption": "maybe",
+        "conditions": [
+          "전사 공정 실시간 AX·API 에이전트·사내 로컬 LLM 서버 구축은 전면 폐기하고, 공정기술·품질관리 핵심 엔지니어 5-8명의 기업용 팀 정액 구독(인당 월 20-25달러, 연 200-300만 원 선) 업무 보조로만 축소 도입",
+          "데이터 학습 미사용 및 관리자 콘솔이 포함된 적법 기업용 팀 구독 사용, 고유 배합비·원가표 원천 데이터 입력 금지",
+          "추후 주간 작업 일지 배치 요약 등에 소량 API를 붙일 경우 월 20-30만 원 자동 차단 하드 캡 적용 및 전사 AI 연간 총지출 1,000만 원 이내 통제",
+          "진짜 수율 개선 자본 예산은 물리 설비(용해로 버너·자동 계량기·센서·PLC) 교체와 로컬 전통 수리 모델링에 집중 배분"
+        ],
+        "dealbreakers": [
+          "생성형 AI 전사 연간 총지출 1,000만 원 초과",
+          "로컬 LLM 서버 초기 구축비 5,000만 원 이상 또는 AI/MLOps 전담 인력 1명 이상 추가 채용 요구",
+          "월별 하드 캡(자동 차단) 없이 월 100만 원 이상 변동비가 발생할 수 있는 실시간 공정 API 연동",
+          "구독 계정 공유·비공식 자동화 연결 등 약관 위반 방식 또는 학습 허용 개인 계정 업무 투입",
+          "향후 공정 AX 재검토 시 실측 파일럿 기준 수율 0.3%p 이상 개선 및 18개월 이내 투자 회수 미입증"
+        ],
+        "ungrounded_assumptions": [
+          "프로필에 공장 매출 규모가 명시되어 있지 않아, 지방 중소·중견 금속 제련 라인의 일반적 수준인 연 매출 300억-500억 원대 및 수율 0.1%당 연 3,000만-5,000만 원 원가 절감 구조를 추정해 응답에 반영함",
+          "프로필에 사내 부서 인원 구성이 없어, 공정기술팀·품질관리팀 핵심 엔지니어 5-8명 및 기존 MES/PLC/수기 작업 일지 혼재 환경을 제련 공장 맥락에서 추정함",
+          "프로필에 전북 부안 지역 채용 시장 데이터가 직접 기재되어 있지는 않으나, 지역 공단 특성에 기반한 AI/MLOps 전담 인력 채용 난이도를 현장 추론으로 반영함"
+        ]
+      },
+      "turn_count": 6,
+      "epistemic_label": "합성 응답 · 검증 전 가설"
+    },
+    "updated_at": "2026-12-30T04:36:39.883839+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t1:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t1:0",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "code",
+      "label": "수율_하락_원인_역추적_병목",
+      "quote": "용해로랑 정련 라인에서 이유 모르게 수율이 0.2%에서 0.3%씩 뚝 떨어지는 로트가 한 달에 몇 번씩 터지는데, 그 원인을 역추적하는 겁니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883851+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t1:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t1:1",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "opportunity",
+      "label": "비정형_일지_설비로그_통합_자동화_니즈",
+      "quote": "현장 작업자들 수기 코멘트랑 설비 알람 로그, 교대 인수인계 텍스트까지 한데 묶어서 이상 징후를 실시간으로 짚어주고 최적 조업 조건을 추천해 주는 시스템을 꿈꿨죠."
+    },
+    "updated_at": "2026-12-30T04:36:39.883858+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t1:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t1:2",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "code",
+      "label": "스마트팩토리_실적과_공장장_야망",
+      "quote": "수율 0.1%라도 더 끌어올려서 제가 공장장 자리까지 치고 올라갈 결정적 실적이 되겠다 싶었습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883866+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t2:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t2:0",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "code",
+      "label": "수율_개선_절대금액_계산",
+      "quote": "수율 0.1% 올라갈 때 떨어지는 순 원가 절감액이 대략 연 3,000만에서 5,000만 원 선입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883872+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t2:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t2:1",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "code",
+      "label": "낙관적_연간_ROI_상한",
+      "quote": "수율을 0.3%에서 0.5%p까지 안정적으로 끌어올린다고 아주 낙관적으로 잡아도, 연 순절감 효과는 1억 5,000만에서 많아야 3억 원 정도예요."
+    },
+    "updated_at": "2026-12-30T04:36:39.883877+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t2:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t2:2",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "gap",
+      "label": "초기_AI_운영비_과소추정",
+      "quote": "사실 처음엔 기존 MES에 월 20달러짜리 AI 계정 몇 개나 가벼운 외주 소프트웨어 붙여서 연 몇천만 원이면 굴릴 수 있을 줄 알고 가볍게 생각한 면이 있었어요."
+    },
+    "updated_at": "2026-12-30T04:36:39.883882+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t3:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t3:0",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "caution",
+      "label": "구독_자동화_편법_차단_인지",
+      "quote": "팀장 계정 하나 결제해서 파이썬 스크립트로 로그 밀어 넣고 결과만 받아오면 싸지 않을까' 생각했는데, 그게 약관 위반으로 계정 막히고 법적 문제까지 터진다는 거잖아요."
+    },
+    "updated_at": "2026-12-30T04:36:39.883888+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t3:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t3:1",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "caution",
+      "label": "API_변동비로_인한_ROI_붕괴",
+      "quote": "우리가 목숨 걸고 수율 0.3%에서 0.5%p 올려서 아끼는 돈이 연 1억 5,000만에서 3억 원인데, 그걸 고스란히 API 공급사한테 변동비로 갖다 바치면 회사에 남는 게 마이너스 아니면 빵원입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883893+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t3:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t3:2",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "opportunity",
+      "label": "정형_공정은_전통_수리모델링_우위_재확인",
+      "quote": "온도, 전류, 배합비 같은 정형 수치는 제 전공인 전통 수리 모델링이나 가벼운 통계 코드로 로컬 PC에서 돈 거의 안 들이고 돌리면 되는 걸, 굳이 토큰당 과금되는 거대 언어모델에 24시간 태울 이유 자체가 없네요."
+    },
+    "updated_at": "2026-12-30T04:36:39.883898+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t4:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t4:0",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "caution",
+      "label": "물리_설비_교체_대비_로컬LLM_기회비용_열위",
+      "quote": "10억 원이면 우리 공장에서는 낡아서 덜컹거리는 용해로 버너랑 자동 계량기, 정밀 열전대 센서를 싹 갈아엎을 수 있는 돈입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883904+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t4:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t4:1",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "caution",
+      "label": "지방_공단_AI_전담인력_채용_불가",
+      "quote": "판교에서도 웃돈 주고 데려가는 AI 엔지니어가 전북 부안 공단에 내려와서 쇳물 냄새 맡으면서 서버 관리하겠습니까?"
+    },
+    "updated_at": "2026-12-30T04:36:39.883909+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t4:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t4:2",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "caution",
+      "label": "수십억_클러스터_현실성_전무",
+      "quote": "그 돈 있으면 공장 라인을 하나 증설하고 말지, 낡은 용해로 옆에 수십억짜리 GPU 서버실 지어 놓고 적자 내면 오너한테 바로 목 날아갑니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883926+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t5:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t5:0",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "code",
+      "label": "전사_공정AX_및_로컬서버_전면폐기",
+      "quote": "거창한 전사 공정 AX, 24시간 실시간 LLM 에이전트 연동, 사내 로컬 LLM 서버 구축은 오늘부로 완전히 접습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883931+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t5:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t5:1",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "code",
+      "label": "핵심_결단_팀구독_축소",
+      "quote": "수율 0.3% 올려서 연 1억 5천 아끼자고 API 종량제나 로컬 서버에 수억씩 태우면 그건 스마트 팩토리가 아니라 분식용 쇼룸입니다. 거창한 공정 AX는 접고 엔지니어 몇 명 정액 팀 구독만 씁니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883936+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t5:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t5:2",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "opportunity",
+      "label": "소수_엔지니어_팀구독_확실한_ROI",
+      "quote": "공정기술팀, 품질관리팀 핵심 엔지니어 5명에서 8명 정도가 기업용 팀 정액 구독을 인당 월 20에서 25달러 주고 쓰는 건 1년 다 합쳐 봐야 200에서 300만 원밖에 안 들거든요."
+    },
+    "updated_at": "2026-12-30T04:36:39.883945+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t6:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t6:0",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "caution",
+      "label": "연간_총지출_1000만원_상한선",
+      "quote": "생성형 AI 관련 전사 연간 총지출이 1,000만 원을 넘어가면 바로 기각합니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883951+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t6:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t6:1",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "caution",
+      "label": "로컬서버_5000만원_및_채용_즉시반려",
+      "quote": "로컬 LLM 서버 구축비로 초기 5,000만 원 이상 들거나 AI 전담 인력을 단 한 명이라도 새로 뽑아야 하는 기획안은 읽지도 않고 반려합니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883956+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t6:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t6:2",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "caution",
+      "label": "하드캡_없는_월100만원_초과_API_거부",
+      "quote": "상업용 API를 쓰더라도 월별 하드 캡 없이 사용량 따라 월 100만 원 이상 변동비가 튈 수 있는 실시간 연동 구조는 무조건 거부합니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883961+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-01:t6:3": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-01:t6:3",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "서성묵",
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "type": "caution",
+      "label": "재검토_최소조건_수율0.3p_18개월회수",
+      "quote": "파일럿 실측으로 수율 0.3%p 이상 개선해서 18개월 안에 투자금 회수한다는 숫자가 안 나오면 저는 도장 안 찍습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.883966+00:00"
+  },
+  "resource::pp:idi:corp-llm-billing:idi-02": {
+    "space": "resource",
+    "node_type": "InterviewTranscript",
+    "node_id": "pp:idi:corp-llm-billing:idi-02",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_idx": 18,
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "persona_name": "류광수",
+      "quota_segment": "exec_owner",
+      "stakeholder_group": "executive_owner",
+      "one_liner": "시스템에 AI 붙이자고 월 얼마 나올지 모르는 API 종량제에 백지수표를 쓰거나, 서버에 수억씩 태우고 구하지도 못할 AI 인력 뽑는 건 지금 우리 마진 구조에서는 자살행위입니다.",
+      "stance_summary": {
+        "adoption": "no",
+        "conditions": [
+          "창원 물류센터 단독 예산·인력 기반의 AX 도입은 전면 포기 및 동결",
+          "본사가 전사 비용과 보안을 책임지고 기존 물류 플랫폼 기본 기능으로 단가 부담 없이 내려주는 경우에만 제한적 재검토 가능",
+          "본사 보안 지침 완비 시 사무직 2-3명 일반 문서 보조용 월 10-20만 원(연 100-200만 원) 수준은 AX가 아닌 일반 사무 소프트웨어 범위로만 마지노선 인식"
+        ],
+        "dealbreakers": [
+          "개인·팀 구독 계정 공유 또는 배차·WMS 자동화 편법 연동에 따른 약관 위반 및 화주사 단가·운송 데이터 유출 리스크",
+          "일일 대량 물류 로그·서류 자동화 시 호출량 급증으로 월 정액 대비 수십-수백 배까지 치솟는 상한 없는 API 변동비",
+          "경량 온프레미스 서버 구축 1-5억 원 + 전담 인력 연 1-3억 원 및 전사 수십-수백억 원 규모의 CAPEX·OPEX와 지방 물류센터 AI 전담 인력 채용 불가 현실",
+          "정량적 비용 절감 근거 없이 센터 박리다매 마진에서 매달 고정·변동비를 태우고 추가 보안 단속 부담까지 떠안는 구조"
+        ],
+        "ungrounded_assumptions": [
+          "프로필에는 창원 물류센터 고위 임원이라는 직책만 명시되어 있어, 소속 기업의 전체 규모·본사 임원회의 구조·전사 IT 조직 유무는 한국 중견 물류센터 맥락으로 추정함",
+          "창원 물류센터의 구체적 영업이익률·운송 건당 마진, 일일 운송장·클레임 처리 건수, 현장직과 사무직 인력 비율(약 8:2 표현) 및 WMS 사용 여부는 프로필에 없어 물류센터 일반 운영 특성으로 추정함",
+          "센터장 재량 지불 한계선(연 100-200만 원)과 지게차·설비 품의 절차는 프로필에 없는 예산 운영 디테일로 추정함"
+        ]
+      },
+      "turn_count": 6,
+      "epistemic_label": "합성 응답 · 검증 전 가설"
+    },
+    "updated_at": "2026-12-30T04:36:39.884029+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t1:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t1:0",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "opportunity",
+      "label": "배차 꼬임 우회로 판단 및 현장 노하우 전수 니즈",
+      "quote": "사고나 지연이 떴을 때 대체 경로랑 배차 우선순위를 딱 정리해 주는 AI가 있으면 내 노하우도 좀 남겨 줄 수 있지 않을까 싶었죠."
+    },
+    "updated_at": "2026-12-30T04:36:39.884040+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t1:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t1:1",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "code",
+      "label": "서류 뭉치·정산·클레임 수작업 야근 피로",
+      "quote": "화주사 정산서, 파손이나 납기 지연 클레임 메일, 현장 인수인계 쪽지가 산더미처럼 쌓여 있는데 관리팀 직원들도 마감 때마다 그걸 일일이 엑셀에 옮기고 클레임 회신 쓰느라 야근을 밥 먹듯이 합니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884046+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t2:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t2:0",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "gap",
+      "label": "정량 ROI 미산출 상태의 감각적 기대",
+      "quote": "솔직하게 말씀드리면 엑셀 켜고 'AI 들이면 연 몇천만 원 절약된다' 하고 계산기 두드려 본 적은 단 한 번도 없습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884051+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t2:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t2:1",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "caution",
+      "label": "본사·외부 담론에 따른 AX 추격 조바심",
+      "quote": "본사 임원단이나 지역 거래처 모임 나가면 다들 AX 안 하면 도태된다고 난리니까, 우리 센터도 뒤처지면 안 되겠다는 조바심이 반, 내 책상 위 서류 뭉치 좀 치워 보고 싶다는 바람이 반이었던 셈입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884057+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t3:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t3:0",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "gap",
+      "label": "저가 개인 구독으로 업무 자동화 가능할 것이라는 사전 착각",
+      "quote": "저는 관리팀 대리 한두 명이 월 2-3만 원짜리 계정 끊어 놓고 거기에 배차표랑 정산 엑셀 던져서 정리하는 정도를 생각했거든요."
+    },
+    "updated_at": "2026-12-30T04:36:39.884062+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t3:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t3:1",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "caution",
+      "label": "일일 대량 물류 로그와 API 종량제 변동비 폭탄의 정면 충돌",
+      "quote": "하루에도 운송장, 입출고 내역, 화주사 메일이 수백 건에서 수천 건씩 쏟아지는데, 그걸 자동화로 묶었다가 호출량에 따라 월 수십 배에서 수백 배까지 요금이 뛴다고요?"
+    },
+    "updated_at": "2026-12-30T04:36:39.884067+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t3:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t3:2",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "code",
+      "label": "박리다매 운송 마진에서 예측 불가 비용 수용 불가",
+      "quote": "매달 얼마가 청구될지 모르는 변동비 폭탄을 배차 시스템에 달아 놓는다니, 하룻밤 사이 호출 꼬여서 몇백만 원 날아가면 그건 제가 센터에서 책임지고 시말서 써야 할 일입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884072+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t4:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t4:0",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "caution",
+      "label": "현장 필수 설비 투자 대비 과도한 온프레미스 구축·운영비",
+      "quote": "낡은 지게차 한 대 바꾸고, 상하차장 비 가림막 보수하고, 기사님들 대기실 에어컨 한 대 갈아 주는 데도 몇천만 원 품의서 올리면서 본사 눈치를 봅니다. 그런데 배차 좀 편하게 하고 서류 정리하자고 서버에 수억을 태웁니까."
+    },
+    "updated_at": "2026-12-30T04:36:39.884077+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t4:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t4:1",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "caution",
+      "label": "지방 물류센터의 AI 전담 엔지니어 채용 및 유지 불가능성",
+      "quote": "연봉 1억 넘는 AI 전담 엔지니어가 여기 창원 마산합포구 물류센터까지 내려와서 작업복 입고 현장 데이터 만져 줄 리가 없잖아요. 결국 유지보수도 못 하고 먼지 쌓인 고철 서버만 떠안게 될 게 뻔합니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884083+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t5:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t5:0",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "code",
+      "label": "3중 비용벽 확인 후 센터 차원 AX 전면 포기·동결 결단",
+      "quote": "저는 세 번째, 아예 포기하고 동결하는 쪽입니다. 창원 센터 차원의 AX 도입은 접습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884088+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t5:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t5:1",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "caution",
+      "label": "소규모 팀 구독 타협안도 현장 인력 비중·보안 관리 부담 대비 실익 없음 판정",
+      "quote": "사무직 몇 명 이메일 다듬고 공문 요약 좀 편하자고 매달 달러 결제 걸어 놓고, 혹시 화주사 운송 단가표라도 챗봇에 올릴까 봐 보안 단속까지 해야 한다면 그건 AX도 아니고 관리 부담만 하나 더 얹는 꼴입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884094+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t5:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t5:2",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "code",
+      "label": "현장 직접 소통 및 수작업 정리 방식의 경제적 우위 재확인",
+      "quote": "배차 꼬이면 그냥 지금처럼 내가 작업복 입고 현장 나가서 기사님들하고 믹스커피 한 잔 하면서 전화 돌려 푸는 게 훨씬 싸고 빠릅니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884100+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t6:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t6:0",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "code",
+      "label": "본사 임원회의에서 현장 마진 근거로 AX 예산 반대 공식 표명 의사",
+      "quote": "시스템에 AI 붙이자고 월 얼마 나올지 모르는 API 종량제에 백지수표를 쓰거나, 서버에 수억씩 태우고 구하지도 못할 AI 인력 뽑는 건 지금 우리 마진 구조에서는 자살행위입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884105+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t6:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t6:1",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "caution",
+      "label": "센터장 재량 지불 한계선(연 100-200만 원)은 AX 프로젝트 성립 불가 수준",
+      "quote": "사무직 두세 명 일반 문서 작성용으로 월 십몇만 원, 연 100-200만 원 정도가 끝인데, 그건 그냥 문서 편집기 하나 더 쓰는 거지 AX가 아니지 않습니까."
+    },
+    "updated_at": "2026-12-30T04:36:39.884110+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-02:t6:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-02:t6:2",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "류광수",
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "type": "opportunity",
+      "label": "여유 예산은 AI 대신 지게차 정비·비상 용차·현장 인력 보상에 우선 배정",
+      "quote": "차라리 센터에 여유 예산 몇천만 원이 생긴다면 AI가 아니라 지게차 정비하고, 성수기 비상 용차비 확보하고, 현장 반장님들 격려금 더 챙겨 주는 게 당장 내일 사고도 막고 마진도 지키는 길입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884115+00:00"
+  },
+  "resource::pp:idi:corp-llm-billing:idi-03": {
+    "space": "resource",
+    "node_type": "InterviewTranscript",
+    "node_id": "pp:idi:corp-llm-billing:idi-03",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_idx": 22,
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "persona_name": "한정민",
+      "quota_segment": "exec_owner",
+      "stakeholder_group": "executive_owner",
+      "one_liner": "수익은 안 잡히고 비용과 규제 리스크만 확실한 판에 '남들 다 하니까'라는 이유로 돈을 태울 수는 없습니다.",
+      "stance_summary": {
+        "adoption": "no",
+        "conditions": [
+          "전사 AX 재검토 조건: 모델 단가와 로컬 경량 모델 추론 성능이 개선되어 3년 이내 확정 순이익 기반의 손익분기점(ROI)을 숫자로 입증할 것",
+          "예외적 소액 경비(연 3천만 원 이하) 검토 조건: 핵심 리서치·PB 20-30명 대상 외부 공개 자료(공시·해외 시황) 분석 한정, 데이터 학습 미사용·감사로그 계약 명시, 내부 고객·여신 데이터 입력 원천 차단, 월 고정 정액제(변동비 0원)"
+        ],
+        "dealbreakers": [
+          "개인·팀 구독 계정 공유 또는 비공식 자동화 파이프라인 우회 연결(약관 위반 및 금감원·내부 감사 징계 리스크)",
+          "상한선이 닫히지 않은 종량제 API 변동비 구조(기대 수익 불확실 대비 하방 비용 무제한)",
+          "확정 현금흐름 증빙 없는 1억 원 이상 로컬 GPU 서버 구축(CAPEX) 및 전담 인력 증원",
+          "성능이 상용 프론티어에 미달해 현업이 방치할 위험이 큰 1-5억 원대 경량 로컬 서버 매몰비용",
+          "연간 3천만 원을 초과하는 비핵심 공개자료 요약용 도구 지출"
+        ],
+        "ungrounded_assumptions": [
+          "프로필에 소속 금융사의 구체적 업권(은행·증권·캐피탈·자산운용)과 임직원 수·연간 IT 예산이 명시되지 않아, 초대형 금융지주 본사가 아닌 대전 거점 단위 금융조직/중견 금융사 임원 규모로 상정함",
+          "금융권 망분리 규제, 금감원 검사, 투자심의위원회 결재 구조 및 연간 3천만 원 마지노선 금액은 프로필에 없는 항목으로 국내 금융권 실무 관행에 근거해 보충 추정함",
+          "사내 기존 AI·MLOps 전담 인력 보유 여부가 프로필에 없어 로컬 서버 구축 시 신규 전담 인력 채용이 필요한 상황으로 가정함"
+        ]
+      },
+      "turn_count": 6,
+      "epistemic_label": "합성 응답 · 검증 전 가설"
+    },
+    "updated_at": "2026-12-30T04:36:39.884186+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t1:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t1:0",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "code",
+      "label": "핵심 문제: 심사·약관 교차 대조 및 이상 자금 탐지",
+      "quote": "기초 문서와 자금 흐름 데이터에서 이상 징후를 1차로 빠르게 걸러내서 심사 리드타임을 줄이고, 사람이 놓치는 구멍을 막는 거요."
+    },
+    "updated_at": "2026-12-30T04:36:39.884195+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t1:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t1:1",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "caution",
+      "label": "인적 누락이 부실 채권·민원으로 직결되는 금융 리스크",
+      "quote": "여기서 사람이 피곤해서 이상 거래 시그널 하나, 독소조항 한 줄 놓치면 그게 그대로 부실 채권이나 민원 리스크로 돌아옵니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884201+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t2:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t2:0",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "gap",
+      "label": "확정 재무 ROI 부재 및 인건비 직접 절감 0원",
+      "quote": "시간이 40% 줄면 심사역 인원을 당장 줄일 수 있느냐고요. 못 줄입니다. 최종 책임은 어차피 사람이 지고 결재해야 하니까 인건비 직접 절감은 0원이에요."
+    },
+    "updated_at": "2026-12-30T04:36:39.884206+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t2:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t2:1",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "code",
+      "label": "경쟁사 FOMO와 평판·이탈 방어가 검토 동력의 절반",
+      "quote": "반쯤은 솔직히 경쟁사 압박 때문입니다. 서울 대형 금융사들이 AI 심사니 PB 비서니 보도자료를 계속 내니까, 임원 회의에서도 '우리만 손 놓고 있다가 영업 현장에서 뒤처지는 거 아니냐'는 말이 나오거든요."
+    },
+    "updated_at": "2026-12-30T04:36:39.884212+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t3:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t3:0",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "caution",
+      "label": "약관 위반·편법 공유는 감사·징계 리스크로 원천 배제",
+      "quote": "금감원 검사나 내부 감사에서 약관 위반, 미승인 외부 반출로 걸리면 담당 임원 징계는 물론이고 회사 평판 손실이 구독료 아낀 돈의 백 배를 넘어요."
+    },
+    "updated_at": "2026-12-30T04:36:39.884219+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t3:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t3:1",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "caution",
+      "label": "상한 없는 API 변동비는 비대칭 손실 구조",
+      "quote": "기대 수익은 아까 말씀드렸듯 불확실한데 비용 하방만 활짝 열려 있는 겁니다. 제가 고액 자산가 포트폴리오 설계할 때도, 업사이드는 제한적인데 손실 한도가 열려 있는 구조화 상품은 절대 안 담습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884224+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t4:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t4:0",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "caution",
+      "label": "1-5억 경량 로컬 모델은 성능 미달로 인한 매몰비용 위험",
+      "quote": "초기 구축에 전담 인력 인건비 연 2-3억씩 3년만 얹어도 10억 원 가까이 깨지는데, 정작 추론력이 상용 최신 모델보다 떨어져서 복잡한 자금 흐름 이상 징후나 숨은 독소조항을 놓친다면 현업 심사역들이 두 달 쓰고 다 버립니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884231+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t4:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t4:1",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "caution",
+      "label": "수십억-수백억 클러스터는 감가상각·회수 불가로 자본 훼손",
+      "quote": "수십억 원을 집행해서 3년 안에 본전을 뽑으려면 매년 확정 순이익이 수십억씩 새로 찍혀야 하는데, 리서치랑 심사 보조에서 그 현금흐름이 나올 턱이 없어요."
+    },
+    "updated_at": "2026-12-30T04:36:39.884236+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t5:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t5:0",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "code",
+      "label": "최종 결단: 현 시점 대규모 AX 전면 보류·부결(no)",
+      "quote": "명확하게 세 번째입니다. 현 시점 대규모 AX는 접습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884241+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t5:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t5:1",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "gap",
+      "label": "외부 정액 구독은 내부 데이터 투입 불가로 핵심 문제 미해결",
+      "quote": "그렇다고 공개된 뉴스나 공시 요약하자고 전 직원에 기업용 구독을 깔아 주는 걸 AX라고 포장할 생각도 없습니다. 그건 그냥 비싼 검색기지 우리가 풀려던 문제의 해법이 아니에요."
+    },
+    "updated_at": "2026-12-30T04:36:39.884246+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t5:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t5:2",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "opportunity",
+      "label": "재검토 트리거: 모델 단가·경량화 개선으로 손익분기점 가시화",
+      "quote": "모델 가격이나 경량화 기술이 내려와서 손익분기점이 보일 때까지는 전사 AX 프로젝트 자체를 공식 보류, 사실상 부결로 닫아 두는 게 맞습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884251+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t6:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t6:0",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "code",
+      "label": "AX 자본 예산 0원 원칙",
+      "quote": "투자심의위원회 기준으로 말씀드리면, 사내 로컬 GPU 서버 구매나 API 자동화 구축에 쓰는 AX 자본 예산은 현재 0원입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884256+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t6:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t6:1",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "code",
+      "label": "공개자료 한정 일반경비 연 3천만 원 마지노선",
+      "quote": "굳이 현업 리서치나 PB 인력들이 공개 공시 자료나 해외 시황 번역·요약 같은 외부 공개 데이터 업무에만 쓰겠다고 일반 운영 경비로 다시 올린다면, 제가 도장 찍어 줄 수 있는 마지노선은 연간 총액 3천만 원 이하입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884261+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-03:t6:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-03:t6:2",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "한정민",
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "type": "caution",
+      "label": "즉각 부결선: 연 3천만 원 초과·종량제 변동비·하드웨어 CAPEX",
+      "quote": "연간 3천만 원을 넘기거나, 사용량에 따라 청구서가 늘어나는 종량제 항목이 단 1원이라도 끼어 있거나, 하드웨어 자산 취득과 전담 인력 증원이 붙는 순간에는 수익 회수 증빙 없이는 회의 시간 끌 것도 없이 그 자리에서 부결합니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884267+00:00"
+  },
+  "resource::pp:idi:corp-llm-billing:idi-04": {
+    "space": "resource",
+    "node_type": "InterviewTranscript",
+    "node_id": "pp:idi:corp-llm-billing:idi-04",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_idx": 21,
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "persona_name": "고상수",
+      "quota_segment": "exec_owner",
+      "stakeholder_group": "executive_owner",
+      "one_liner": "우리 같은 중소 전문 공사업체에 AX는 사치고 수지가 전혀 안 맞으니까, 회사 차원의 AX 도입은 확실히 안 합니다.",
+      "stance_summary": {
+        "adoption": "no",
+        "conditions": [
+          "원칙적으로 회사 차원의 AX 및 유료 AI 도구 도입은 하지 않음",
+          "예외적으로 내근 공무 담당자가 입찰 서류 정리에 꼭 필요하다고 강하게 요청할 때에 한해, 사내 기밀 도면·원가 내역서 비입력 원칙하에 연 100만 원(월 7-8만 원) 이내 소액 경비 한도까지만 제한적 고려 가능"
+        ],
+        "dealbreakers": [
+          "예측 불가능한 종량제 API 변동비 폭증(월 수백-수천 달러 및 하룻밤 예산 초과 위험)",
+          "계정 공유 및 비인가 사내 툴 연결로 인한 약관 위반·계정 정지·법적 리스크",
+          "초기 1억-5억 원대 경량 로컬 LLM 서버 구축비와 연 1억-3억 원 전담 인건비, 전사급 수십억-수백억 원 투자 비용",
+          "초기 지원 종료 후 유지보수비와 API 사용료가 법인 통장에 전가되고 정산 서류만 늘리는 정부 지원금·외부 컨설팅 주도 AX",
+          "사내 기밀 도면 및 공사 원가 내역서의 외부 유출"
+        ],
+        "ungrounded_assumptions": [
+          "프로필에 회사의 정확한 내근 직원 수(서너 명 규모)와 연 매출·현금 보유 규모가 명시되어 있지 않아 나주 지역 소규모 전문 공사업체 맥락으로 추정함",
+          "관급·민간 입찰 시방서 검토 비중과 내근 직원의 무료 챗GPT 법규 요약 시도는 프로필의 '건축 관련 법규 해석' 역량에서 확장 추론함",
+          "정부 AX 바우처·스마트 건설 지원사업 및 외부 컨설팅 구조에 대한 경험적 불신은 56세 전문 공사업체 오너의 업력에 기반해 추정함"
+        ]
+      },
+      "turn_count": 6,
+      "epistemic_label": "합성 응답 · 검증 전 가설"
+    },
+    "updated_at": "2026-12-30T04:36:39.884332+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t1:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t1:0",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "code",
+      "label": "ax_distant_from_field",
+      "quote": "서울 대기업이나 IT 회사 사람들 얘기지, 우리 같은 나주 전문 공사업체와는 남의 나라 얘기 같았습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884340+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t1:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t1:1",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "code",
+      "label": "core_value_is_human_field",
+      "quote": "현장 공기 살피고, 특수 구조물 시공 변수 잡아내고, 거친 현장 반장님들 마음 다독여서 제때 공정 맞추는 게 핵심인데 그걸 기계가 대신해 줄 수는 없잖습니까."
+    },
+    "updated_at": "2026-12-30T04:36:39.884346+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t1:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t1:2",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "opportunity",
+      "label": "narrow_backoffice_doc_pain",
+      "quote": "관급 공사나 민간 특수 구조물 입찰 들어갈 때 수백 페이지짜리 시방서 훑고, 수시로 바뀌는 건축 관련 법규나 안전 서류 조항 대조하는 일이 꽤 손이 많이 갑니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884352+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t2:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t2:0",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "gap",
+      "label": "no_roi_calculation_negative_math",
+      "quote": "아니요, 한 번도 계산해 본 적 없습니다. 그리고 지금 이 자리에서 계산기를 두드려 봐도 도저히 플러스가 나올 구조가 아닙니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884357+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t2:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t2:1",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "caution",
+      "label": "time_saved_not_cash_saved",
+      "quote": "중소 공사업체는 내근 인력이 원래 딱 최소한으로 돌아가서 한 사람 빼면 회사가 안 돌아갑니다. 인건비 고정비는 그대로 나가는데, 시방서 좀 빨리 읽는다고 해서 당장 수주 금액이 연 몇천만 원씩 늘어나는 것도 아니고요."
+    },
+    "updated_at": "2026-12-30T04:36:39.884362+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t2:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t2:2",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "code",
+      "label": "owner_cashflow_zero_return",
+      "quote": "내 법인 통장에서 돈이 나가면 그만큼 현금이 바로 빠지는데, 이걸로 연 얼마가 순이익으로 돌아오냐고 물으면 솔직히 0원, 아니면 고스란히 손해라고 봐야죠."
+    },
+    "updated_at": "2026-12-30T04:36:39.884368+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t3:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t3:0",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "gap",
+      "label": "tos_violation_unaware_before",
+      "quote": "허, 나는 그걸 이제야 알았네요. 직원 두세 명이 아이디 하나 같이 쓰거나 우리 공무 엑셀이나 문서 프로그램에 연결하면 약관 위반으로 계정이 잘린단 말입니까?"
+    },
+    "updated_at": "2026-12-30T04:36:39.884373+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t3:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t3:1",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "caution",
+      "label": "api_variable_cost_dealbreaker",
+      "quote": "실제 내 회사 법인 통장을 걸고 쓰는 돈인데, 월 얼마가 나갈지 예측도 안 되는 변동비를 미국 소프트웨어 회사에 갖다 바친다는 건 장사하는 사람 계산법이 아닙니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884378+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t3:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t3:2",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "caution",
+      "label": "cost_vs_doc_value_mismatch",
+      "quote": "기껏 입찰 시방서 몇 권 보자고 매달 수백만 원씩 태울 중소 공사업체가 전남 바닥에 어디 있겠습니까."
+    },
+    "updated_at": "2026-12-30T04:36:39.884387+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t4:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t4:0",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "caution",
+      "label": "onprem_capex_destroys_working_capital",
+      "quote": "현장 자재 대금 결제하고 인부들 노임 제때 챙겨줄 피 같은 운전자금이고, 내가 평생 꿈꾸던 나주 외곽 건축 실험실 부지랑 골조를 올릴 수 있는 돈입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884392+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t4:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t4:1",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "caution",
+      "label": "regional_talent_and_salary_impossibility",
+      "quote": "일단 여기 나주까지 내려와서 우리 같은 중소 공사업체 서버 지켜줄 고급 인력 자체가 없고, 설령 온다 쳐도 내근 직원 서너 명 있는 회사에서 서버 관리자에게 대표보다 더 많은 연봉을 쥐여 줄 수는 없는 노릇이잖습니까."
+    },
+    "updated_at": "2026-12-30T04:36:39.884397+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t4:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t4:2",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "caution",
+      "label": "local_llm_absurd_for_sme",
+      "quote": "중소기업한테 로컬 LLM 서버 깔라는 말은 그냥 망하라는 얘기랑 똑같습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884403+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t5:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t5:0",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "code",
+      "label": "explicit_ax_rejection",
+      "quote": "우리 같은 중소 전문 공사업체에 AX는 사치고 수지가 전혀 안 맞으니까, 회사 차원의 AX 도입은 확실히 안 합니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884409+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t5:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t5:1",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "caution",
+      "label": "reject_even_small_team_sub",
+      "quote": "관리자 콘솔이니 보안 정책이니 챙길 사람도 따로 없는데, 내가 매달 달러로 법인카드 정기결제 걸어 놓고 직원들한테 이거 쓰라고 독려해 봐야 도면이랑 현장 공정이 나아지는 것도 아닙니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884414+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t5:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t5:2",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "code",
+      "label": "data_boundary_only_no_corporate_spend",
+      "quote": "회사 기밀 도면이나 원가 내역서 올리지 말라고 딱 선만 긋고 끝낼 겁니다. 법인 돈 들여서 팀 구독을 깔고, 사내 시스템에 API를 붙이고, 서버를 들이는 식의 공식 AI 도입은 지금 조건에서는 깨끗하게 접는 게 오너로서 맞는 판단입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884419+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t6:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t6:0",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "code",
+      "label": "annual_wtp_zero_or_under_1m_krw",
+      "quote": "내 법인 통장에서 AI에 쓸 수 있는 1년 마지노선은 원칙적으로 0원입니다. 정말 내근 공무 담당자가 입찰 서류 정리하는 데 죽어도 필요하다고 사정을 하면, 1년에 회사 전체 다 합쳐서 100만 원 안쪽, 그러니까 한 달에 7-8만 원 밥값이나 커피값 정도 선이 끝이지 그 이상은 한 푼도 아깝습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884425+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t6:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t6:1",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "caution",
+      "label": "distrust_gov_voucher_and_consulting_trap",
+      "quote": "처음 깔 때는 나랏돈 태워서 공짜처럼 보이지만, 1년 지나고 지원 끊기면 유지보수비랑 API 사용료는 고스란히 내 법인 통장에서 빠져나가고 컨설팅 업체만 돈 챙겨서 쏙 빠집니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884430+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-04:t6:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-04:t6:2",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "고상수",
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "type": "code",
+      "label": "prefer_field_people_over_hype",
+      "quote": "나는 남들 다 한다고 등 떠밀려 현금 태울 생각 없고, 그 돈 있으면 차라리 현장 반장님들 나주 곰탕 한 그릇 더 사드리고 내 건축 실험실 준비하는 게 백 번 남는 장사입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884435+00:00"
+  },
+  "resource::pp:idi:corp-llm-billing:idi-05": {
+    "space": "resource",
+    "node_type": "InterviewTranscript",
+    "node_id": "pp:idi:corp-llm-billing:idi-05",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_idx": 16,
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "persona_name": "김광명",
+      "quota_segment": "exec_owner",
+      "stakeholder_group": "executive_owner",
+      "one_liner": "설비 제어와 1차 필터링은 기존 PLC와 MES에 맡기고 LLM은 마지막 5%의 비정형 병목 진단과 작업 지침 번역에만 상한을 걸어 태우는 하이브리드 구조라면, 3중 비용벽을 다 계산기에 넣고도 우리 공장에서는 분명히 남는 장사라 그대로 밀고 갑니다.",
+      "stance_summary": {
+        "adoption": "yes",
+        "conditions": [
+          "실시간 수치 감시·설비 제어는 기존 결정론적 PLC·MES·경량 통계 모델이 전담하고, LLM 상업용 API는 1차 필터링된 비정형 병목 원인 진단·현장 행동 지침 번역에만 이벤트 트리거로 제한 호출",
+          "데이터 학습 미사용 DPA 및 리전이 보장된 기업용 클라우드 API를 사용하고, 게이트웨이 단에 프롬프트 캐싱·모델 티어링·일/월 예산 하드 캡(월 500만-800만 원 이내)과 회로 차단기를 코드 레벨로 강제",
+          "일반 관리·기획·엔지니어링 인력의 일상 업무 보조는 기업용 Team/Enterprise 정액 구독 좌석으로 분리해 섀도 AI와 약관 위반 우회를 원천 차단",
+          "첫해 총 AI 투자·운영 예산을 연 1.5억-2.5억 원 이내로 통제하고, 주력 2개 생산 라인 6개월 실측으로 연 3-5억 원 이상 다운타임·불량 원가 절감 ROI를 검증하며 단계 확대"
+        ],
+        "dealbreakers": [
+          "개인·팀 구독 계정이나 OAuth 토큰을 ERP·MES 백엔드에 우회 연동하는 약관 위반 및 보안 감사 탈락 구조",
+          "PLC 원시 로그를 필터링 없이 24시간 에이전트에 투입하거나 예산 상한 차단기 없이 API 종량제가 월 수천만 원 이상 폭증할 수 있는 무통제 변동비 구조",
+          "전사 프론티어급 로컬 LLM 클러스터(수십억-수백억 원 CAPEX) 도입 또는 지방 공장에서 채용·유지가 불가능한 전담 MLOps 인건비가 연 5억 원 이상 고정비로 묶이는 구조"
+        ],
+        "ungrounded_assumptions": [
+          "프로필에는 '이천의 기계 설비 공장'과 '자동화율 95% 목표', '기업 고위 임원'만 명시되어 있으며, 회사의 정확한 연 매출·임직원 수·생산 라인 수·시간당 다운타임 손실액(수백만-1천만 원)·연간 원가 절감 기대치(3-5억 원)·연간 최대 AI 예산 상한(1.5억-2.5억 원)은 중견급 스마트 팩토리 제조 현장을 전제한 합리적 추정치임",
+          "이천 지역 제조 공장의 MLOps·AI 전담 엔지니어 채용·유지 난이도와 AWS·Azure 등 클라우드 엔터프라이즈 API·DPA 활용 선호는 정보통신기술 전공 제조 임원의 현실 맥락에서 도출한 추정치임",
+          "다른 중소·중견 제조사들의 MES·ERP 데이터 정합성 수준(50-60%대 미만) 및 SI 제안서 반응은 프로필의 은퇴 후 영세 제조업체 디지털 전환 컨설팅 목표와 연계해 추론한 응답자 시각임"
+        ]
+      },
+      "turn_count": 6,
+      "epistemic_label": "합성 응답 · 검증 전 가설"
+    },
+    "updated_at": "2026-12-30T04:36:39.884523+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t1:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t1:0",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "code",
+      "label": "마지막 5% 비정형 병목 해석",
+      "quote": "물리적인 설비 제어나 수치 집계는 이미 PLC와 MES, ERP로 90% 가까이 돌아갑니다. 그런데 마지막 5%에서 늘 막힙니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884533+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t1:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t1:1",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "opportunity",
+      "label": "비정형 일지·ERP 통합 진단 및 행동 지침 번역",
+      "quote": "비정형 현장 기록과 ERP·MES 알람을 실시간으로 엮어서 병목 원인을 1차 진단하고, 분기 경영 지표와 연계된 구체적인 작업 지침으로 즉시 번역해 현장 반장들에게 내려주는 그 '해석과 번역의 병목'을 자동화하는 겁니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884538+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t2:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t2:0",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "code",
+      "label": "다운타임·스크랩 기반 원가 산식",
+      "quote": "설비 감가상각비, 재가동 시 발생하는 초기 스크랩과 재작업 원가, 납기 지연에 따른 특근·긴급 물류비까지 묶여서 나갑니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884545+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t2:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t2:1",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "caution",
+      "label": "MES 기여분 중복 및 보수적 ROI 할인",
+      "quote": "LLM의 '원인 해석 단축 기여분'은 기존 MES 예지보전과 효과가 겹쳐서 아직 파일럿 실측 전까지는 보수적으로 기대치의 절반, 그러니까 연간 최소 3-5억 원 수준의 확실한 원가 절감 구간만 인정하고 산식을 짭니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884550+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t3:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t3:0",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "code",
+      "label": "구독 우회 연동 원천 배제",
+      "quote": "개인 구독이나 OAuth 토큰을 따서 공장 시스템에 붙일 생각은 애초에 하지도 않았습니다. 그건 약관 위반 이전에 사내 보안 감사에서 바로 탈락이고, 벤더가 계정 막는 순간 공장 알림 체계가 멈추는 심각한 장애 요인입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884556+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t3:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t3:1",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "caution",
+      "label": "원시 로그 직결 시 원가 역전 경고",
+      "quote": "초당 쏟아지는 PLC 원시 센서 로그를 LLM 에이전트에 그대로 물려서 24시간 감시하게 짰다가는, 한 달에 토큰값만 수천만 원씩 나와서 라인 다운타임 줄여 번 돈을 고스란히 API 회사에 갖다 바치는 꼴이 됩니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884561+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t3:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t3:2",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "opportunity",
+      "label": "이벤트 트리거·캐싱·하드캡 제어 설계",
+      "quote": "실시간 수치 이상 탐지와 설비 제어는 지금처럼 결정론적 PLC 로직과 경량 통계 모델이 0원으로 처리합니다. LLM API는 거기서 걸러진 '실제 병목·예외 이벤트'가 터졌을 때만 이벤트 트리거로 호출하고, 반복되는 공정 매뉴얼은 프롬프트 캐싱으로 묶으며, 단순 요약은 저가 경량 모델로 보내고 복잡한 원인 추론만 상위 모델로 태우는 티어링을 걸어야 합니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884567+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t4:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t4:0",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "code",
+      "label": "전사 클러스터 수십-수백억 원 즉시 포기",
+      "quote": "전사 프론티어 클러스터 수십억에서 수백억 원짜리는 1초도 고민할 필요 없이 바로 접습니다. 제조업 임원 눈에는 수십억 원이면 최신 CNC 가공기나 로봇 자동화 셀을 몇 대 더 사서 당장 생산량과 자동화율을 물리적으로 끌어올릴 수 있는 돈입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884573+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t4:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t4:1",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "gap",
+      "label": "지방 공장의 MLOps 전담 인력 수급 병목",
+      "quote": "진짜 치명적인 병목은 '사람'입니다. 이천 기계 설비 공장에 연봉 1억 넘는 MLOps·AI 엔지니어 두세 명을 뽑아서 안착시키는 게 현실적으로 얼마나 어려운지 모릅니다. 판교나 서울로 빠져나가 버리면 사내 로컬 서버는 그대로 고철이 됩니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884578+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t4:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t4:2",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "opportunity",
+      "label": "DPA 클라우드 API 하드캡 + 기업용 구독 하이브리드 우위",
+      "quote": "리전·학습 미사용 DPA가 보장된 클라우드 상업용 API에 이벤트 필터링·프롬프트 캐싱·월 예산 하드 캡을 걸어 쓰고, 일반 관리·기획·현장 리더들의 문서·리포트 보조는 인당 월 20-25달러짜리 기업용 정액 구독으로 분리하는 하이브리드 구조가 초기 자본 부담과 인력 리스크를 피하면서 성능까지 챙기는 유일한 현실 해법입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884584+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t5:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t5:0",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "code",
+      "label": "통제형 하이브리드 AX 추진 최종 결단",
+      "quote": "설비 제어와 1차 필터링은 기존 PLC와 MES에 맡기고 LLM은 마지막 5%의 비정형 병목 진단과 작업 지침 번역에만 상한을 걸어 태우는 하이브리드 구조라면, 3중 비용벽을 다 계산기에 넣고도 우리 공장에서는 분명히 남는 장사라 그대로 밀고 갑니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884589+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t5:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t5:1",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "opportunity",
+      "label": "주력 2개 라인 우선 적용 및 섀도 AI 양성화",
+      "quote": "호출 전 필터링과 프롬프트 캐싱, 월 API 상한 차단기를 코드 레벨에서 먼저 심고, 일반 관리직과 공정 엔지니어들에게는 기업용 팀 구독 좌석을 정식으로 깔아 섀도 AI를 없앱니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884594+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t6:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t6:0",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "code",
+      "label": "연간 최대 AI 예산 상한 1.5-2.5억 원",
+      "quote": "제가 이사회와 원가 위원회를 설득해 직접 책임지고 도장을 찍을 수 있는 연간 최대 AI 예산 상한은 첫해 기준 총 1.5억에서 2.5억 원 선입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884600+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t6:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t6:1",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "caution",
+      "label": "무통제 변동비·연 5억 이상 고정비 거부선",
+      "quote": "통제 장치 없이 변동비가 월 수천만 원 뚫리거나, 연 5억 원 이상 고정비가 묶이는 구조라면 저는 그 자리에서 부결합니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884605+00:00"
+  },
+  "concept::pp:qcode:corp-llm-billing:idi-05:t6:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:corp-llm-billing:idi-05:t6:2",
+    "properties": {
+      "interview_id": "IDI-05",
+      "persona_name": "김광명",
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "type": "gap",
+      "label": "타 제조사 포기 원인: 데이터 정합성 및 설계 역량 부재",
+      "quote": "내부에 ICT와 현장 공정을 동시에 꿰뚫고 '어디까지는 기존 로직으로 0원에 풀고, 어느 5%만 LLM에 태울지' 선을 그을 전략가가 없습니다. 그러다 보니 외부 SI가 가져오는 수십억짜리 자체 서버 제안서나 월 수천만 원짜리 에이전트 견적서를 보고 '이건 대기업이나 하는 거지, 우리가 손대면 회사 망한다'며 그대로 문을 닫아 버리는 겁니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.884610+00:00"
+  },
+  "resource::pp:factcheck:corp-llm-billing:0": {
+    "space": "resource",
+    "node_type": "FactCheck",
+    "node_id": "pp:factcheck:corp-llm-billing:0",
+    "properties": {
+      "claim": "국내 기업의 생성형 AI 도입 방식은 기업용 AI 상품/API(약 26%), 자체 AI 솔루션 구축(약 25%), 임직원 AI 구독료 지원(약 25%)으로 삼분되며, 대기업은 자체 구축(43%), 중소기업·스타트업은 구독료 지원(50%) 비중이 높다",
+      "source": "삼성SDS 국내 기업 생성형 AI 도입 의사결정권자 설문 조사 보도 (이데일리·스톡플러스 등, 2025-2026)",
+      "status": "확인됨",
+      "note": "현실 시장 비율 베이스라인으로 사용. 합성 페르소나 시뮬레이션으로 대체하지 않고 브리프·보고서 기준선으로 고정."
+    },
+    "updated_at": "2026-12-30T04:36:39.884659+00:00"
+  },
+  "resource::pp:factcheck:corp-llm-billing:1": {
+    "space": "resource",
+    "node_type": "FactCheck",
+    "node_id": "pp:factcheck:corp-llm-billing:1",
+    "properties": {
+      "claim": "국내 기업 생성형 AI 도입률은 약 55-61% 수준(준비 포함 85%+)이나 전사 시스템 내재화 단계는 약 6-7%에 불과하며, 최대 걸림돌은 데이터 보안·정보 유출 우려와 섀도우 AI이다",
+      "source": "메가존클라우드·IDG, 딜로이트, 캐럿글로벌, 마이크로소프트 등 국내외 기업 설문 종합 (2025-2026)",
+      "status": "확인됨",
+      "note": "개인 구독 계정(Plus 등)을 통한 비공식 사내 데이터 입력(Shadow AI)이 핵심 보안 리스크로 보고됨."
+    },
+    "updated_at": "2026-12-30T04:36:39.884667+00:00"
+  },
+  "resource::pp:factcheck:corp-llm-billing:2": {
+    "space": "resource",
+    "node_type": "FactCheck",
+    "node_id": "pp:factcheck:corp-llm-billing:2",
+    "properties": {
+      "claim": "헤비 에이전트·코딩 사용자는 월 100-200달러 정액 구독(Claude Max/Ultra, ChatGPT Pro 등) 대비 동일 토큰을 순수 API 종량제로 결제하면 월 500-2,500달러 이상(수 배에서 수십 배, 극단적 반복 루프 시 수백 배)까지 비용이 증가할 수 있다",
+      "source": "Anthropic/OpenAI 공개 가격표 및 개발자 코딩 에이전트(Claude Code, Codex) API-equivalent 실측 벤치마크 (2025-2026)",
+      "status": "확인됨",
+      "note": "단, 하루 몇 회 문서 요약·작성만 하는 라이트 사무직은 월 토큰 소모가 적어(월 수 달러 수준) 오히려 종량제 API가 인당 25달러 팀 구독보다 저렴할 수 있음을 브리프에 병기."
+    },
+    "updated_at": "2026-12-30T04:36:39.884672+00:00"
+  },
+  "resource::pp:factcheck:corp-llm-billing:3": {
+    "space": "resource",
+    "node_type": "FactCheck",
+    "node_id": "pp:factcheck:corp-llm-billing:3",
+    "properties": {
+      "claim": "개인용·팀 구독 계정의 로그인/OAuth 토큰을 여러 사람이 공유하거나 제3자 앱·사내 자동화 파이프라인·대고객 서비스 백엔드 서빙에 연결하는 것은 OpenAI 및 Anthropic 이용약관(ToS) 위반이며, 상업적·시스템 서빙에는 API 키(Commercial Terms)가 필요하다",
+      "source": "OpenAI Terms of Service / Business Terms 및 Anthropic Consumer vs Commercial Terms of Service (2025-2026)",
+      "status": "확인됨",
+      "note": "단, 직원 개개인이 공식 웹/앱 UI에서 업무 보조로 사용하는 범위는 ChatGPT Business/Enterprise 및 Claude Team/Enterprise 구독제(데이터 학습 미사용·DPA 포함)로도 적법하게 사용 가능."
+    },
+    "updated_at": "2026-12-30T04:36:39.884677+00:00"
+  },
+  "resource::pp:factcheck:corp-llm-billing:4": {
+    "space": "resource",
+    "node_type": "FactCheck",
+    "node_id": "pp:factcheck:corp-llm-billing:4",
+    "properties": {
+      "claim": "사내 로컬 LLM(온프레미스) 구축 시 부서용 경량 오픈모델(GPU 1-2노드)은 초기 구축만 약 1-5억 원+전담 운영 인건비, 전사 프론티어급 멀티노드 클러스터(H100/H200/B200 + RAG·이중화·보안)는 수십억에서 수백억 원대 비용이 소요된다",
+      "source": "엔터프라이즈 GPU 서버(H100/H200/B200 8-GPU 노드당 수억 원대) 시장가 및 국내 대기업·중견기업 온프레미스 LLM 구축 비용 벤치마크 (2025-2026)",
+      "status": "확인됨",
+      "note": "API 변동비 회피를 위해 로컬 LLM을 검토하는 임원·오너의 현실 지불 의사와 AX 지속 여부를 검증하는 3차 비용 장벽으로 브리프에 반영."
+    },
+    "updated_at": "2026-12-30T04:36:39.884683+00:00"
+  },
+  "resource::pp:factcheck:corp-llm-billing:5": {
+    "space": "resource",
+    "node_type": "FactCheck",
+    "node_id": "pp:factcheck:corp-llm-billing:5",
+    "properties": {
+      "claim": "한국 임원·대표이사 개인이 API 비용 폭증 구조와 약관 경계를 사전에 얼마나 알고 있는지 및 브리핑 후 의향 변화 폭",
+      "source": "Nemotron-Personas-Korea 직급 할당 합성 패널 100명 (Pass 1 → Pass 2)",
+      "status": "확인 불가",
+      "note": "합성 응답 기반 가설 신호이므로 최종 의사결정 전 실제 임원·대표이사 8-10명 대상 현장 인터뷰 검증 필수."
+    },
+    "updated_at": "2026-12-30T04:36:39.884688+00:00"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "study_name": "corp_llm_billing",
+  "country": "korea",
+  "quotas": [
+    {
+      "id": "exec_owner",
+      "label": "임원·대표이사·오너",
+      "stakeholder_group": "executive_owner",
+      "n": 25,
+      "filters": {
+        "age_min": 35,
+        "age_max": 68,
+        "occupation_regex": "기업 대표이사|기업 고위 임원|공공 기관 임원"
+      }
+    },
+    {
+      "id": "dept_manager",
+      "label": "부서 관리자·팀장",
+      "stakeholder_group": "middle_manager",
+      "n": 25,
+      "filters": {
+        "age_min": 32,
+        "age_max": 60,
+        "occupation_regex": "관련 관리자|관리자"
+      }
+    },
+    {
+      "id": "it_dev",
+      "label": "IT·소프트웨어 개발 실무자",
+      "stakeholder_group": "it_practitioner",
+      "n": 25,
+      "filters": {
+        "age_min": 24,
+        "age_max": 55,
+        "occupation_regex": "소프트웨어|프로그래머|네트워크 시스템 개발자|데이터|시스템"
+      }
+    },
+    {
+      "id": "office_staff",
+      "label": "일반 사무·기획·영업 직장인",
+      "stakeholder_group": "general_worker",
+      "n": 25,
+      "filters": {
+        "age_min": 24,
+        "age_max": 58,
+        "occupation_regex": "경영 기획 사무원|상품 기획자|마케팅 사무원|경리 사무원|회계 사무원|일반 영업원|영업 관리 사무원"
+      }
+    }
+  ]
+}

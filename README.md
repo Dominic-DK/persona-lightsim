@@ -200,11 +200,14 @@ Built-in SQLite queries (`--q`): `payment_segments`, `top_objections`, `card_evi
 
 ## Example outputs
 
-Unedited v1 cross-country runs produced with this harness (audited brief, 10 country reports, cross-market synthesis, and adversarial critic verdicts):
+Unedited v2 / v2.1 Decision-Driven Research Ladder runs (each shipping `decision.json`, pre-sealed `hypotheses.json`, 2-pass judgments, subgroup divergence alerts, `6/6 PASS` audit report, queryable `persona_pack.sqlite3`, and offline `research_board.html`), plus Mode 1A 10-country market scans:
 
-- [`examples/quest15/`](examples/quest15/) — location-based micro-quest iOS app
-- [`examples/triproll/`](examples/triproll/) — shared travel film-roll iOS app
-- [`examples/sample-personas.md`](examples/sample-personas.md) — exact n=1,000/country seed-42 sample format
+- [`examples/fandom-rp/`](examples/fandom-rp/) — **B2C cross-country launch & v2.1 Stage 2 Monetization Ladder** (Korea + USA, `n=100` quota panel, `-45%/base/+40%` price elasticity & 5 revenue models catching `30.3%` rewarded-ad churn + 4 IDIs)
+- [`examples/en-daily-life/`](examples/en-daily-life/) — **English 3-country behavioral diary discovery & 9-app shootout** (USA + Singapore + India, `n=200`, solution-free 3-day diaries -> 9 rotated utility app briefs -> honest `0/9` pre-sealed rejection)
+- [`examples/hso-v3/`](examples/hso-v3/) — **Full 4-Mode Research Ladder for an open-source devtool** (Korea + USA, `n=50` devs/infra/PMs, 2-pass survey + 4 bilingual IDIs + **6-person 5-round FGI** falsifying all 3 founder hypotheses at `92% no` -> `/doctor` plugin pivot)
+- [`examples/corp-llm-billing/`](examples/corp-llm-billing/) — **B2B enterprise multi-stakeholder rank study** (Korea, `n=100` across Exec/Owner, Manager, IT/Dev, Office Staff; `52%` stance shift after heavy-agent API cost & ToS briefing + 5 multi-rank IDIs)
+- [`examples/quest15/`](examples/quest15/) & [`examples/triproll/`](examples/triproll/) — Mode 1A 10-country × 1,000-persona native-language scans with adversarial synthesis critic verdicts
+- [`examples/sample-personas.md`](examples/sample-personas.md) — exact deterministic reproduction commands for all quota and seed-42 samples
 
 ## Notes, limits, and attribution
 

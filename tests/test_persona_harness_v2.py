@@ -534,8 +534,91 @@ class PersonaHarnessV2Test(unittest.TestCase):
             self.assertTrue(html_file.exists())
             html_txt = html_file.read_text(encoding="utf-8")
             self.assertIn("합성 응답 · 검증 전 가설", html_txt)
+            self.assertIn("합성 진술 의향 vs 실제 시장 구매율 분리 원장", html_txt)
             self.assertIn("IDI-01", html_txt)
             self.assertIn("FGI-01", html_txt)
+
+    def test_06_strict_missing_uuid_missing_row_duplicate_and_conversion_separation(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            personas = _make_synthetic_26col_personas(2, 2)  # 4 personas (idx 0..3)
+            p_jsonl = root / "personas.jsonl"
+            p_jsonl.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in personas) + "\n", encoding="utf-8")
+
+            def _valid_row(p: dict) -> dict:
+                return {
+                    "idx": p["idx"],
+                    "uuid": p["uuid"],
+                    "adoption": "yes",
+                    "payment": "monthly",
+                    "score": 4,
+                    "reason": f"{p['district']} {p['occupation']} 맥락에서 유용함",
+                    "objection": None,
+                    "segment": p["quota_segment"],
+                }
+
+            # Case A: Missing UUID on 1 row MUST FAIL
+            d_no_uuid = root / "no_uuid"
+            d_no_uuid.mkdir()
+            rows_a = [_valid_row(p) for p in personas]
+            del rows_a[1]["uuid"]
+            (d_no_uuid / "pass1_b1.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in rows_a) + "\n", encoding="utf-8")
+            ra = run_py(AGGREGATOR, ["--judgments", str(d_no_uuid), "--pass-name", "pass1", "--personas", str(p_jsonl), "--out", str(root / "out_a")])
+            self.assertNotEqual(ra.returncode, 0, "Missing UUID must fail survey aggregation gate")
+            agg_a = json.loads((root / "out_a" / "pass1_aggregate.json").read_text(encoding="utf-8"))
+            self.assertGreater(agg_a["id_violation_count"], 0)
+
+            # Case B: Missing persona response (3 of 4 rows) MUST FAIL by default
+            d_missing = root / "missing_row"
+            d_missing.mkdir()
+            rows_b = [_valid_row(p) for p in personas[:3]]
+            (d_missing / "pass1_b1.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in rows_b) + "\n", encoding="utf-8")
+            rb = run_py(AGGREGATOR, ["--judgments", str(d_missing), "--pass-name", "pass1", "--personas", str(p_jsonl), "--out", str(root / "out_b")])
+            self.assertNotEqual(rb.returncode, 0, "Missing persona response must fail gate")
+            agg_b = json.loads((root / "out_b" / "pass1_aggregate.json").read_text(encoding="utf-8"))
+            self.assertEqual(agg_b["missing_count"], 1)
+            self.assertEqual(agg_b["missing_idxs"], [3])
+
+            # Case C: Duplicate idx MUST FAIL even if validity ratio would otherwise be high
+            d_dup = root / "dup_idx"
+            d_dup.mkdir()
+            rows_c = [_valid_row(p) for p in personas] + [_valid_row(personas[0])]
+            (d_dup / "pass1_b1.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in rows_c) + "\n", encoding="utf-8")
+            rc = run_py(AGGREGATOR, ["--judgments", str(d_dup), "--pass-name", "pass1", "--personas", str(p_jsonl), "--out", str(root / "out_c")])
+            self.assertNotEqual(rc.returncode, 0, "Duplicate idx must fail gate")
+            agg_c = json.loads((root / "out_c" / "pass1_aggregate.json").read_text(encoding="utf-8"))
+            self.assertGreater(agg_c["duplicate_count"], 0)
+
+            # Case D: Audit Gate 1 directly catches missing UUID in raw judgments even without re-running aggregator,
+            # and Gate 6 enforces Synthetic Intent vs Real Conversion separation
+            study = root / "audit_check"
+            run_py(HARNESS, ["init-study", "--study-dir", str(study), "--study-id", "aud-chk"])
+            (study / "judgments" / "pass1_b1.jsonl").write_text(
+                "\n".join(json.dumps(x, ensure_ascii=False) for x in rows_a) + "\n",
+                encoding="utf-8",
+            )
+            r_aud_fail = run_py(HARNESS, ["audit", "--study-dir", str(study), "--personas", str(p_jsonl)])
+            self.assertNotEqual(r_aud_fail.returncode, 0, "Audit G1 must directly catch missing UUID in raw judgments")
+
+            # Fix judgments, verify intent_vs_real_conversion separation & ungrounded real purchase rate rejection
+            clean_rows = [_valid_row(p) for p in personas]
+            (study / "judgments" / "pass1_b1.jsonl").write_text(
+                "\n".join(json.dumps(x, ensure_ascii=False) for x in clean_rows) + "\n",
+                encoding="utf-8",
+            )
+            r_clean = run_py(AGGREGATOR, ["--judgments", str(study / "judgments"), "--pass-name", "pass1", "--personas", str(p_jsonl), "--out", str(study / "aggregate")])
+            self.assertEqual(r_clean.returncode, 0)
+            clean_agg = json.loads((study / "aggregate" / "pass1_aggregate.json").read_text(encoding="utf-8"))
+            sep = clean_agg["intent_vs_real_conversion"]
+            self.assertEqual(sep["observed_real_conversion"]["status"], "UNMEASURED")
+            self.assertIsNone(sep["observed_real_conversion"]["actual_purchase_rate"])
+
+            # Recording actual_purchase_rate_pct without sample_n in decision.json MUST FAIL Gate 6
+            dec = json.loads((study / "decision.json").read_text(encoding="utf-8"))
+            dec["conversion_separation_ledger"]["observed_real_conversion"]["actual_purchase_rate_pct"] = 12.5
+            (study / "decision.json").write_text(json.dumps(dec, ensure_ascii=False), encoding="utf-8")
+            r_g6_fail = run_py(HARNESS, ["audit", "--study-dir", str(study), "--personas", str(p_jsonl)])
+            self.assertNotEqual(r_g6_fail.returncode, 0, "Recording real purchase rate without sample_n must fail G6")
 
 
 if __name__ == "__main__":

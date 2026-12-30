@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+import math
 import os
 import re
 from collections import Counter, defaultdict
@@ -24,6 +25,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 VALID_ADOPTION = {"yes", "maybe", "no"}
 VALID_PAYMENT = {"lifetime", "monthly", "free_ads", "paid", "freemium", "none"}
+PAID_INTENT_MODELS = {"lifetime", "monthly", "paid"}
 REQUIRED = ["idx", "adoption", "payment", "reason", "segment"]
 
 CAPITAL_PROVINCES = {"서울", "경기", "인천", "서울특별시", "경기도", "인천광역시"}
@@ -75,22 +77,27 @@ def load_judgments(
     pass_name: str,
     personas_by_idx: Dict[int, Dict[str, Any]],
     personas_by_uuid: Dict[str, Dict[str, Any]],
-) -> Tuple[List[Dict[str, Any]], List[str], List[str], List[str]]:
+    require_uuid: bool = True,
+) -> Tuple[List[Dict[str, Any]], List[str], List[str], List[str], List[str]]:
     rows: List[Dict[str, Any]] = []
     errors: List[str] = []
     id_violations: List[str] = []
+    duplicate_violations: List[str] = []
     files = sorted(glob.glob(os.path.join(judgments_dir, f"{pass_name}_*.jsonl")))
-    seen_idxs = set()
+    seen_idxs: Dict[int, str] = {}
+    seen_uuids: Dict[str, str] = {}
 
     for path in files:
+        base_fn = os.path.basename(path)
         for ln, line in enumerate(open(path, encoding="utf-8"), 1):
             line = line.strip()
             if not line:
                 continue
+            loc = f"{base_fn}:{ln}"
             try:
                 r = json.loads(line)
             except json.JSONDecodeError as e:
-                errors.append(f"{os.path.basename(path)}:{ln} JSON 파싱 실패: {e}")
+                errors.append(f"{loc} JSON 파싱 실패: {e}")
                 continue
 
             # persona_idx 별칭 호환
@@ -115,35 +122,61 @@ def load_judgments(
             else:
                 idx_val = None
 
+            uuid_str = str(r.get("uuid") or "").strip()
+
             if idx_val is not None:
                 if idx_val in seen_idxs:
-                    problems.append(f"duplicate idx={idx_val}")
+                    msg = f"{loc} 중복 idx={idx_val} (최초 출현={seen_idxs[idx_val]})"
+                    duplicate_violations.append(msg)
+                    id_violations.append(msg)
+                    problems.append(f"duplicate_idx={idx_val}")
+
                 if personas_by_idx and idx_val not in personas_by_idx:
-                    msg = f"{os.path.basename(path)}:{ln} 존재하지 않는 idx={idx_val} (ID 날조 의심)"
+                    msg = f"{loc} 존재하지 않는 idx={idx_val} (ID 날조 의심)"
                     id_violations.append(msg)
                     problems.append("fabricated_idx")
-                elif personas_by_idx and r.get("uuid"):
-                    expected_uuid = str(personas_by_idx[idx_val].get("uuid") or "")
-                    if expected_uuid and str(r["uuid"]) != expected_uuid:
-                        msg = (
-                            f"{os.path.basename(path)}:{ln} idx={idx_val} uuid 불일치 "
-                            f"(got={r['uuid']}, expected={expected_uuid})"
-                        )
-                        id_violations.append(msg)
-                        problems.append("uuid_mismatch")
-                elif personas_by_uuid and r.get("uuid") and str(r["uuid"]) not in personas_by_uuid:
-                    msg = f"{os.path.basename(path)}:{ln} 존재하지 않는 uuid={r['uuid']}"
+                else:
+                    expected_uuid = str(personas_by_idx[idx_val].get("uuid") or "").strip() if personas_by_idx else ""
+                    if not uuid_str:
+                        if require_uuid or expected_uuid:
+                            msg = f"{loc} idx={idx_val} uuid 누락 (expected={expected_uuid or 'non-empty uuid'})"
+                            id_violations.append(msg)
+                            problems.append("missing_uuid")
+                    else:
+                        r["uuid"] = uuid_str
+                        if expected_uuid and uuid_str != expected_uuid:
+                            msg = (
+                                f"{loc} idx={idx_val} uuid 불일치 "
+                                f"(got={uuid_str}, expected={expected_uuid})"
+                            )
+                            id_violations.append(msg)
+                            problems.append("uuid_mismatch")
+                        elif not personas_by_idx and personas_by_uuid and uuid_str not in personas_by_uuid:
+                            msg = f"{loc} 존재하지 않는 uuid={uuid_str}"
+                            id_violations.append(msg)
+                            problems.append("fabricated_uuid")
+            elif not uuid_str and require_uuid:
+                msg = f"{loc} idx 및 uuid 누락"
+                id_violations.append(msg)
+                problems.append("missing_uuid")
+
+            if uuid_str:
+                if uuid_str in seen_uuids:
+                    msg = f"{loc} 중복 uuid={uuid_str} (최초 출현={seen_uuids[uuid_str]})"
+                    duplicate_violations.append(msg)
                     id_violations.append(msg)
-                    problems.append("fabricated_uuid")
+                    problems.append(f"duplicate_uuid={uuid_str}")
 
             if problems:
-                errors.append(f"{os.path.basename(path)}:{ln} {problems}")
+                errors.append(f"{loc} {problems}")
                 continue
 
             if idx_val is not None:
-                seen_idxs.add(idx_val)
+                seen_idxs[idx_val] = loc
+            if uuid_str:
+                seen_uuids[uuid_str] = loc
             rows.append(r)
-    return rows, errors, id_violations, files
+    return rows, errors, id_violations, duplicate_violations, files
 
 
 def _extract_tokens(text: str) -> set:
@@ -406,12 +439,36 @@ def aggregate(
 
     subgroups, divergence_alerts = compute_subgroup_breakdowns(rows, personas_by_idx)
     convergence = compute_convergence(rows)
+    yes_rate = round(adoption.get("yes", 0) / max(n, 1), 4)
+    yes_maybe_rate = round((adoption.get("yes", 0) + adoption.get("maybe", 0)) / max(n, 1), 4)
+    paid_intent_n = sum(payment.get(m, 0) for m in PAID_INTENT_MODELS)
+    paid_intent_rate = round(paid_intent_n / max(n, 1), 4)
 
     result: Dict[str, Any] = {
         "epistemic_banner": "합성 응답 · 검증 전 가설 (실제 사용자 조사로 확인 필요)",
         "n": n,
         "adoption": dict(adoption.most_common()),
         "payment": dict(payment.most_common()),
+        "intent_vs_real_conversion": {
+            "synthetic_stated_intent": {
+                "adoption_yes_rate": yes_rate,
+                "adoption_yes_maybe_rate": yes_maybe_rate,
+                "paid_intent_n": paid_intent_n,
+                "paid_intent_rate": paid_intent_rate,
+                "paid_intent_models_counted": sorted(PAID_INTENT_MODELS),
+            },
+            "observed_real_conversion": {
+                "status": "UNMEASURED",
+                "actual_adoption_rate": None,
+                "actual_purchase_rate": None,
+                "sample_n": None,
+                "source": None,
+            },
+            "separation_rule": (
+                "합성 진술 채택·지불 의향(synthetic stated intent)은 실제 시장 구매율(observed real purchase rate)과 "
+                "절대 동일시하거나 합산하지 않으며, 실측 전까지 실제 구매율은 null(UNMEASURED)로 분리 기록한다."
+            ),
+        },
         "segments_top": segment.most_common(12),
         "objections_top": objections.most_common(10),
         "subgroups": subgroups,
@@ -445,8 +502,8 @@ def opinion_summary_md(agg: Dict[str, Any]) -> str:
         "",
         "> 주의: 아래는 다른 참여자들의 분포 요약일 뿐 정답이 아니다. 본인 프로필의 생활 맥락과 맞지 않으면 기존 입장을 유지해도 된다.",
         "",
-        "채택 의향: " + ", ".join(f"{k}={pct(v)}" for k, v in agg["adoption"].items()),
-        "지불 의향: " + ", ".join(f"{k}={pct(v)}" for k, v in agg["payment"].items()),
+        "채택 의향(합성 진술): " + ", ".join(f"{k}={pct(v)}" for k, v in agg["adoption"].items()),
+        "지불 의향(합성 진술 · 실제 구매율 아님): " + ", ".join(f"{k}={pct(v)}" for k, v in agg["payment"].items()),
     ]
     if agg.get("score_mean") is not None:
         lines.append(f"전체 점수 평균: {agg['score_mean']} (단, 하위 집단 분포를 함께 확인할 것)")
@@ -471,24 +528,50 @@ def main() -> None:
     ap.add_argument("--judgments", required=True)
     ap.add_argument("--pass-name", default="pass1")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--expected-n", type=int, default=None, help="기대 판정 수")
-    ap.add_argument("--personas", default=None, help="원본 표본 JSONL 경로 (UUID 검증 및 서브그룹 교차표용)")
+    ap.add_argument("--expected-n", type=int, default=None, help="기대 판정 수 (--personas 제공 시 표본 수로 자동 설정)")
+    ap.add_argument("--personas", default=None, help="원본 표본 JSONL 경로 (UUID 검증·누락 응답 점검·서브그룹 교차표용)")
     ap.add_argument("--hypotheses", default=None, help="사전 봉인 가설 JSON 경로")
+    ap.add_argument(
+        "--max-missing-rate",
+        type=float,
+        default=0.0,
+        help="허용 결측·오류 비율 상한 (기본 0.0 = 누락 응답·스키마 오류 0건 강제)",
+    )
+    ap.add_argument(
+        "--allow-legacy-no-uuid",
+        action="store_true",
+        help="v1 구형 판정 파일 전용: uuid 필드가 없는 행 허용 (기본값은 uuid 필수)",
+    )
     args = ap.parse_args()
 
     by_idx, by_uuid = load_personas_index(args.personas)
-    rows, errors, id_violations, files = load_judgments(
-        args.judgments, args.pass_name, by_idx, by_uuid
+    rows, errors, id_violations, duplicate_violations, files = load_judgments(
+        args.judgments,
+        args.pass_name,
+        by_idx,
+        by_uuid,
+        require_uuid=not args.allow_legacy_no_uuid,
     )
     total_lines = len(rows) + len(errors)
-    validity = len(rows) / max(total_lines, 1)
+    validity = len(rows) / max(total_lines, 1) if total_lines > 0 else 0.0
+
+    valid_idx_set = {int(r["idx"]) for r in rows if "idx" in r}
+    missing_idxs = sorted(set(by_idx.keys()) - valid_idx_set) if by_idx else []
+    missing_uuids = [str(by_idx[i].get("uuid") or "") for i in missing_idxs]
+    effective_expected_n = args.expected_n if args.expected_n is not None else (len(by_idx) if by_idx else None)
 
     os.makedirs(args.out, exist_ok=True)
     agg = aggregate(rows, by_idx)
+    agg["expected_n"] = effective_expected_n
     agg["validity_rate"] = round(validity, 4)
     agg["error_count"] = len(errors)
     agg["id_violation_count"] = len(id_violations)
     agg["id_violations"] = id_violations
+    agg["duplicate_count"] = len(duplicate_violations)
+    agg["duplicate_violations"] = duplicate_violations
+    agg["missing_count"] = len(missing_idxs)
+    agg["missing_idxs"] = missing_idxs
+    agg["missing_uuids"] = missing_uuids
     agg["source_files"] = [os.path.basename(f) for f in files]
 
     if args.hypotheses:
@@ -498,18 +581,29 @@ def main() -> None:
         json.dump(agg, f, ensure_ascii=False, indent=2)
     with open(os.path.join(args.out, f"{args.pass_name}_opinion_summary.md"), "w", encoding="utf-8") as f:
         f.write(opinion_summary_md(agg))
-    if errors:
+    if errors or missing_idxs:
+        err_lines = list(errors)
+        for mi, mu in zip(missing_idxs, missing_uuids):
+            err_lines.append(f"MISSING_RESPONSE idx={mi} uuid={mu}")
         with open(os.path.join(args.out, f"{args.pass_name}_errors.txt"), "w", encoding="utf-8") as f:
-            f.write("\n".join(errors))
+            f.write("\n".join(err_lines))
 
+    max_miss = max(0.0, float(args.max_missing_rate))
+    min_valid_ratio = 1.0 - max_miss
+    allowed_missing = int(math.floor((effective_expected_n or 0) * max_miss))
     gate_ok = (
-        validity >= 0.95
+        len(rows) > 0
+        and validity >= min_valid_ratio
         and len(id_violations) == 0
-        and (args.expected_n is None or len(rows) >= args.expected_n * 0.95)
+        and len(duplicate_violations) == 0
+        and len(missing_idxs) <= allowed_missing
+        and (effective_expected_n is None or len(rows) >= math.ceil(effective_expected_n * min_valid_ratio))
     )
     print(
         f"{args.pass_name}: valid={len(rows)}/{total_lines} ({validity*100:.1f}%), "
-        f"errors={len(errors)}, id_violations={len(id_violations)}, "
+        f"expected={effective_expected_n}, missing={len(missing_idxs)}, "
+        f"duplicates={len(duplicate_violations)}, errors={len(errors)}, "
+        f"id_violations={len(id_violations)}, "
         f"divergence_alerts={len(agg['divergence_alerts'])}, "
         f"convergence_warn={agg['convergence']['warning']}, "
         f"gate={'PASS' if gate_ok else 'FAIL'}"

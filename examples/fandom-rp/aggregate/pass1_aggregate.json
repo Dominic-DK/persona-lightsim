@@ -1,0 +1,1022 @@
+{
+  "epistemic_banner": "합성 응답 · 검증 전 가설 (실제 사용자 조사로 확인 필요)",
+  "n": 100,
+  "adoption": {
+    "no": 62,
+    "maybe": 21,
+    "yes": 17
+  },
+  "payment": {
+    "none": 62,
+    "paid": 12,
+    "free_ads": 11,
+    "freemium": 11,
+    "monthly": 3,
+    "lifetime": 1
+  },
+  "intent_vs_real_conversion": {
+    "synthetic_stated_intent": {
+      "adoption_yes_rate": 0.17,
+      "adoption_yes_maybe_rate": 0.38,
+      "paid_intent_n": 16,
+      "paid_intent_rate": 0.16,
+      "paid_intent_models_counted": [
+        "lifetime",
+        "monthly",
+        "paid"
+      ]
+    },
+    "observed_real_conversion": {
+      "status": "UNMEASURED",
+      "actual_adoption_rate": null,
+      "actual_purchase_rate": null,
+      "sample_n": null,
+      "source": null
+    },
+    "separation_rule": "합성 진술 채택·지불 의향(synthetic stated intent)은 실제 시장 구매율(observed real purchase rate)과 절대 동일시하거나 합산하지 않으며, 실측 전까지 실제 구매율은 null(UNMEASURED)로 분리 기록한다."
+  },
+  "segments_top": [
+    [
+      "만화 정주행 라이트 체험층",
+      1
+    ],
+    [
+      "원룸 고립감 해소 무료파",
+      1
+    ],
+    [
+      "현실 여가·자격증 집중 거부층",
+      1
+    ],
+    [
+      "실용주의 오프라인 활동 거부층",
+      1
+    ],
+    [
+      "트렌드 찍먹 단기 무료층",
+      1
+    ],
+    [
+      "실전형·서브컬처 무관심층",
+      1
+    ],
+    [
+      "서브컬처 몰입 단건 과금층",
+      1
+    ],
+    [
+      "침대 덕질 월구독 수용층",
+      1
+    ],
+    [
+      "감성 웹소설 관망 무료층",
+      1
+    ],
+    [
+      "기술 검증 후 이탈 비소비층",
+      1
+    ],
+    [
+      "감성 도피 보상광고 활성층",
+      1
+    ],
+    [
+      "생계·육아 집중 무관심층",
+      1
+    ]
+  ],
+  "objections_top": [
+    [
+      "복잡한 문서 작업이나 긴 텍스트 입력에 서툰 편이라 피드에 올릴 대사를 매번 직접 궁리하는 과정이 금세 번거로워질 수 있다.",
+      1
+    ],
+    [
+      "빠듯한 월급으로 매달 월세를 걱정하는 처지라 무료 턴이 끝날 때마다 유료 결제를 강하게 유도하면 앱을 바로 삭제할 것 같다.",
+      1
+    ],
+    [
+      "공정 관리 업무와 자격증 공부를 병행하느라 하루가 빠듯한데 AI 댓글놀이에 시간을 쪼개 쓸 이유가 전혀 없다.",
+      1
+    ],
+    [
+      "실존 인물이 아닌 AI가 생성한 반응에 일희일비하는 구조 자체가 실리적인 삶의 태도와 맞지 않는다.",
+      1
+    ],
+    [
+      "줄넘기도 며칠 만에 방치할 만큼 금방 질리는 편인데 50턴 이후 AI 말투가 비슷하게 반복되면 흥미가 순식간에 식을 것이다.",
+      1
+    ],
+    [
+      "단독주택 수리와 특수 화물 운송 준비에 관심이 쏠려 있어 팬덤 말투가 오가는 가상 타임라인에 들어갈 동기가 없다.",
+      1
+    ],
+    [
+      "급여가 넉넉지 않아 매달 빠져나가는 정기 구독은 부담스럽고, 필요할 때만 충전하는 비만료 방식이 아니면 쓰기 망설여진다.",
+      1
+    ],
+    [
+      "침대에서 한창 빠져들어 놀고 있는데 일일 15턴 제한에 걸려 흐름이 끊기면 답답해서 무료 티어로는 오래 못 쓸 것 같다.",
+      1
+    ],
+    [
+      "소득이 없는 시기라 유료 결제는 언감생심이며, 시끄러운 팬덤 분열 대신 시티팝처럼 차분한 서사가 구현될지 의문이다.",
+      1
+    ],
+    [
+      "50턴만 넘어가도 이전 사건과 세부 설정을 망각하는 AI 기억력 한계가 꼼꼼한 성향상 치명적인 결함으로 거슬릴 것이다.",
+      1
+    ]
+  ],
+  "subgroups": {
+    "age_band": {
+      "35-54": {
+        "n": 30,
+        "adoption": {
+          "no": 21,
+          "maybe": 5,
+          "yes": 4
+        },
+        "payment": {
+          "none": 21,
+          "freemium": 2,
+          "paid": 4,
+          "monthly": 1,
+          "free_ads": 1,
+          "lifetime": 1
+        },
+        "yes_rate": 0.1333,
+        "yes_maybe_rate": 0.3,
+        "score_mean": 2.07,
+        "preferred_solution": {
+          "None": 13,
+          "Alt_B_Timeline_RP": 9,
+          "Alt_C_Real_SNS_RP": 8
+        },
+        "awareness": {
+          "none": 13,
+          "fandom_consumer": 12,
+          "used_1on1_chat": 5
+        }
+      },
+      "<35": {
+        "n": 70,
+        "adoption": {
+          "maybe": 16,
+          "yes": 13,
+          "no": 41
+        },
+        "payment": {
+          "free_ads": 10,
+          "none": 41,
+          "freemium": 9,
+          "paid": 8,
+          "monthly": 2
+        },
+        "yes_rate": 0.1857,
+        "yes_maybe_rate": 0.4143,
+        "score_mean": 2.31,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 28,
+          "None": 22,
+          "Alt_C_Real_SNS_RP": 18,
+          "Alt_A_1on1_Chat": 2
+        },
+        "awareness": {
+          "fandom_consumer": 29,
+          "none": 28,
+          "used_1on1_chat": 10,
+          "used_sns_rp": 3
+        }
+      }
+    },
+    "sex": {
+      "Female": {
+        "n": 15,
+        "adoption": {
+          "maybe": 3,
+          "no": 10,
+          "yes": 2
+        },
+        "payment": {
+          "freemium": 1,
+          "none": 10,
+          "free_ads": 1,
+          "paid": 2,
+          "lifetime": 1
+        },
+        "yes_rate": 0.1333,
+        "yes_maybe_rate": 0.3333,
+        "score_mean": 2.2,
+        "preferred_solution": {
+          "Alt_C_Real_SNS_RP": 6,
+          "Alt_B_Timeline_RP": 4,
+          "None": 4,
+          "Alt_A_1on1_Chat": 1
+        },
+        "awareness": {
+          "fandom_consumer": 6,
+          "none": 5,
+          "used_1on1_chat": 3,
+          "used_sns_rp": 1
+        }
+      },
+      "Male": {
+        "n": 35,
+        "adoption": {
+          "yes": 4,
+          "no": 23,
+          "maybe": 8
+        },
+        "payment": {
+          "free_ads": 3,
+          "none": 23,
+          "freemium": 5,
+          "paid": 3,
+          "monthly": 1
+        },
+        "yes_rate": 0.1143,
+        "yes_maybe_rate": 0.3429,
+        "score_mean": 2.09,
+        "preferred_solution": {
+          "None": 14,
+          "Alt_B_Timeline_RP": 12,
+          "Alt_C_Real_SNS_RP": 9
+        },
+        "awareness": {
+          "none": 14,
+          "fandom_consumer": 13,
+          "used_1on1_chat": 7,
+          "used_sns_rp": 1
+        }
+      },
+      "남자": {
+        "n": 28,
+        "adoption": {
+          "maybe": 4,
+          "yes": 4,
+          "no": 20
+        },
+        "payment": {
+          "free_ads": 2,
+          "none": 20,
+          "paid": 3,
+          "freemium": 3
+        },
+        "yes_rate": 0.1429,
+        "yes_maybe_rate": 0.2857,
+        "score_mean": 2.0,
+        "preferred_solution": {
+          "None": 14,
+          "Alt_B_Timeline_RP": 8,
+          "Alt_C_Real_SNS_RP": 6
+        },
+        "awareness": {
+          "none": 17,
+          "fandom_consumer": 8,
+          "used_1on1_chat": 3
+        }
+      },
+      "여자": {
+        "n": 22,
+        "adoption": {
+          "no": 9,
+          "maybe": 6,
+          "yes": 7
+        },
+        "payment": {
+          "none": 9,
+          "freemium": 2,
+          "monthly": 2,
+          "free_ads": 5,
+          "paid": 4
+        },
+        "yes_rate": 0.3182,
+        "yes_maybe_rate": 0.5909,
+        "score_mean": 2.82,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 13,
+          "Alt_C_Real_SNS_RP": 5,
+          "None": 3,
+          "Alt_A_1on1_Chat": 1
+        },
+        "awareness": {
+          "fandom_consumer": 14,
+          "none": 5,
+          "used_1on1_chat": 2,
+          "used_sns_rp": 1
+        }
+      }
+    },
+    "region_tier": {
+      "unknown": {
+        "n": 50,
+        "adoption": {
+          "yes": 6,
+          "no": 33,
+          "maybe": 11
+        },
+        "payment": {
+          "free_ads": 4,
+          "none": 33,
+          "freemium": 6,
+          "paid": 5,
+          "lifetime": 1,
+          "monthly": 1
+        },
+        "yes_rate": 0.12,
+        "yes_maybe_rate": 0.34,
+        "score_mean": 2.12,
+        "preferred_solution": {
+          "None": 18,
+          "Alt_B_Timeline_RP": 16,
+          "Alt_C_Real_SNS_RP": 15,
+          "Alt_A_1on1_Chat": 1
+        },
+        "awareness": {
+          "fandom_consumer": 19,
+          "none": 19,
+          "used_1on1_chat": 10,
+          "used_sns_rp": 2
+        }
+      },
+      "비수도권": {
+        "n": 25,
+        "adoption": {
+          "maybe": 6,
+          "no": 14,
+          "yes": 5
+        },
+        "payment": {
+          "free_ads": 3,
+          "none": 14,
+          "freemium": 3,
+          "paid": 3,
+          "monthly": 2
+        },
+        "yes_rate": 0.2,
+        "yes_maybe_rate": 0.44,
+        "score_mean": 2.36,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 11,
+          "None": 8,
+          "Alt_C_Real_SNS_RP": 6
+        },
+        "awareness": {
+          "none": 12,
+          "fandom_consumer": 8,
+          "used_1on1_chat": 4,
+          "used_sns_rp": 1
+        }
+      },
+      "수도권": {
+        "n": 25,
+        "adoption": {
+          "yes": 6,
+          "no": 15,
+          "maybe": 4
+        },
+        "payment": {
+          "free_ads": 4,
+          "none": 15,
+          "paid": 4,
+          "freemium": 2
+        },
+        "yes_rate": 0.24,
+        "yes_maybe_rate": 0.4,
+        "score_mean": 2.36,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 10,
+          "None": 9,
+          "Alt_C_Real_SNS_RP": 5,
+          "Alt_A_1on1_Chat": 1
+        },
+        "awareness": {
+          "fandom_consumer": 14,
+          "none": 10,
+          "used_1on1_chat": 1
+        }
+      }
+    },
+    "quota_segment": {
+      "KR_19_26_FANDOM": {
+        "n": 14,
+        "adoption": {
+          "maybe": 4,
+          "yes": 4,
+          "no": 6
+        },
+        "payment": {
+          "free_ads": 3,
+          "none": 6,
+          "freemium": 2,
+          "paid": 2,
+          "monthly": 1
+        },
+        "yes_rate": 0.2857,
+        "yes_maybe_rate": 0.5714,
+        "score_mean": 2.64,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 8,
+          "Alt_C_Real_SNS_RP": 3,
+          "None": 3
+        },
+        "awareness": {
+          "fandom_consumer": 6,
+          "none": 5,
+          "used_1on1_chat": 2,
+          "used_sns_rp": 1
+        }
+      },
+      "KR_19_40_GENERAL": {
+        "n": 8,
+        "adoption": {
+          "no": 6,
+          "yes": 1,
+          "maybe": 1
+        },
+        "payment": {
+          "none": 6,
+          "free_ads": 2
+        },
+        "yes_rate": 0.125,
+        "yes_maybe_rate": 0.25,
+        "score_mean": 1.88,
+        "preferred_solution": {
+          "None": 5,
+          "Alt_B_Timeline_RP": 2,
+          "Alt_C_Real_SNS_RP": 1
+        },
+        "awareness": {
+          "none": 6,
+          "fandom_consumer": 2
+        }
+      },
+      "KR_27_33_FANDOM": {
+        "n": 14,
+        "adoption": {
+          "no": 8,
+          "maybe": 3,
+          "yes": 3
+        },
+        "payment": {
+          "none": 8,
+          "paid": 2,
+          "free_ads": 2,
+          "freemium": 2
+        },
+        "yes_rate": 0.2143,
+        "yes_maybe_rate": 0.4286,
+        "score_mean": 2.5,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 6,
+          "Alt_C_Real_SNS_RP": 4,
+          "None": 3,
+          "Alt_A_1on1_Chat": 1
+        },
+        "awareness": {
+          "fandom_consumer": 9,
+          "none": 4,
+          "used_1on1_chat": 1
+        }
+      },
+      "KR_34_40_FANDOM": {
+        "n": 14,
+        "adoption": {
+          "no": 9,
+          "maybe": 2,
+          "yes": 3
+        },
+        "payment": {
+          "none": 9,
+          "freemium": 1,
+          "paid": 3,
+          "monthly": 1
+        },
+        "yes_rate": 0.2143,
+        "yes_maybe_rate": 0.3571,
+        "score_mean": 2.21,
+        "preferred_solution": {
+          "None": 6,
+          "Alt_B_Timeline_RP": 5,
+          "Alt_C_Real_SNS_RP": 3
+        },
+        "awareness": {
+          "none": 7,
+          "fandom_consumer": 5,
+          "used_1on1_chat": 2
+        }
+      },
+      "US_19_26_FANDOM": {
+        "n": 14,
+        "adoption": {
+          "yes": 3,
+          "no": 8,
+          "maybe": 3
+        },
+        "payment": {
+          "free_ads": 3,
+          "none": 8,
+          "freemium": 2,
+          "paid": 1
+        },
+        "yes_rate": 0.2143,
+        "yes_maybe_rate": 0.4286,
+        "score_mean": 2.36,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 5,
+          "None": 5,
+          "Alt_C_Real_SNS_RP": 3,
+          "Alt_A_1on1_Chat": 1
+        },
+        "awareness": {
+          "fandom_consumer": 5,
+          "none": 5,
+          "used_sns_rp": 2,
+          "used_1on1_chat": 2
+        }
+      },
+      "US_19_40_GENERAL": {
+        "n": 8,
+        "adoption": {
+          "no": 6,
+          "maybe": 1,
+          "yes": 1
+        },
+        "payment": {
+          "none": 6,
+          "freemium": 1,
+          "monthly": 1
+        },
+        "yes_rate": 0.125,
+        "yes_maybe_rate": 0.25,
+        "score_mean": 1.75,
+        "preferred_solution": {
+          "None": 5,
+          "Alt_B_Timeline_RP": 2,
+          "Alt_C_Real_SNS_RP": 1
+        },
+        "awareness": {
+          "none": 6,
+          "used_1on1_chat": 2
+        }
+      },
+      "US_27_33_FANDOM": {
+        "n": 14,
+        "adoption": {
+          "no": 10,
+          "maybe": 4
+        },
+        "payment": {
+          "none": 10,
+          "freemium": 2,
+          "paid": 2
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.2857,
+        "score_mean": 1.93,
+        "preferred_solution": {
+          "Alt_C_Real_SNS_RP": 6,
+          "None": 4,
+          "Alt_B_Timeline_RP": 4
+        },
+        "awareness": {
+          "fandom_consumer": 6,
+          "none": 5,
+          "used_1on1_chat": 3
+        }
+      },
+      "US_34_40_FANDOM": {
+        "n": 14,
+        "adoption": {
+          "no": 9,
+          "maybe": 3,
+          "yes": 2
+        },
+        "payment": {
+          "none": 9,
+          "paid": 2,
+          "free_ads": 1,
+          "freemium": 1,
+          "lifetime": 1
+        },
+        "yes_rate": 0.1429,
+        "yes_maybe_rate": 0.3571,
+        "score_mean": 2.29,
+        "preferred_solution": {
+          "Alt_C_Real_SNS_RP": 5,
+          "Alt_B_Timeline_RP": 5,
+          "None": 4
+        },
+        "awareness": {
+          "fandom_consumer": 8,
+          "none": 3,
+          "used_1on1_chat": 3
+        }
+      }
+    },
+    "education_level": {
+      "2~3년제 전문대학": {
+        "n": 14,
+        "adoption": {
+          "maybe": 4,
+          "yes": 3,
+          "no": 7
+        },
+        "payment": {
+          "free_ads": 2,
+          "freemium": 3,
+          "monthly": 2,
+          "none": 7
+        },
+        "yes_rate": 0.2143,
+        "yes_maybe_rate": 0.5,
+        "score_mean": 2.5,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 7,
+          "None": 4,
+          "Alt_C_Real_SNS_RP": 3
+        },
+        "awareness": {
+          "fandom_consumer": 8,
+          "none": 5,
+          "used_1on1_chat": 1
+        }
+      },
+      "4년제 대학교": {
+        "n": 23,
+        "adoption": {
+          "no": 16,
+          "maybe": 5,
+          "yes": 2
+        },
+        "payment": {
+          "none": 16,
+          "paid": 5,
+          "freemium": 2
+        },
+        "yes_rate": 0.087,
+        "yes_maybe_rate": 0.3043,
+        "score_mean": 2.13,
+        "preferred_solution": {
+          "None": 9,
+          "Alt_B_Timeline_RP": 7,
+          "Alt_C_Real_SNS_RP": 6,
+          "Alt_A_1on1_Chat": 1
+        },
+        "awareness": {
+          "none": 12,
+          "fandom_consumer": 7,
+          "used_1on1_chat": 3,
+          "used_sns_rp": 1
+        }
+      },
+      "9th_12th_no_diploma": {
+        "n": 3,
+        "adoption": {
+          "no": 3
+        },
+        "payment": {
+          "none": 3
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.67,
+        "preferred_solution": {
+          "Alt_C_Real_SNS_RP": 2,
+          "None": 1
+        },
+        "awareness": {
+          "none": 2,
+          "fandom_consumer": 1
+        }
+      },
+      "associates": {
+        "n": 4,
+        "adoption": {
+          "no": 2,
+          "maybe": 2
+        },
+        "payment": {
+          "none": 2,
+          "paid": 1,
+          "freemium": 1
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.5,
+        "score_mean": 2.25,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 2,
+          "Alt_C_Real_SNS_RP": 1,
+          "None": 1
+        },
+        "awareness": {
+          "fandom_consumer": 2,
+          "used_1on1_chat": 1,
+          "none": 1
+        }
+      },
+      "bachelors": {
+        "n": 15,
+        "adoption": {
+          "no": 11,
+          "maybe": 3,
+          "yes": 1
+        },
+        "payment": {
+          "none": 11,
+          "freemium": 3,
+          "lifetime": 1
+        },
+        "yes_rate": 0.0667,
+        "yes_maybe_rate": 0.2667,
+        "score_mean": 2.07,
+        "preferred_solution": {
+          "Alt_C_Real_SNS_RP": 6,
+          "None": 5,
+          "Alt_B_Timeline_RP": 4
+        },
+        "awareness": {
+          "fandom_consumer": 6,
+          "none": 5,
+          "used_1on1_chat": 4
+        }
+      },
+      "graduate": {
+        "n": 3,
+        "adoption": {
+          "maybe": 2,
+          "no": 1
+        },
+        "payment": {
+          "paid": 2,
+          "none": 1
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.6667,
+        "score_mean": 2.67,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 2,
+          "Alt_C_Real_SNS_RP": 1
+        },
+        "awareness": {
+          "used_1on1_chat": 2,
+          "fandom_consumer": 1
+        }
+      },
+      "high_school": {
+        "n": 13,
+        "adoption": {
+          "no": 10,
+          "yes": 2,
+          "maybe": 1
+        },
+        "payment": {
+          "none": 10,
+          "paid": 2,
+          "free_ads": 1
+        },
+        "yes_rate": 0.1538,
+        "yes_maybe_rate": 0.2308,
+        "score_mean": 1.85,
+        "preferred_solution": {
+          "None": 6,
+          "Alt_C_Real_SNS_RP": 4,
+          "Alt_B_Timeline_RP": 3
+        },
+        "awareness": {
+          "none": 7,
+          "fandom_consumer": 5,
+          "used_1on1_chat": 1
+        }
+      },
+      "less_than_9th": {
+        "n": 2,
+        "adoption": {
+          "no": 2
+        },
+        "payment": {
+          "none": 2
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.5,
+        "preferred_solution": {
+          "Alt_C_Real_SNS_RP": 1,
+          "None": 1
+        },
+        "awareness": {
+          "fandom_consumer": 1,
+          "none": 1
+        }
+      },
+      "some_college": {
+        "n": 10,
+        "adoption": {
+          "yes": 3,
+          "no": 4,
+          "maybe": 3
+        },
+        "payment": {
+          "free_ads": 3,
+          "none": 4,
+          "freemium": 2,
+          "monthly": 1
+        },
+        "yes_rate": 0.3,
+        "yes_maybe_rate": 0.6,
+        "score_mean": 2.6,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 5,
+          "None": 4,
+          "Alt_A_1on1_Chat": 1
+        },
+        "awareness": {
+          "fandom_consumer": 3,
+          "none": 3,
+          "used_sns_rp": 2,
+          "used_1on1_chat": 2
+        }
+      },
+      "고등학교": {
+        "n": 12,
+        "adoption": {
+          "yes": 6,
+          "no": 5,
+          "maybe": 1
+        },
+        "payment": {
+          "free_ads": 5,
+          "none": 5,
+          "paid": 2
+        },
+        "yes_rate": 0.5,
+        "yes_maybe_rate": 0.5833,
+        "score_mean": 2.67,
+        "preferred_solution": {
+          "Alt_B_Timeline_RP": 7,
+          "None": 4,
+          "Alt_C_Real_SNS_RP": 1
+        },
+        "awareness": {
+          "fandom_consumer": 6,
+          "none": 5,
+          "used_1on1_chat": 1
+        }
+      },
+      "중학교": {
+        "n": 1,
+        "adoption": {
+          "no": 1
+        },
+        "payment": {
+          "none": 1
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 2.0,
+        "preferred_solution": {
+          "Alt_C_Real_SNS_RP": 1
+        },
+        "awareness": {
+          "fandom_consumer": 1
+        }
+      }
+    }
+  },
+  "divergence_alerts": [
+    {
+      "axis": "sex",
+      "metric": "yes_maybe_rate",
+      "high_group": "여자 (59.1%, n=22)",
+      "low_group": "남자 (28.6%, n=28)",
+      "gap_pct_pt": 30.5,
+      "message": "[분포 분기 경보] sex 축에서 여자 vs 남자 격차가 30.5%p — 전체 평균만 보면 왜곡됩니다."
+    },
+    {
+      "axis": "sex",
+      "metric": "score_mean",
+      "high_group": "여자 (평균 2.82, n=22)",
+      "low_group": "남자 (평균 2.0, n=28)",
+      "gap": 0.82,
+      "message": "[평균 착시 경보] sex 축 점수 평균 격차 0.82 (여자 vs 남자) — 하위 집단별 분리 검토 필수."
+    },
+    {
+      "axis": "quota_segment",
+      "metric": "yes_maybe_rate",
+      "high_group": "KR_19_26_FANDOM (57.1%, n=14)",
+      "low_group": "KR_19_40_GENERAL (25.0%, n=8)",
+      "gap_pct_pt": 32.1,
+      "message": "[분포 분기 경보] quota_segment 축에서 KR_19_26_FANDOM vs KR_19_40_GENERAL 격차가 32.1%p — 전체 평균만 보면 왜곡됩니다."
+    },
+    {
+      "axis": "quota_segment",
+      "metric": "score_mean",
+      "high_group": "KR_19_26_FANDOM (평균 2.64, n=14)",
+      "low_group": "US_19_40_GENERAL (평균 1.75, n=8)",
+      "gap": 0.89,
+      "message": "[평균 착시 경보] quota_segment 축 점수 평균 격차 0.89 (KR_19_26_FANDOM vs US_19_40_GENERAL) — 하위 집단별 분리 검토 필수."
+    },
+    {
+      "axis": "education_level",
+      "metric": "yes_maybe_rate",
+      "high_group": "graduate (66.7%, n=3)",
+      "low_group": "9th_12th_no_diploma (0.0%, n=3)",
+      "gap_pct_pt": 66.7,
+      "message": "[분포 분기 경보] education_level 축에서 graduate vs 9th_12th_no_diploma 격차가 66.7%p — 전체 평균만 보면 왜곡됩니다."
+    },
+    {
+      "axis": "education_level",
+      "metric": "score_mean",
+      "high_group": "graduate (평균 2.67, n=3)",
+      "low_group": "9th_12th_no_diploma (평균 1.67, n=3)",
+      "gap": 1.0,
+      "message": "[평균 착시 경보] education_level 축 점수 평균 격차 1.0 (graduate vs 9th_12th_no_diploma) — 하위 집단별 분리 검토 필수."
+    }
+  ],
+  "convergence": {
+    "mean_jaccard": 0.012,
+    "max_jaccard": 0.1774,
+    "repeated_3grams": [],
+    "warning": false,
+    "note": "어휘 다양성 정상 범위"
+  },
+  "score_mean": 2.24,
+  "preferred_solution": {
+    "Alt_B_Timeline_RP": 37,
+    "None": 35,
+    "Alt_C_Real_SNS_RP": 26,
+    "Alt_A_1on1_Chat": 2
+  },
+  "awareness": {
+    "fandom_consumer": 41,
+    "none": 41,
+    "used_1on1_chat": 15,
+    "used_sns_rp": 3
+  },
+  "expected_n": 100,
+  "validity_rate": 1.0,
+  "error_count": 0,
+  "id_violation_count": 0,
+  "id_violations": [],
+  "duplicate_count": 0,
+  "duplicate_violations": [],
+  "missing_count": 0,
+  "missing_idxs": [],
+  "missing_uuids": [],
+  "source_files": [
+    "pass1_batch1.jsonl",
+    "pass1_batch2.jsonl",
+    "pass1_batch3.jsonl",
+    "pass1_batch4.jsonl"
+  ],
+  "hypothesis_signals": [
+    {
+      "id": "H1",
+      "statement": "전체 표본(한·미 19-40세 100명, 일반 대조군 16명 포함)에서 타임라인형 팬덤 롤플레잉 SNS의 채택·관심(yes 또는 maybe) 비율이 50% 이상이다.",
+      "signal": "COUNTER_SIGNAL",
+      "observed_value": 0.38,
+      "threshold": "< 0.5",
+      "n": 100,
+      "falsify_if": "전체 표본(n=100)의 adoption yes+maybe 비율이 50% 미만이면 대중적 확장성 부족으로 기각 신호",
+      "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+    },
+    {
+      "id": "H2",
+      "statement": "34-40세 성인 서브컬처·웹소설·팬덤 코호트(fandom_34_40, n=28)는 연령 저항으로 이탈하지 않고 50% 이상의 채택·관심(yes+maybe)을 보인다.",
+      "signal": "COUNTER_SIGNAL",
+      "observed_value": 0.3571,
+      "threshold": "< 0.5",
+      "n": 28,
+      "falsify_if": "fandom_34_40 코호트(n=28)의 adoption yes+maybe 비율이 50% 미만이면 40세까지 확장 가능하다는 연령 상한 가설 기각 신호",
+      "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+    },
+    {
+      "id": "H3",
+      "statement": "34-40세 성인 서브컬처·팬덤 코호트(fandom_34_40, n=28)는 경제력을 바탕으로 Stage 1 기본 스크리닝에서부터 현금성 유료 지불(monthly, lifetime, paid) 비율이 25% 이상 나타난다.",
+      "signal": "SUPPORT_SIGNAL",
+      "observed_value": 0.25,
+      "threshold": "< 0.25",
+      "n": 28,
+      "falsify_if": "fandom_34_40 코호트의 현금 결제(monthly, lifetime, paid) 비율이 25% 미만이면 30대 후반 고ARPU 견인 가설 기각 신호",
+      "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+    },
+    {
+      "id": "H4",
+      "statement": "3가지 대안(1:1 AI 캐릭터챗 vs 타임라인형 팬덤 RP SNS vs 실제 SNS 부계정·감상 유지) 비교에서 타임라인형 팬덤 RP SNS(Alt_B_Timeline_RP) 선호율이 전체 표본의 35% 이상이다.",
+      "signal": "SUPPORT_SIGNAL",
+      "observed_value": 0.37,
+      "threshold": "< 0.35",
+      "n": 100,
+      "falsify_if": "preferred_solution == 'Alt_B_Timeline_RP' 비율이 35% 미만이면 기존 1:1 챗봇이나 실제 SNS를 대체할 포맷 차별성이 부족한 것으로 기각 신호",
+      "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+    },
+    {
+      "id": "H5",
+      "statement": "Stage 2 과금 사다리(monetization_ladder)에서 피드 배너 없는 선택형 보상 광고의 브랜드 훼손 이탈률(churn_brand_damage)이 25% 미만이고, 비만료 스토리 젬(micro_credit)과 구독·평생권 조합이 활성 코호트의 35% 이상 현금 결제를 끌어낸다.",
+      "signal": "MANUAL_OR_QUALITATIVE",
+      "n": 100,
+      "falsify_if": "Stage 2 집계에서 churn_brand_damage >= 25%이거나 현금 결제 모델(micro_credit + subscription + lifetime) 합계가 활성 코호트의 35% 미만이면 과금 구조 전면 재설계",
+      "detail": "정량 자동 규칙 미지정 또는 표본 없음 — IDI/FGI와 함께 판독"
+    }
+  ]
+}

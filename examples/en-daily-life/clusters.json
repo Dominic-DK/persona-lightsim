@@ -1,0 +1,305 @@
+[
+ {
+  "key": "shift_clash",
+  "label": "일정·근무표를 못 보고 약속부터 함",
+  "people": 32,
+  "need_people": 29,
+  "unaware_only": 3,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 11,
+  "pain": 2.93,
+  "not_good": 0.86,
+  "aware": 0.76,
+  "missing": [],
+  "pass": true
+ },
+ {
+  "key": "sleep_stop",
+  "label": "내일 일정에 맞춰 멈추고 자는 것",
+  "people": 30,
+  "need_people": 25,
+  "unaware_only": 5,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 10,
+  "pain": 3.32,
+  "not_good": 1.0,
+  "aware": 0.4,
+  "missing": [],
+  "pass": true
+ },
+ {
+  "key": "promises",
+  "label": "말로 한 약속·부탁을 놓침",
+  "people": 23,
+  "need_people": 21,
+  "unaware_only": 2,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 11,
+  "pain": 3.0,
+  "not_good": 0.81,
+  "aware": 0.81,
+  "missing": [],
+  "pass": true
+ },
+ {
+  "key": "did_i",
+  "label": "약·문·가스를 했는지 확신이 없음",
+  "people": 23,
+  "need_people": 7,
+  "unaware_only": 16,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 10,
+  "pain": 3.14,
+  "not_good": 0.86,
+  "aware": 0.43,
+  "missing": [],
+  "pass": true
+ },
+ {
+  "key": "letters_scam",
+  "label": "우편·공문·전화가 뭘 요구하는지, 진짜인지",
+  "people": 23,
+  "need_people": 18,
+  "unaware_only": 5,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 8,
+  "pain": 3.32,
+  "not_good": 0.89,
+  "aware": 0.84,
+  "missing": [],
+  "pass": true
+ },
+ {
+  "key": "payday",
+  "label": "다음 급여까지 쓸 수 있는 돈·청구일",
+  "people": 22,
+  "need_people": 19,
+  "unaware_only": 3,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 8,
+  "pain": 3.16,
+  "not_good": 0.89,
+  "aware": 0.84,
+  "missing": [],
+  "pass": true
+ },
+ {
+  "key": "headcount",
+  "label": "누가 오고 무엇을 가져오는지",
+  "people": 22,
+  "need_people": 22,
+  "unaware_only": 0,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 10,
+  "pain": 2.36,
+  "not_good": 0.5,
+  "aware": 0.95,
+  "missing": [],
+  "pass": true
+ },
+ {
+  "key": "eat",
+  "label": "끼니를 놓치거나 저녁을 못 정함",
+  "people": 22,
+  "need_people": 17,
+  "unaware_only": 5,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 9,
+  "pain": 2.24,
+  "not_good": 0.88,
+  "aware": 0.12,
+  "missing": [],
+  "pass": true
+ },
+ {
+  "key": "already_have",
+  "label": "집·차에 이미 있는지 모르고 또 삼",
+  "people": 21,
+  "need_people": 13,
+  "unaware_only": 8,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 8,
+  "pain": 2.0,
+  "not_good": 0.62,
+  "aware": 0.69,
+  "missing": [],
+  "pass": true
+ },
+ {
+  "key": "work_proof",
+  "label": "근무시간·주행거리·팁·영수증 증빙",
+  "people": 19,
+  "need_people": 18,
+  "unaware_only": 1,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 8,
+  "pain": 2.53,
+  "not_good": 0.74,
+  "aware": 0.68,
+  "missing": [],
+  "pass": false
+ },
+ {
+  "key": "job_photos",
+  "label": "치수·색·부품·현장 사진을 다시 못 찾음",
+  "people": 19,
+  "need_people": 17,
+  "unaware_only": 2,
+  "countries": [
+   "Singapore",
+   "USA"
+  ],
+  "segments": 6,
+  "pain": 2.72,
+  "not_good": 0.83,
+  "aware": 0.83,
+  "missing": [],
+  "pass": false
+ },
+ {
+  "key": "keys_glasses",
+  "label": "열쇠·안경·사원증 찾기",
+  "people": 17,
+  "need_people": 9,
+  "unaware_only": 8,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 9,
+  "pain": 2.0,
+  "not_good": 0.67,
+  "aware": 0.56,
+  "missing": [],
+  "pass": false
+ },
+ {
+  "key": "who_owes",
+  "label": "누가 얼마를 안 줬는지",
+  "people": 16,
+  "need_people": 15,
+  "unaware_only": 1,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 6,
+  "pain": 2.47,
+  "not_good": 0.67,
+  "aware": 0.8,
+  "missing": [],
+  "pass": false
+ },
+ {
+  "key": "retype",
+  "label": "손글씨·채팅을 표로 다시 옮김",
+  "people": 16,
+  "need_people": 14,
+  "unaware_only": 2,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 8,
+  "pain": 2.86,
+  "not_good": 0.93,
+  "aware": 0.93,
+  "missing": [],
+  "pass": false
+ },
+ {
+  "key": "study",
+  "label": "피곤한 근무 뒤 공부 이어가기",
+  "people": 12,
+  "need_people": 11,
+  "unaware_only": 1,
+  "countries": [
+   "India",
+   "Singapore",
+   "USA"
+  ],
+  "segments": 6,
+  "pain": 2.91,
+  "not_good": 0.82,
+  "aware": 0.91,
+  "missing": [],
+  "pass": false
+ },
+ {
+  "key": "applications",
+  "label": "지원한 곳·서류 버전 추적",
+  "people": 11,
+  "need_people": 11,
+  "unaware_only": 0,
+  "countries": [
+   "Singapore",
+   "USA"
+  ],
+  "segments": 5,
+  "pain": 3.08,
+  "not_good": 0.83,
+  "aware": 0.92,
+  "missing": [],
+  "pass": false
+ },
+ {
+  "key": "body",
+  "label": "어떤 일이 통증을 키우는지",
+  "people": 7,
+  "need_people": 7,
+  "unaware_only": 0,
+  "countries": [
+   "India",
+   "USA"
+  ],
+  "segments": 6,
+  "pain": 3.0,
+  "not_good": 0.86,
+  "aware": 0.14,
+  "missing": [],
+  "pass": false
+ }
+]

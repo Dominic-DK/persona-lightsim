@@ -1,0 +1,599 @@
+{
+  "epistemic_banner": "합성 응답 · 검증 전 가설 (실제 사용자 조사로 확인 필요)",
+  "n": 50,
+  "adoption": {
+    "no": 46,
+    "maybe": 3,
+    "yes": 1
+  },
+  "payment": {
+    "none": 50
+  },
+  "intent_vs_real_conversion": {
+    "synthetic_stated_intent": {
+      "adoption_yes_rate": 0.02,
+      "adoption_yes_maybe_rate": 0.08,
+      "paid_intent_n": 0,
+      "paid_intent_rate": 0.0,
+      "paid_intent_models_counted": [
+        "lifetime",
+        "monthly",
+        "paid"
+      ]
+    },
+    "observed_real_conversion": {
+      "status": "UNMEASURED",
+      "actual_adoption_rate": null,
+      "actual_purchase_rate": null,
+      "sample_n": null,
+      "source": null
+    },
+    "separation_rule": "합성 진술 채택·지불 의향(synthetic stated intent)은 실제 시장 구매율(observed real purchase rate)과 절대 동일시하거나 합산하지 않으며, 실측 전까지 실제 구매율은 null(UNMEASURED)로 분리 기록한다."
+  },
+  "segments_top": [
+    [
+      "기관 전산·시스템 운영자",
+      2
+    ],
+    [
+      "비개발 텔레마케터",
+      2
+    ],
+    [
+      "윈도우 레거시 유지보수 개발자",
+      1
+    ],
+    [
+      "임베디드·하드웨어 연구원",
+      1
+    ],
+    [
+      "산업용 임베디드·PLC 개발자",
+      1
+    ],
+    [
+      "데이터·SI 아키텍처 설계자",
+      1
+    ],
+    [
+      "네트워크·시스템 프로그래머",
+      1
+    ],
+    [
+      "풀스택 웹·클라우드 개발자",
+      1
+    ],
+    [
+      "CMS·웹 서비스 운영자",
+      1
+    ],
+    [
+      "자동차 전장 펌웨어 연구원",
+      1
+    ],
+    [
+      "데이터 모델링·분석 개발자",
+      1
+    ],
+    [
+      "레거시 시스템 설계·분석가",
+      1
+    ]
+  ],
+  "objections_top": [
+    [
+      "윈도우 환경에서는 앱 번들 드리프트 기능도 미지원이고 복수 AI CLI 설정 자체가 없어 git clone 후 파이썬 CLI를 돌릴 이유가 없다.",
+      1
+    ],
+    [
+      "임베디드·하드웨어 개발 워크플로우와 무관하고 V1-V5 같은 5차원 온톨로지 용어를 따로 익힐 필요성을 느끼지 못한다.",
+      1
+    ],
+    [
+      "공장 제어 환경 특성상 macOS 데스크톱 앱 번들이나 다중 AI 에이전트 스킬 드리프트 자체가 발생하지 않는다.",
+      1
+    ],
+    [
+      "별도 저장소를 클론해 파이썬 CLI를 실행하고 5차원 온톨로지 좌표 용어까지 해석해야 하는 진입 장벽이 개발·운영 협업 현장에 과하다.",
+      1
+    ],
+    [
+      "V1-V5·C1-C7 같은 생소한 온톨로지 체계보다 기존 IDE에서 한 번에 설정 오류를 짚어주는 표준 도구가 팀 유지보수에 더 적합하다.",
+      1
+    ],
+    [
+      "업무 중 새 온톨로지 용어를 익혀 터미널로 레포를 클론하기보다 쓰는 IDE 안에서 /doctor 명령 한 번으로 끝나는 경량 플러그인을 원한다.",
+      1
+    ],
+    [
+      "CLI 실행과 5차원 온톨로지 명세 자체가 비개발 운영 직무에는 지나치게 어렵고 스캔할 로컬 AI 코딩 도구도 없다.",
+      1
+    ],
+    [
+      "전장 펌웨어 환경에는 다중 AI 에이전트 CLI가 없고 복잡한 분류 체계를 읽는 것 자체가 피로하게 느껴진다.",
+      1
+    ],
+    [
+      "복수 AI 코딩 툴을 동시에 쓰지 않는 상황에서 git clone과 생소한 온톨로지 좌표를 익힐 시간적 여유가 없다.",
+      1
+    ],
+    [
+      "복수 AI 에이전트 런타임을 쓰지 않아 스캔 대상이 없고 불필요한 개념 학습으로 업무 피로만 늘어난다.",
+      1
+    ]
+  ],
+  "subgroups": {
+    "age_band": {
+      "35-54": {
+        "n": 28,
+        "adoption": {
+          "no": 26,
+          "maybe": 1,
+          "yes": 1
+        },
+        "payment": {
+          "none": 28
+        },
+        "yes_rate": 0.0357,
+        "yes_maybe_rate": 0.0714,
+        "score_mean": 1.36,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 21,
+          "alt_b_oneclick_plugin": 6,
+          "alt_a_ontology_cli": 1
+        }
+      },
+      "55+": {
+        "n": 6,
+        "adoption": {
+          "no": 6
+        },
+        "payment": {
+          "none": 6
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.0,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 6
+        }
+      },
+      "<35": {
+        "n": 16,
+        "adoption": {
+          "no": 14,
+          "maybe": 2
+        },
+        "payment": {
+          "none": 16
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.125,
+        "score_mean": 1.62,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 9,
+          "alt_b_oneclick_plugin": 7
+        }
+      }
+    },
+    "sex": {
+      "Female": {
+        "n": 3,
+        "adoption": {
+          "no": 2,
+          "yes": 1
+        },
+        "payment": {
+          "none": 3
+        },
+        "yes_rate": 0.3333,
+        "yes_maybe_rate": 0.3333,
+        "score_mean": 2.0,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 2,
+          "alt_a_ontology_cli": 1
+        }
+      },
+      "Male": {
+        "n": 7,
+        "adoption": {
+          "no": 6,
+          "maybe": 1
+        },
+        "payment": {
+          "none": 7
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.1429,
+        "score_mean": 1.57,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 5,
+          "alt_b_oneclick_plugin": 2
+        }
+      },
+      "남자": {
+        "n": 22,
+        "adoption": {
+          "no": 20,
+          "maybe": 2
+        },
+        "payment": {
+          "none": 22
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0909,
+        "score_mean": 1.36,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 15,
+          "alt_b_oneclick_plugin": 7
+        }
+      },
+      "여자": {
+        "n": 18,
+        "adoption": {
+          "no": 18
+        },
+        "payment": {
+          "none": 18
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.28,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 14,
+          "alt_b_oneclick_plugin": 4
+        }
+      }
+    },
+    "region_tier": {
+      "unknown": {
+        "n": 10,
+        "adoption": {
+          "no": 8,
+          "maybe": 1,
+          "yes": 1
+        },
+        "payment": {
+          "none": 10
+        },
+        "yes_rate": 0.1,
+        "yes_maybe_rate": 0.2,
+        "score_mean": 1.7,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 7,
+          "alt_b_oneclick_plugin": 2,
+          "alt_a_ontology_cli": 1
+        }
+      },
+      "비수도권": {
+        "n": 11,
+        "adoption": {
+          "no": 11
+        },
+        "payment": {
+          "none": 11
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.09,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 10,
+          "alt_b_oneclick_plugin": 1
+        }
+      },
+      "수도권": {
+        "n": 29,
+        "adoption": {
+          "no": 27,
+          "maybe": 2
+        },
+        "payment": {
+          "none": 29
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.069,
+        "score_mean": 1.41,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 19,
+          "alt_b_oneclick_plugin": 10
+        }
+      }
+    },
+    "quota_segment": {
+      "kr_ai_infra_lead": {
+        "n": 15,
+        "adoption": {
+          "no": 15
+        },
+        "payment": {
+          "none": 15
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.27,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 11,
+          "alt_b_oneclick_plugin": 4
+        }
+      },
+      "kr_app_dev": {
+        "n": 15,
+        "adoption": {
+          "no": 13,
+          "maybe": 2
+        },
+        "payment": {
+          "none": 15
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.1333,
+        "score_mean": 1.6,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 9,
+          "alt_b_oneclick_plugin": 6
+        }
+      },
+      "kr_pm_solo_maker": {
+        "n": 10,
+        "adoption": {
+          "no": 10
+        },
+        "payment": {
+          "none": 10
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.0,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 9,
+          "alt_b_oneclick_plugin": 1
+        }
+      },
+      "us_swe_architect": {
+        "n": 10,
+        "adoption": {
+          "no": 8,
+          "maybe": 1,
+          "yes": 1
+        },
+        "payment": {
+          "none": 10
+        },
+        "yes_rate": 0.1,
+        "yes_maybe_rate": 0.2,
+        "score_mean": 1.7,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 7,
+          "alt_b_oneclick_plugin": 2,
+          "alt_a_ontology_cli": 1
+        }
+      }
+    },
+    "education_level": {
+      "2~3년제 전문대학": {
+        "n": 8,
+        "adoption": {
+          "no": 8
+        },
+        "payment": {
+          "none": 8
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.12,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 7,
+          "alt_b_oneclick_plugin": 1
+        }
+      },
+      "4년제 대학교": {
+        "n": 24,
+        "adoption": {
+          "no": 22,
+          "maybe": 2
+        },
+        "payment": {
+          "none": 24
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0833,
+        "score_mean": 1.5,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 14,
+          "alt_b_oneclick_plugin": 10
+        }
+      },
+      "associates": {
+        "n": 2,
+        "adoption": {
+          "no": 2
+        },
+        "payment": {
+          "none": 2
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.5,
+        "preferred_solution": {
+          "alt_b_oneclick_plugin": 1,
+          "alt_c_manual_status_quo": 1
+        }
+      },
+      "bachelors": {
+        "n": 5,
+        "adoption": {
+          "no": 5
+        },
+        "payment": {
+          "none": 5
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.2,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 5
+        }
+      },
+      "graduate": {
+        "n": 2,
+        "adoption": {
+          "maybe": 1,
+          "yes": 1
+        },
+        "payment": {
+          "none": 2
+        },
+        "yes_rate": 0.5,
+        "yes_maybe_rate": 1.0,
+        "score_mean": 3.5,
+        "preferred_solution": {
+          "alt_b_oneclick_plugin": 1,
+          "alt_a_ontology_cli": 1
+        }
+      },
+      "some_college": {
+        "n": 1,
+        "adoption": {
+          "no": 1
+        },
+        "payment": {
+          "none": 1
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.0,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 1
+        }
+      },
+      "고등학교": {
+        "n": 3,
+        "adoption": {
+          "no": 3
+        },
+        "payment": {
+          "none": 3
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.0,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 3
+        }
+      },
+      "대학원": {
+        "n": 4,
+        "adoption": {
+          "no": 4
+        },
+        "payment": {
+          "none": 4
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.0,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 4
+        }
+      },
+      "중학교": {
+        "n": 1,
+        "adoption": {
+          "no": 1
+        },
+        "payment": {
+          "none": 1
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.0,
+        "score_mean": 1.0,
+        "preferred_solution": {
+          "alt_c_manual_status_quo": 1
+        }
+      }
+    }
+  },
+  "divergence_alerts": [
+    {
+      "axis": "sex",
+      "metric": "yes_maybe_rate",
+      "high_group": "Female (33.3%, n=3)",
+      "low_group": "여자 (0.0%, n=18)",
+      "gap_pct_pt": 33.3,
+      "message": "[분포 분기 경보] sex 축에서 Female vs 여자 격차가 33.3%p — 전체 평균만 보면 왜곡됩니다."
+    },
+    {
+      "axis": "quota_segment",
+      "metric": "yes_maybe_rate",
+      "high_group": "us_swe_architect (20.0%, n=10)",
+      "low_group": "kr_ai_infra_lead (0.0%, n=15)",
+      "gap_pct_pt": 20.0,
+      "message": "[분포 분기 경보] quota_segment 축에서 us_swe_architect vs kr_ai_infra_lead 격차가 20.0%p — 전체 평균만 보면 왜곡됩니다."
+    }
+  ],
+  "convergence": {
+    "mean_jaccard": 0.0245,
+    "max_jaccard": 0.1818,
+    "repeated_3grams": [],
+    "warning": false,
+    "note": "어휘 다양성 정상 범위"
+  },
+  "score_mean": 1.4,
+  "preferred_solution": {
+    "alt_c_manual_status_quo": 36,
+    "alt_b_oneclick_plugin": 13,
+    "alt_a_ontology_cli": 1
+  },
+  "opinion_shift": {
+    "none": 34,
+    "hardened": 11,
+    "softened": 5
+  },
+  "shift_rate": 0.32,
+  "expected_n": 50,
+  "validity_rate": 1.0,
+  "error_count": 0,
+  "id_violation_count": 0,
+  "id_violations": [],
+  "duplicate_count": 0,
+  "duplicate_violations": [],
+  "missing_count": 0,
+  "missing_idxs": [],
+  "missing_uuids": [],
+  "source_files": [
+    "pass2_batch0.jsonl",
+    "pass2_batch1.jsonl"
+  ],
+  "hypothesis_signals": [
+    {
+      "id": "H1",
+      "statement": "할당 추출된 개발·IT 실무자 패널(N=50) 중 35% 이상이 현재 형태('5차원 온톨로지 + GitHub 클론 후 수동 Python CLI 실행') 그대로 HSO v3.0을 자발적으로 도입(adoption=yes)할 의향을 보인다.",
+      "signal": "COUNTER_SIGNAL",
+      "observed_value": 0.02,
+      "threshold": "< 0.35",
+      "n": 50,
+      "falsify_if": "전체 패널 중 adoption=yes 비율이 35% 미만이면 현재 형태의 범용 개발자 자발적 채택 가설 기각 신호",
+      "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+    },
+    {
+      "id": "H2",
+      "statement": "전체 자발적 채택률이 낮더라도 시니어 시스템·데이터·보안 엔지니어 및 글로벌 소프트웨어 엔지니어 세그먼트에서는 yes 또는 maybe 비율이 50% 이상이며, 비개발·기획 세그먼트 대비 20%p 이상 분기한다.",
+      "signal": "COUNTER_SIGNAL",
+      "observed_value": 0.08,
+      "threshold": "< 0.5",
+      "n": 50,
+      "falsify_if": "전체 yes+maybe 비율이 50% 미만이거나 세그먼트 간 분기가 20%p 미만이면 니치 타깃 가설 기각 신호",
+      "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+    },
+    {
+      "id": "H3",
+      "statement": "대안 3종 비교에서 현재 형태인 대안 A(alt_a_ontology_cli: 온톨로지 명세 + 수동 CLI 스캐너) 선택 비율이 25% 이상을 차지한다.",
+      "signal": "COUNTER_SIGNAL",
+      "observed_value": 0.02,
+      "threshold": "< 0.25",
+      "n": 50,
+      "falsify_if": "preferred_solution == alt_a_ontology_cli 비율이 25% 미만이면 온톨로지 전면 배치·수동 CLI 패키징 가설 기각 신호 (원클릭 /doctor 플러그인 또는 무조치 선호)",
+      "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+    }
+  ]
+}

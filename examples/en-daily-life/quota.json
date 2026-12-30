@@ -1,0 +1,120 @@
+{
+ "study_name": "en-daily-life",
+ "country": "usa",
+ "quotas": [
+  {
+   "id": "US_18_24",
+   "label": "미국 18-24세",
+   "country": "usa",
+   "n": 20,
+   "filters": {
+    "age_min": 18,
+    "age_max": 24
+   }
+  },
+  {
+   "id": "US_single_25_39",
+   "label": "미국 25-39세 미혼",
+   "country": "usa",
+   "n": 20,
+   "filters": {
+    "age_min": 25,
+    "age_max": 39,
+    "marital_status": "never_married"
+   }
+  },
+  {
+   "id": "US_married_28_49",
+   "label": "미국 28-49세 기혼",
+   "country": "usa",
+   "n": 20,
+   "filters": {
+    "age_min": 28,
+    "age_max": 49,
+    "marital_status": "married_present"
+   }
+  },
+  {
+   "id": "US_service_shift",
+   "label": "미국 서비스·교대 근무",
+   "country": "usa",
+   "n": 20,
+   "filters": {
+    "age_min": 18,
+    "age_max": 66,
+    "occupation_regex": "cashier|retail_sales|cook|waiter|food_service|nurs|personal_care|security_guard|customer_service|stocker"
+   }
+  },
+  {
+   "id": "US_trades_driver",
+   "label": "미국 현장·운전직",
+   "country": "usa",
+   "n": 20,
+   "filters": {
+    "age_min": 18,
+    "age_max": 68,
+    "occupation_regex": "driver|construction|carpenter|electrician|plumber|maintenance|mechanic|painter|laborer|janitor|cleaner"
+   }
+  },
+  {
+   "id": "US_office_40_64",
+   "label": "미국 40-64세 사무·전문직",
+   "country": "usa",
+   "n": 20,
+   "filters": {
+    "age_min": 40,
+    "age_max": 64,
+    "occupation_regex": "manager|accountant|teacher|analyst|software|administrative|engineer|human_resources|clerk"
+   }
+  },
+  {
+   "id": "US_65plus",
+   "label": "미국 65세 이상",
+   "country": "usa",
+   "n": 20,
+   "filters": {
+    "age_min": 65
+   }
+  },
+  {
+   "id": "SG_18_39",
+   "label": "싱가포르 18-39세",
+   "country": "singapore",
+   "n": 15,
+   "filters": {
+    "age_min": 18,
+    "age_max": 39
+   }
+  },
+  {
+   "id": "SG_40plus",
+   "label": "싱가포르 40세 이상",
+   "country": "singapore",
+   "n": 15,
+   "filters": {
+    "age_min": 40
+   }
+  },
+  {
+   "id": "IN_grad_18_39",
+   "label": "인도 대졸 18-39세",
+   "country": "india",
+   "n": 15,
+   "filters": {
+    "age_min": 18,
+    "age_max": 39,
+    "education_level": "Graduate & above"
+   }
+  },
+  {
+   "id": "IN_grad_40plus",
+   "label": "인도 대졸 40세 이상",
+   "country": "india",
+   "n": 15,
+   "filters": {
+    "age_min": 40,
+    "education_level": "Graduate & above"
+   }
+  }
+ ]
+}

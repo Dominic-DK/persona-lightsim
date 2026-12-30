@@ -1,0 +1,96 @@
+{
+  "audited_at": "2026-12-30T04:36:39.552095+00:00",
+  "epistemic_banner": "합성 응답 · 검증 전 가설 (Agreement is not fidelity)",
+  "overall_gate": "PASS",
+  "counts": {
+    "sampled_personas": 200,
+    "survey_n": 200,
+    "idi_count": 0,
+    "fgi_count": 0
+  },
+  "gates": {
+    "G1_uuid_integrity": {
+      "pass": true,
+      "checked_refs": 400,
+      "survey_missing_count": 0,
+      "survey_duplicate_count": 0,
+      "error_count": 0,
+      "errors": []
+    },
+    "G2_quote_grounding": {
+      "pass": true,
+      "quote_checks": 0,
+      "error_count": 0,
+      "errors": [],
+      "ungrounded_assumptions_logged": []
+    },
+    "G3_subgroup_distribution": {
+      "pass": true,
+      "divergence_alert_count": 4,
+      "alerts": [
+        {
+          "axis": "age_band",
+          "metric": "yes_maybe_rate",
+          "high_group": "<35 (58.6%, n=87)",
+          "low_group": "55+ (37.5%, n=48)",
+          "gap_pct_pt": 21.1,
+          "message": "[분포 분기 경보] age_band 축에서 <35 vs 55+ 격차가 21.1%p — 전체 평균만 보면 왜곡됩니다."
+        },
+        {
+          "axis": "quota_segment",
+          "metric": "yes_maybe_rate",
+          "high_group": "US_18_24 (75.0%, n=20)",
+          "low_group": "IN_grad_18_39 (33.3%, n=15)",
+          "gap_pct_pt": 41.7,
+          "message": "[분포 분기 경보] quota_segment 축에서 US_18_24 vs IN_grad_18_39 격차가 41.7%p — 전체 평균만 보면 왜곡됩니다."
+        },
+        {
+          "axis": "quota_segment",
+          "metric": "score_mean",
+          "high_group": "US_single_25_39 (평균 3.2, n=20)",
+          "low_group": "IN_grad_18_39 (평균 2.4, n=15)",
+          "gap": 0.8,
+          "message": "[평균 착시 경보] quota_segment 축 점수 평균 격차 0.8 (US_single_25_39 vs IN_grad_18_39) — 하위 집단별 분리 검토 필수."
+        },
+        {
+          "axis": "education_level",
+          "metric": "yes_maybe_rate",
+          "high_group": "some_college (62.9%, n=35)",
+          "low_group": "Graduate & above (33.3%, n=30)",
+          "gap_pct_pt": 29.5,
+          "message": "[분포 분기 경보] education_level 축에서 some_college vs Graduate & above 격차가 29.5%p — 전체 평균만 보면 왜곡됩니다."
+        }
+      ]
+    },
+    "G4_model_convergence": {
+      "pass": true,
+      "warning": false,
+      "idi_mean_jaccard": 0.0,
+      "idi_repeated_3grams": [],
+      "fgi_mean_jaccard": 0.0,
+      "fgi_repeated_3grams": [],
+      "survey_convergence": {
+        "mean_jaccard": 0.0082,
+        "max_jaccard": 0.2581,
+        "repeated_3grams": [],
+        "warning": false,
+        "note": "어휘 다양성 정상 범위"
+      }
+    },
+    "G5_survey_qual_discrepancy": {
+      "pass": true,
+      "discrepancy_count": 0,
+      "discrepancies": [],
+      "fgi_conformity_alerts": []
+    },
+    "G6_epistemic_and_factcheck": {
+      "pass": true,
+      "fact_check_count": 0,
+      "fact_check_status_counts": {},
+      "has_next_real_validations": true,
+      "synthetic_vs_real_conversion_separated": true,
+      "stage2_synthetic_significance_disclaimed": true,
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "count": 5,
+  "packets": [
+    {
+      "interview_id": "IDI-01",
+      "persona_idx": 8,
+      "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+      "persona_name": "서성묵",
+      "quota_segment": "exec_owner",
+      "packet_json": "examples/corp-llm-billing/idi/packets/IDI-01.json",
+      "packet_md": "examples/corp-llm-billing/idi/packets/IDI-01.md"
+    },
+    {
+      "interview_id": "IDI-02",
+      "persona_idx": 18,
+      "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+      "persona_name": "류광수",
+      "quota_segment": "exec_owner",
+      "packet_json": "examples/corp-llm-billing/idi/packets/IDI-02.json",
+      "packet_md": "examples/corp-llm-billing/idi/packets/IDI-02.md"
+    },
+    {
+      "interview_id": "IDI-03",
+      "persona_idx": 22,
+      "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+      "persona_name": "한정민",
+      "quota_segment": "exec_owner",
+      "packet_json": "examples/corp-llm-billing/idi/packets/IDI-03.json",
+      "packet_md": "examples/corp-llm-billing/idi/packets/IDI-03.md"
+    },
+    {
+      "interview_id": "IDI-04",
+      "persona_idx": 21,
+      "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+      "persona_name": "고상수",
+      "quota_segment": "exec_owner",
+      "packet_json": "examples/corp-llm-billing/idi/packets/IDI-04.json",
+      "packet_md": "examples/corp-llm-billing/idi/packets/IDI-04.md"
+    },
+    {
+      "interview_id": "IDI-05",
+      "persona_idx": 16,
+      "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+      "persona_name": "김광명",
+      "quota_segment": "exec_owner",
+      "packet_json": "examples/corp-llm-billing/idi/packets/IDI-05.json",
+      "packet_md": "examples/corp-llm-billing/idi/packets/IDI-05.md"
+    }
+  ]
+}

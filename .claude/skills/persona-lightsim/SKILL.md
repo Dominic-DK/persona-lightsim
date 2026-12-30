@@ -90,7 +90,7 @@ python3 "$SCRIPTS/aggregate_judgments.py" \
   --hypotheses <run dir>/hypotheses.json \
   --out <run dir>/aggregate --expected-n <N>
 ```
-Gate thresholds: schema validity `>=95%`, **0 ID/UUID violations**, expected count `>=95%`. `pass1_opinion_summary.md` provides a neutral distribution summary for Pass 2.
+Gate thresholds: **100% schema validity (`--max-missing-rate 0.0` default)**, **0 missing responses**, **0 duplicate `idx` or `uuid` rows**, and **0 missing/mismatched/fabricated UUIDs**. Output separates `intent_vs_real_conversion` (`synthetic_stated_intent` vs `observed_real_conversion: UNMEASURED`). `pass1_opinion_summary.md` provides a neutral distribution summary for Pass 2.
 
 ### Step 4: Mean-Field Opinion Re-Injection (Pass 2)
 Re-judge the same slices with `pass1_opinion_summary.md` attached. Add `"opinion_shift": "none|softened|hardened"` and `"shift_reason"`. If shift rate is 0% or 100%, check the prompt framing and rerun once.
@@ -122,7 +122,8 @@ python3 "$SCRIPTS/interview_harness.py" render-board \
 | Condition | Action |
 |---|---|
 | Guide lint FAIL | Fix leading language, premature pitch, or missing `falsify_if` and re-lint before judging |
-| Any UUID/idx mismatch or fabrication (`>=1`) | Immediate FAIL — discard batch and rerun with exact source `idx`/`uuid` |
+| Any missing/mismatched/fabricated `uuid`, missing response, or duplicate `idx`/`uuid` (`>=1`) | Immediate FAIL — discard batch and rerun with exact 1:1 source `idx` and `uuid` |
+| Synthetic WTP / price-test `p`-value reported | Always record synthetic stated intent separately from `observed_real_conversion` (`UNMEASURED` until real market test); never treat synthetic McNemar `p` as real market statistical significance |
 | Model convergence warning (`convergence.warning=true`) | Surface prominently in report/board and prioritize for real user interviews |
 | Subgroup divergence alert fired | Never quote global mean alone — report split axes and follow up with `persona-idi` |
 | Pass 2 shift rate 0% or 100% | Inspect neutral framing of opinion summary, rerun once, and flag if persistent |
@@ -132,13 +133,13 @@ python3 "$SCRIPTS/interview_harness.py" render-board \
 After Stage 1 Pass 2 equilibrium identifies active users and free-tier cannibalization, run a paired Stage 2 stress-test across **3 price points** (Low discounted / Base / High premium with quality proof) and **5 monetization models** (`free_rewarded_ad`, `micro_credit`, `subscription`, `lifetime`, `free_only`/`reject`):
 
 ```bash
-python3 scripts/monetization_ladder.py prepare \
+python3 "$SCRIPTS/monetization_ladder.py" prepare \
   --personas <run dir>/personas/<study>.jsonl \
   --baseline-judgments <run dir>/judgments --baseline-pass pass2 \
   --config <run dir>/monetization_config.json --scope active_only \
   --out <run dir>/stage2_monetization
 
-python3 scripts/monetization_ladder.py aggregate \
+python3 "$SCRIPTS/monetization_ladder.py" aggregate \
   --personas <run dir>/personas/<study>.jsonl \
   --baseline-judgments <run dir>/judgments --baseline-pass pass2 \
   --ladder-judgments <run dir>/stage2_monetization/judgments \
@@ -146,4 +147,4 @@ python3 scripts/monetization_ladder.py aggregate \
   --out <run dir>/stage2_monetization/aggregate
 ```
 
-Outputs include price elasticity revenue indices, rewarded-ad viral vs brand-damage churn (`churn_brand_damage`), free-limit paradox rate (`free_limit_paradox`), Exact two-sided McNemar `p`-value vs Stage 1, and `stage3_idi_recommended_idxs` for Stage 3 isolated `persona-idi`.
+Outputs include relative synthetic WTP elasticity indices, rewarded-ad viral vs brand-damage churn (`churn_brand_damage`), free-limit paradox rate (`free_limit_paradox`), within-model paired prompt sensitivity (`Exact two-sided McNemar p`, explicitly flagged `is_real_market_significance: false`), a separated `intent_vs_real_conversion` ledger, and `stage3_idi_recommended_idxs` for Stage 3 isolated `persona-idi`.

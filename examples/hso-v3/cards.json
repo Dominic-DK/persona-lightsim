@@ -1,0 +1,156 @@
+{
+  "cards": [
+    {
+      "card_id": "card-kr_ai_infra_lead",
+      "segment": "한국 시스템·데이터·보안·시니어 엔지니어",
+      "country": "대한민국",
+      "size_pct": 30.0,
+      "immutable": {
+        "label": "오정아 (44·정보 시스템 운영자)",
+        "demographics": "44세 · 여자 · 충청북-증평군",
+        "narrative": "오정아 씨는 증평의 교육기관에서 학사 행정 시스템을 관리하며, 기기 조작에 서툰 선배 교직원들이 당황할 때면 곁에서 조용히 문제를 해결해 주는 든든한 해결사입니다. 업무 매뉴얼을 기계적으로 따르기보다 현장에서 즉각적으로 대응하는 실무 능력이 뛰어나지만, 가끔 책상 위 서류 정리를 미뤄두어 나중에 한꺼번에 처리하느라 진땀을 뺍니다."
+      },
+      "evidence": [
+        {
+          "quote": "증평 교육기관에서 학사 행정 DB와 교직원 현장 대응을 맡는 전산 운영자라 로컬 AI 코딩 에이전트 CLI를 사용할 환경이 아니다.",
+          "persona_idx": 15,
+          "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+          "field": "pass2_reason"
+        },
+        {
+          "quote": "레거시 시스템 아키텍처 설계와 문서 표준화에 능숙하지만 은퇴를 앞두고 급격한 기술 전환을 피하며 기존 시스템의 평온한 유지에 집중하고 있다.",
+          "persona_idx": 16,
+          "persona_uuid": "07edb3aa0b954ddeb34dadc7cd4bb02e",
+          "field": "pass2_reason"
+        },
+        {
+          "quote": "학원 LMS 서버 모니터링과 SQL 출결 데이터 관리에 집중하며 매뉴얼 기반 안정 운영을 중시해 다중 AI 코딩 CLI 설정이 없다.",
+          "persona_idx": 17,
+          "persona_uuid": "0c66933507be4547b88c7efecaed5d66",
+          "field": "pass2_reason"
+        }
+      ],
+      "judgment": {
+        "adoption": "no",
+        "payment": "none",
+        "key_reason": "증평 교육기관에서 학사 행정 DB와 교직원 현장 대응을 맡는 전산 운영자라 로컬 AI 코딩 에이전트 CLI를 사용할 환경이 아니다.",
+        "key_objection": "기관 전산망 유지보수 업무와 무관하며 터미널로 GitHub 저장소를 클론해 분석할 대상 자체가 없다.",
+        "opinion_shift": "none"
+      }
+    },
+    {
+      "card_id": "card-kr_app_dev",
+      "segment": "한국 일반 웹·앱·소프트웨어 개발자",
+      "country": "대한민국",
+      "size_pct": 30.0,
+      "immutable": {
+        "label": "방태훈 (25·네트워크 시스템 개발자)",
+        "demographics": "25세 · 남자 · 경기-화성시",
+        "narrative": "방태훈 씨는 화성시 소재의 IT 기업에서 네트워크 병목 현상을 해결하는 개발자로 일하며, 인문학 전공자답게 딱딱한 기술 매뉴얼을 초등학생도 이해할 수 있을 만큼 쉽게 풀어쓰는 재주가 있습니다. 화려한 최신 프레임워크를 쫓기보다 어떤 상황에서도 서버가 죽지 않는 무던하고 견고한 시스템을 구축하는 실무 전문가로서 조직의 든든한 지지대가 되고자 합니다."
+      },
+      "evidence": [
+        {
+          "quote": "윈도우 환경에서 자바 스프링과 오라클 SQL 유지보수에 집중하며 검증된 도구만 안정적으로 쓰는 성향이라 macOS 중심의 다중 AI CLI 진단 도구가 불필요하다.",
+          "persona_idx": 0,
+          "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+          "field": "pass2_reason"
+        },
+        {
+          "quote": "PCB 회로 설계와 임베디드 펌웨어 디버깅을 수행하는 전자제품 연구원이라 로컬에 Claude·Codex·Antigravity 같은 다중 AI 코딩 에이전트 환경이 없다.",
+          "persona_idx": 1,
+          "persona_uuid": "9fd2e16dcf394949885abf782ecca8a5",
+          "field": "pass2_reason"
+        },
+        {
+          "quote": "남동공단 생산 라인 PLC와 C++·파이썬 장비 제어 소프트웨어를 개발하는 현장 중심 임베디드 개발자라 복수 AI 코딩 CLI 하네스를 운영하지 않는다.",
+          "persona_idx": 2,
+          "persona_uuid": "56fc3173219b4485a102999572ae6ba8",
+          "field": "pass2_reason"
+        }
+      ],
+      "judgment": {
+        "adoption": "maybe",
+        "payment": "none",
+        "key_reason": "리눅스 서버 관리와 네트워크 장애 진단에 익숙해 진단 도구 자체의 유용성은 인정하며, 동료들도 온톨로지 용어 장벽만 걷어낸 쉬운 내장 도구를 원한다는 점에서 가능성을 본다.",
+        "key_objection": "리눅스 기반 실무 환경에서는 macOS 앱 번들 분석이 미지원이고 V1-V5·O1-O7 같은 난해한 용어 장벽이 불필요하게 높다.",
+        "opinion_shift": "softened"
+      }
+    },
+    {
+      "card_id": "card-kr_pm_solo_maker",
+      "segment": "한국 IT 기획·디자인·1인 창업 빌더",
+      "country": "대한민국",
+      "size_pct": 20.0,
+      "immutable": {
+        "label": "오웅기 (40·경영 컨설턴트)",
+        "demographics": "40세 · 남자 · 서울-마포구",
+        "narrative": "오웅기 씨는 중소 제조 공장의 복잡한 도면과 데이터를 훑으며 병목 구간을 수치로 잡아내는 경영 컨설턴트입니다. 화려한 전략 보고서보다 현장 작업자가 바로 적용할 수 있는 실무형 개선안을 짜는 데 몰두하며, 대체 불가능한 숙련공 같은 전문가가 되기를 바랍니다."
+      },
+      "evidence": [
+        {
+          "quote": "중소 제조 공장의 생산 공정 병목을 개선하는 40세 경영 컨설턴트로 화려한 이론보다 현장 즉시 적용을 중시하며 코딩 CLI를 쓰지 않는다.",
+          "persona_idx": 30,
+          "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+          "field": "pass2_reason"
+        },
+        {
+          "quote": "부동산 사무실에서 전화 상담과 매물 정리를 수행하는 63세 텔레마케터로 소프트웨어 개발이나 CLI 도구를 사용하지 않는다.",
+          "persona_idx": 31,
+          "persona_uuid": "e502076c0bdc48deaf753cdc4edf20fb",
+          "field": "pass2_reason"
+        },
+        {
+          "quote": "보험 센터에서 고객 공감 상담과 약관 풀이를 담당하는 66세 베테랑 텔레마케터로 개발자용 터미널 도구가 전혀 필요 없다.",
+          "persona_idx": 32,
+          "persona_uuid": "94c7e59795234b1098e6e3dce1098673",
+          "field": "pass2_reason"
+        }
+      ],
+      "judgment": {
+        "adoption": "no",
+        "payment": "none",
+        "key_reason": "중소 제조 공장의 생산 공정 병목을 개선하는 40세 경영 컨설턴트로 화려한 이론보다 현장 즉시 적용을 중시하며 코딩 CLI를 쓰지 않는다.",
+        "key_objection": "제조 컨설팅 실무에 AI 코딩 하네스 설정 파일이나 MCP·스킬 관리 문제가 존재하지 않아 도입할 이유가 전혀 없다.",
+        "opinion_shift": "none"
+      }
+    },
+    {
+      "card_id": "card-us_swe_architect",
+      "segment": "미국 소프트웨어·데이터·DevOps 엔지니어",
+      "country": "USA",
+      "size_pct": 20.0,
+      "immutable": {
+        "label": "Nelson Bastidas (39·software_developer)",
+        "demographics": "39세 · Male · USA",
+        "narrative": "Nelson Bastidas, a 39‑year‑old full‑stack software developer, melds his rigorously organized workflow and competitive edge to architect scalable cloud‑native applications with Python, TypeScript, React, and Kubernetes, while persistently mentoring junior engineers and championing high‑performance code standards."
+      },
+      "evidence": [
+        {
+          "quote": "Revit·Navisworks BIM과 AutoCAD로 건축 설계와 프로젝트 관리를 이끄는 31세 건축 엔지니어링 매니저로 AI 코딩 CLI 생태계와 무관하다.",
+          "persona_idx": 40,
+          "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+          "field": "pass2_reason"
+        },
+        {
+          "quote": "SolidWorks·AutoCAD와 Python·MATLAB 스크립팅으로 인터랙티브 설치물과 DIY 전자를 만드는 46세 기계·시스템 엔지니어로 현재는 복수 AI 코딩 런타임을 병행하지 않는다.",
+          "persona_idx": 41,
+          "persona_uuid": "31470cb25f0d4d4b8ba06ccac9c774c5",
+          "field": "pass2_reason"
+        },
+        {
+          "quote": "Petrel·Eclipse·CMG 저류층 시뮬레이션과 Python·MATLAB 데이터 분석을 수행하는 44세 석유공학 엔지니어로 사내 전용 엔지니어링 SW가 중심이다.",
+          "persona_idx": 42,
+          "persona_uuid": "99d23cfc4167401da13c336ecb213b83",
+          "field": "pass2_reason"
+        }
+      ],
+      "judgment": {
+        "adoption": "maybe",
+        "payment": "none",
+        "key_reason": "Python·TypeScript·Kubernetes 기반 클라우드 네이티브 시스템을 설계하고 AI 생산성 도구 창업을 준비하는 39세 풀스택 개발자로 기능 개념은 여전히 유효하지만 현재 CLI·온톨로지 패키징의 팀 확산성은 의문이다.",
+        "key_objection": "V1-V5·C1-C7 같은 학술적 온톨로지 용어와 수동 클론 방식이 실무 팀 온보딩을 가로막으므로 IDE 내장 /doctor 플러그인 형태가 나오기 전에는 본격 도입이나 결제를 보류하게 된다.",
+        "opinion_shift": "softened"
+      }
+    }
+  ]
+}

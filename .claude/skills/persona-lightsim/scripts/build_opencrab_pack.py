@@ -333,7 +333,8 @@ def query(args: argparse.Namespace) -> int:
         out = []
         for _, j_props, card_id in rows:
             jp = json.loads(j_props)
-            if jp.get("payment") in ("lifetime", "monthly", "paid"):
+            pay_val = str(jp.get("payment") or "")
+            if any(tok in pay_val for tok in ("lifetime", "monthly", "yearly", "subscription", "paid", "micro_credit")):
                 cp = props(card_id)
                 seg = cur.execute(
                     "SELECT to_node FROM edges WHERE from_node=? AND relation='represents'",
@@ -343,7 +344,9 @@ def query(args: argparse.Namespace) -> int:
                     {
                         "segment": props(seg[0]).get("label") if seg else None,
                         "card": cp.get("label"),
-                        "payment": jp.get("payment"),
+                        "payment": pay_val,
+                        "synthetic_payment_intent": pay_val,
+                        "observed_real_purchase_rate": None,
                         "근거": jp.get("key_reason"),
                     }
                 )
@@ -429,8 +432,8 @@ def main() -> None:
     if args.cmd == "build":
         build(args)
     else:
-        n = query(args)
-        raise SystemExit(0 if n else 1)
+        query(args)
+        raise SystemExit(0)
 
 
 if __name__ == "__main__":

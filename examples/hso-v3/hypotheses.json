@@ -1,0 +1,54 @@
+{
+  "study_id": "hso-v3",
+  "sealed_at": "2026-12-21T03:22:00+00:00",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "할당 추출된 개발·IT 실무자 패널(N=50) 중 35% 이상이 현재 형태('5차원 온톨로지 + GitHub 클론 후 수동 Python CLI 실행') 그대로 HSO v3.0을 자발적으로 도입(adoption=yes)할 의향을 보인다.",
+      "target_group": "primary",
+      "survey_question_id": "Q1",
+      "idi_probe_id": "P1",
+      "falsify_if": "전체 패널 중 adoption=yes 비율이 35% 미만이면 현재 형태의 범용 개발자 자발적 채택 가설 기각 신호",
+      "metric_rule": {
+        "type": "rate_equals",
+        "field": "adoption",
+        "values": ["yes"],
+        "falsify_op": "<",
+        "falsify_threshold": 0.35,
+        "subgroup_guard_axis": "quota_segment"
+      }
+    },
+    {
+      "id": "H2",
+      "statement": "전체 자발적 채택률이 낮더라도 시니어 시스템·데이터·보안 엔지니어 및 글로벌 소프트웨어 엔지니어 세그먼트에서는 yes 또는 maybe 비율이 50% 이상이며, 비개발·기획 세그먼트 대비 20%p 이상 분기한다.",
+      "target_group": "primary",
+      "survey_question_id": "Q2",
+      "idi_probe_id": "P2",
+      "falsify_if": "전체 yes+maybe 비율이 50% 미만이거나 세그먼트 간 분기가 20%p 미만이면 니치 타깃 가설 기각 신호",
+      "metric_rule": {
+        "type": "rate_equals",
+        "field": "adoption",
+        "values": ["yes", "maybe"],
+        "falsify_op": "<",
+        "falsify_threshold": 0.50,
+        "subgroup_guard_axis": "quota_segment"
+      }
+    },
+    {
+      "id": "H3",
+      "statement": "대안 3종 비교에서 현재 형태인 대안 A(alt_a_ontology_cli: 온톨로지 명세 + 수동 CLI 스캐너) 선택 비율이 25% 이상을 차지한다.",
+      "target_group": "primary",
+      "survey_question_id": "Q3",
+      "idi_probe_id": "P3",
+      "falsify_if": "preferred_solution == alt_a_ontology_cli 비율이 25% 미만이면 온톨로지 전면 배치·수동 CLI 패키징 가설 기각 신호 (원클릭 /doctor 플러그인 또는 무조치 선호)",
+      "metric_rule": {
+        "type": "rate_equals",
+        "field": "preferred_solution",
+        "values": ["alt_a_ontology_cli"],
+        "falsify_op": "<",
+        "falsify_threshold": 0.25,
+        "subgroup_guard_axis": "quota_segment"
+      }
+    }
+  ]
+}

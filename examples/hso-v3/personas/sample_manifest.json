@@ -1,0 +1,122 @@
+{
+  "mode": "quota_stratified",
+  "study_name": "hso-v3",
+  "seed": 42,
+  "full_profile": true,
+  "generated_at": "2026-12-21T03:23:20.566246+00:00",
+  "output_jsonl": "examples/hso-v3/personas/hso-v3.jsonl",
+  "total_sampled": 50,
+  "quotas": [
+    {
+      "id": "kr_app_dev",
+      "label": "한국 일반 웹·앱·소프트웨어 개발자",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-korea",
+      "filters": {
+        "occupation_regex": "개발|소프트웨어|프로그래머|웹|앱"
+      },
+      "requested_n": 15,
+      "sampled_n": 15,
+      "matched_population": 13470,
+      "total_population": 1000000,
+      "match_rate_pct": 1.347,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "kr_ai_infra_lead",
+      "label": "한국 시스템·데이터·보안·시니어 엔지니어",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-korea",
+      "filters": {
+        "occupation_regex": "엔지니어|데이터|시스템|보안|네트워크|클라우드|IT",
+        "age_min": 32
+      },
+      "requested_n": 15,
+      "sampled_n": 15,
+      "matched_population": 8980,
+      "total_population": 1000000,
+      "match_rate_pct": 0.898,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "kr_pm_solo_maker",
+      "label": "한국 IT 기획·디자인·1인 창업 빌더",
+      "stakeholder_group": "secondary",
+      "source": "nemotron-personas-korea",
+      "filters": {
+        "occupation_regex": "기획|디자이너|창업|대표|마케터|컨설턴트",
+        "text_regex": "IT|디지털|데이터|온라인|플랫폼"
+      },
+      "requested_n": 10,
+      "sampled_n": 10,
+      "matched_population": 10275,
+      "total_population": 1000000,
+      "match_rate_pct": 1.027,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "us_swe_architect",
+      "label": "미국 소프트웨어·데이터·DevOps 엔지니어",
+      "stakeholder_group": "global",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "occupation_regex": "software|developer|engineer|architect|devops|data"
+      },
+      "requested_n": 10,
+      "sampled_n": 10,
+      "matched_population": 33114,
+      "total_population": 1000000,
+      "match_rate_pct": 3.311,
+      "shortfall": 0,
+      "warning": null
+    }
+  ],
+  "demographics": {
+    "n": 50,
+    "age_min": 25,
+    "age_max": 66,
+    "age_mean": 41.4,
+    "age_bands": {
+      "<35": 16,
+      "35-54": 28,
+      "55+": 6
+    },
+    "sex": {
+      "여자": 18,
+      "남자": 22,
+      "Male": 7,
+      "Female": 3
+    },
+    "province_top5": [
+      [
+        "서울",
+        15
+      ],
+      [
+        "경기",
+        12
+      ],
+      [
+        "unknown",
+        10
+      ],
+      [
+        "인천",
+        2
+      ],
+      [
+        "충청북",
+        2
+      ]
+    ],
+    "quota_segments": {
+      "kr_app_dev": 15,
+      "kr_ai_infra_lead": 15,
+      "kr_pm_solo_maker": 10,
+      "us_swe_architect": 10
+    }
+  }
+}

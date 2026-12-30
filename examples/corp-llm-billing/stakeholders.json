@@ -1,0 +1,45 @@
+{
+  "study_id": "corp-llm-billing",
+  "groups": [
+    {
+      "id": "executive_owner",
+      "label": "임원·대표이사·오너 (의사결정·예산 책임자)",
+      "mode": "synthetic",
+      "data_source": "nemotron-personas-korea (기업 대표이사·기업 고위 임원·공공 기관 임원)",
+      "goals": "예산 예측 가능성, 법적·보안 사고 예방, 전사 생산성 ROI 확보",
+      "concerns": "통제 불가능한 종량제 API 비용 폭탄, 약관 위반·데이터 유출 책임"
+    },
+    {
+      "id": "middle_manager",
+      "label": "부서 관리자·팀장 (현업 운영 책임자)",
+      "mode": "synthetic",
+      "data_source": "nemotron-personas-korea (영업·총무·인사·생산 등 관리자)",
+      "goals": "부서 생산성 향상, 품의·예산 승인 부담 최소화, 팀원 섀도우 AI 통제",
+      "concerns": "팀별 비용 귀속 불명확, 복잡한 보안 결재 절차로 인한 업무 지연"
+    },
+    {
+      "id": "it_practitioner",
+      "label": "IT·소프트웨어 개발 실무자 (헤비 유저·기술 구현자)",
+      "mode": "synthetic",
+      "data_source": "nemotron-personas-korea (소프트웨어 프로그래머·시스템 설계·개발자)",
+      "goals": "코딩 에이전트·자동화 파이프라인의 중단 없는 성능, 최신 모델 접근",
+      "concerns": "구독 속도 제한(rate limit), API 비용 한도 차단, 사내 보안으로 인한 툴 봉쇄"
+    },
+    {
+      "id": "general_worker",
+      "label": "일반 사무·기획·영업 직장인 (라이트-중간 유저)",
+      "mode": "synthetic",
+      "data_source": "nemotron-personas-korea (사무원·경영기획·마케팅·영업원)",
+      "goals": "문서 작성·요약·번역·보고서 초안의 간편한 UI 활용",
+      "concerns": "사비 결제 부담, 보안 규정 위반 우려, 복잡한 API/개발자 도구 진입장벽"
+    },
+    {
+      "id": "external_legal_audit_and_real_market_share",
+      "label": "실제 국내 기업 결제 비율·외부 법무/감사팀 (합성 불가 영역)",
+      "mode": "real_research_required",
+      "reason": "Nemotron 페르소나에는 소속 기업의 실제 계약 형태(구독 vs API)와 실제 법무 감사 기준이 없으므로 외부 공개 설문(삼성SDS·IDG 등)과 실제 인터뷰로 별도 검증해야 함",
+      "goals": "실제 시장 점유율 및 계약 법적 리스크 확인",
+      "concerns": "합성 추정을 현실 통계로 오인하는 인식론 오류 차단"
+    }
+  ]
+}

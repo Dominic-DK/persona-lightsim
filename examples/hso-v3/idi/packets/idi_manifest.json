@@ -1,0 +1,41 @@
+{
+  "count": 4,
+  "packets": [
+    {
+      "interview_id": "IDI-01",
+      "persona_idx": 15,
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "persona_name": "오정아",
+      "quota_segment": "kr_ai_infra_lead",
+      "packet_json": "examples/hso-v3/idi/packets/IDI-01.json",
+      "packet_md": "examples/hso-v3/idi/packets/IDI-01.md"
+    },
+    {
+      "interview_id": "IDI-02",
+      "persona_idx": 0,
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "persona_name": "이은별",
+      "quota_segment": "kr_app_dev",
+      "packet_json": "examples/hso-v3/idi/packets/IDI-02.json",
+      "packet_md": "examples/hso-v3/idi/packets/IDI-02.md"
+    },
+    {
+      "interview_id": "IDI-03",
+      "persona_idx": 30,
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "persona_name": "오웅기",
+      "quota_segment": "kr_pm_solo_maker",
+      "packet_json": "examples/hso-v3/idi/packets/IDI-03.json",
+      "packet_md": "examples/hso-v3/idi/packets/IDI-03.md"
+    },
+    {
+      "interview_id": "IDI-04",
+      "persona_idx": 40,
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "persona_name": "George Burton",
+      "quota_segment": "us_swe_architect",
+      "packet_json": "examples/hso-v3/idi/packets/IDI-04.json",
+      "packet_md": "examples/hso-v3/idi/packets/IDI-04.md"
+    }
+  ]
+}

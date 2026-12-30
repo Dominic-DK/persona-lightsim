@@ -1,0 +1,80 @@
+{
+  "study_id": "fandom_rp",
+  "sealed_at": "2026-12-22T13:35:00Z",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "전체 표본(한·미 19-40세 100명, 일반 대조군 16명 포함)에서 타임라인형 팬덤 롤플레잉 SNS의 채택·관심(yes 또는 maybe) 비율이 50% 이상이다.",
+      "target_group": "all",
+      "survey_question_id": "Q1",
+      "idi_probe_id": "P3",
+      "falsify_if": "전체 표본(n=100)의 adoption yes+maybe 비율이 50% 미만이면 대중적 확장성 부족으로 기각 신호",
+      "metric_rule": {
+        "type": "rate_equals",
+        "field": "adoption",
+        "values": ["yes", "maybe"],
+        "falsify_op": "<",
+        "falsify_threshold": 0.50,
+        "subgroup_guard_axis": "quota_segment"
+      }
+    },
+    {
+      "id": "H2",
+      "statement": "34-40세 성인 서브컬처·웹소설·팬덤 코호트(fandom_34_40, n=28)는 연령 저항으로 이탈하지 않고 50% 이상의 채택·관심(yes+maybe)을 보인다.",
+      "target_group": "fandom_34_40",
+      "survey_question_id": "Q1",
+      "idi_probe_id": "P3",
+      "falsify_if": "fandom_34_40 코호트(n=28)의 adoption yes+maybe 비율이 50% 미만이면 40세까지 확장 가능하다는 연령 상한 가설 기각 신호",
+      "metric_rule": {
+        "type": "rate_equals",
+        "stakeholder_group": "fandom_34_40",
+        "field": "adoption",
+        "values": ["yes", "maybe"],
+        "falsify_op": "<",
+        "falsify_threshold": 0.50,
+        "subgroup_guard_axis": "quota_segment"
+      }
+    },
+    {
+      "id": "H3",
+      "statement": "34-40세 성인 서브컬처·팬덤 코호트(fandom_34_40, n=28)는 경제력을 바탕으로 Stage 1 기본 스크리닝에서부터 현금성 유료 지불(monthly, lifetime, paid) 비율이 25% 이상 나타난다.",
+      "target_group": "fandom_34_40",
+      "survey_question_id": "Q2",
+      "idi_probe_id": "P3",
+      "falsify_if": "fandom_34_40 코호트의 현금 결제(monthly, lifetime, paid) 비율이 25% 미만이면 30대 후반 고ARPU 견인 가설 기각 신호",
+      "metric_rule": {
+        "type": "rate_equals",
+        "stakeholder_group": "fandom_34_40",
+        "field": "payment",
+        "values": ["monthly", "lifetime", "paid"],
+        "falsify_op": "<",
+        "falsify_threshold": 0.25
+      }
+    },
+    {
+      "id": "H4",
+      "statement": "3가지 대안(1:1 AI 캐릭터챗 vs 타임라인형 팬덤 RP SNS vs 실제 SNS 부계정·감상 유지) 비교에서 타임라인형 팬덤 RP SNS(Alt_B_Timeline_RP) 선호율이 전체 표본의 35% 이상이다.",
+      "target_group": "all",
+      "survey_question_id": "Q3",
+      "idi_probe_id": "P3",
+      "falsify_if": "preferred_solution == 'Alt_B_Timeline_RP' 비율이 35% 미만이면 기존 1:1 챗봇이나 실제 SNS를 대체할 포맷 차별성이 부족한 것으로 기각 신호",
+      "metric_rule": {
+        "type": "rate_equals",
+        "field": "preferred_solution",
+        "values": ["Alt_B_Timeline_RP"],
+        "falsify_op": "<",
+        "falsify_threshold": 0.35,
+        "subgroup_guard_axis": "quota_segment"
+      }
+    },
+    {
+      "id": "H5",
+      "statement": "Stage 2 과금 사다리(monetization_ladder)에서 피드 배너 없는 선택형 보상 광고의 브랜드 훼손 이탈률(churn_brand_damage)이 25% 미만이고, 비만료 스토리 젬(micro_credit)과 구독·평생권 조합이 활성 코호트의 35% 이상 현금 결제를 끌어낸다.",
+      "target_group": "active_only",
+      "survey_question_id": "S2",
+      "idi_probe_id": "P3",
+      "falsify_if": "Stage 2 집계에서 churn_brand_damage >= 25%이거나 현금 결제 모델(micro_credit + subscription + lifetime) 합계가 활성 코호트의 35% 미만이면 과금 구조 전면 재설계",
+      "metric_rule": {}
+    }
+  ]
+}

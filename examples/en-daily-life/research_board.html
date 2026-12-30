@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>en-daily-life — Synthetic User Research Board</title>
+<style>
+:root {
+  --bg:#0d1117; --panel:#161b22; --panel2:#1f2630; --border:#2d3643;
+  --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --green:#3fb950;
+  --amber:#d29922; --red:#f85149; --purple:#bc8cff;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+.banner { background:linear-gradient(90deg,#3b2300,#4c1d00); border-bottom:1px solid var(--amber); padding:10px 24px; font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.banner strong { color:#ffd479; }
+header { padding:24px; border-bottom:1px solid var(--border); background:var(--panel); }
+header h1 { margin:0 0 6px 0; font-size:24px; }
+header .sub { color:var(--muted); font-size:14px; }
+nav.tabs { display:flex; gap:8px; padding:12px 24px; background:var(--panel); border-bottom:1px solid var(--border); flex-wrap:wrap; position:sticky; top:0; z-index:10; }
+nav.tabs button { background:var(--panel2); color:var(--text); border:1px solid var(--border); padding:8px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; }
+nav.tabs button.active { background:var(--accent); color:#0b1016; border-color:var(--accent); }
+main { max-width:1280px; margin:0 auto; padding:24px; }
+section.view { display:none; }
+section.view.active { display:block; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-bottom:20px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; }
+.card h3 { margin:0 0 10px 0; font-size:16px; }
+.kpi { font-size:28px; font-weight:800; }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+.b-pass,.b-sup { background:rgba(63,185,80,.18); color:var(--green); border:1px solid rgba(63,185,80,.4); }
+.b-warn,.b-cond { background:rgba(210,153,34,.18); color:var(--amber); border:1px solid rgba(210,153,34,.4); }
+.b-fail,.b-cnt { background:rgba(248,81,73,.18); color:var(--red); border:1px solid rgba(248,81,73,.4); }
+.b-info { background:rgba(88,166,255,.18); color:var(--accent); border:1px solid rgba(88,166,255,.4); }
+.b-code { background:rgba(188,140,255,.18); color:var(--purple); border:1px solid rgba(188,140,255,.4); }
+.delta-box { display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center; }
+.bar-row { margin:8px 0; }
+.bar-label { display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px; }
+.bar-track { height:10px; background:var(--panel2); border-radius:6px; overflow:hidden; }
+.bar-fill { height:100%; background:var(--accent); border-radius:6px; }
+.split-pane { display:grid; grid-template-columns:320px 1fr; gap:16px; }
+@media (max-width:860px) { .split-pane { grid-template-columns:1fr; } .delta-box { grid-template-columns:1fr; } }
+.idi-item { padding:12px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; cursor:pointer; background:var(--panel2); }
+.idi-item.active { border-color:var(--accent); background:#182436; }
+.turn { border-left:3px solid var(--border); padding-left:14px; margin:14px 0; }
+.turn .q { color:var(--accent); font-weight:600; margin-bottom:4px; }
+.turn .a { margin-bottom:6px; }
+.codes { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th,td { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+.alert-box { padding:12px 14px; border-radius:10px; border:1px solid var(--amber); background:rgba(210,153,34,.1); margin-bottom:10px; font-size:13px; }
+.muted { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div><strong>합성 응답 · 검증 전 가설</strong> — Agreement is not fidelity. 이 보드의 신호는 확정이 아니라 실제 사용자 검증으로 확인할 가설입니다.</div>
+  <div id="gate-pill"></div>
+</div>
+<header>
+  <h1 id="study-title"></h1>
+  <div class="sub" id="study-sub"></div>
+</header>
+<nav class="tabs">
+  <button class="active" data-tab="overview">① 결정 & 가설</button>
+  <button data-tab="survey">② 서브그룹 분포 (Survey)</button>
+  <button data-tab="idi">③ 심층인터뷰 (IDI)</button>
+  <button data-tab="fgi">④ 표적집단면접 (FGI)</button>
+  <button data-tab="audit">⑤ 6-게이트 감사 & 팩트체크</button>
+</nav>
+<main>
+  <section id="view-overview" class="view active"></section>
+  <section id="view-survey" class="view"></section>
+  <section id="view-idi" class="view"></section>
+  <section id="view-fgi" class="view"></section>
+  <section id="view-audit" class="view"></section>
+</main>
+<script id="research-data" type="application/json">{"decision": {"study_id": "en-daily-life", "created_at": "2026-12-29T12:30:14.380434+00:00", "epistemic_label": "합성 응답 · 검증 전 가설", "decision_question": "영어권 일상에서 반복되는 필요 중 어떤 것을 iOS 앱 후보로 먼저 검증할 것인가", "decision_owner": "앱 제작자", "changeable_scope": ["1단계 기능 범위", "예산·리소스 배분", "채널·온보딩 전략"], "before_decision": "영어권 일상에서 반복되는 필요 중 어떤 것을 iOS 앱 후보로 먼저 검증할 것인가", "after_decision_candidate": "", "decision_changes": [], "next_real_validations": ["상위 후보별 실제 영어권 사용자 5명 이상의 3일 일지 인터뷰", "영국·캐나다·호주 사용자 확인", "App Store 경쟁 앱 리뷰 정독"]}, "hypotheses": {"study_id": "en-daily-life", "sealed_at": "2026-12-29T12:30:14.401668+00:00", "hypotheses": [{"id": "H1", "statement": "일지에서 뽑은 후보 중 하나는 현재 쓰는 방법을 바꿀 만큼 필요하다.", "target_group": "primary", "survey_question_id": "Q1", "idi_probe_id": "P1", "falsify_if": "최선호 후보에 yes라고 답한 비율이 25% 미만이면 기각 신호", "metric_rule": {"type": "rate_equals", "field": "adoption", "values": ["yes"], "falsify_op": "<", "falsify_threshold": 0.25, "subgroup_guard_axis": "age_band"}}, {"id": "H2", "statement": "다수는 현재 방법(기본 앱·메모·습관)보다 후보 중 하나를 고른다.", "target_group": "primary", "survey_question_id": "Q2", "idi_probe_id": "P2", "falsify_if": "현재 방법 유지(none) 선택이 50%를 넘으면 기각 신호", "metric_rule": {"type": "rate_equals", "field": "preferred_solution", "values": ["none"], "falsify_op": ">", "falsify_threshold": 0.5, "subgroup_guard_axis": "age_band"}}, {"id": "H3", "statement": "후보에 돈을 낼 사람이 의미 있게 있다.", "target_group": "primary", "survey_question_id": "Q3", "idi_probe_id": "P3", "falsify_if": "유료 의향(lifetime·monthly·paid)이 20% 미만이면 기각 신호", "metric_rule": {"type": "rate_equals", "field": "payment", "values": ["lifetime", "monthly", "paid"], "falsify_op": "<", "falsify_threshold": 0.2, "subgroup_guard_axis": "age_band"}}]}, "stakeholders": {"study_id": "en-daily-life", "groups": [{"id": "primary", "label": "영어권 성인 이용자", "mode": "synthetic", "data_source": "nemotron-personas-usa/singapore/india"}, {"id": "uk_ca_au", "label": "영국·캐나다·호주·아일랜드·뉴질랜드", "mode": "real_research_required", "reason": "데이터셋에 없음"}]}, "fact_check": {"study_id": "en-daily-life", "checked_at": "2026-12-29T12:30:14.380560+00:00", "items": []}, "aggregate": {"epistemic_banner": "합성 응답 · 검증 전 가설 (실제 사용자 조사로 확인 필요)", "n": 200, "adoption": {"no": 97, "maybe": 75, "yes": 28}, "payment": {"none": 97, "freemium": 94, "lifetime": 9}, "intent_vs_real_conversion": {"synthetic_stated_intent": {"adoption_yes_rate": 0.14, "adoption_yes_maybe_rate": 0.515, "paid_intent_n": 9, "paid_intent_rate": 0.045, "paid_intent_models_counted": ["lifetime", "monthly", "paid"]}, "observed_real_conversion": {"status": "UNMEASURED", "actual_adoption_rate": null, "actual_purchase_rate": null, "sample_n": null, "source": null}, "separation_rule": "합성 진술 채택·지불 의향(synthetic stated intent)은 실제 시장 구매율(observed real purchase rate)과 절대 동일시하거나 합산하지 않으며, 실측 전까지 실제 구매율은 null(UNMEASURED)로 분리 기록한다."}, "segments_top": [["일당형 현장 초년생", 1], ["구직 준비 10대", 1], ["설비 현장 기사", 1], ["도구가 갖춰진 사무 전문직", 1], ["전달 업무 많은 접수직", 1], ["집안 서류가 쌓이는 맞벌이", 1], ["새벽 출근 퍼즐 애호가", 1], ["창업을 준비하는 숙련 전기공", 1], ["소매 매장 근무 관리자", 1], ["12시간 교대 간호사", 1], ["차량 재고를 쓰는 배관공", 1], ["미루는 현장 노동자", 1]], "objections_top": [["정작 필요한 것은 나무토막에 적는 근무시간 기록과 급여의 대조인데 그 기능은 없다.", 1], ["정해진 급여일이 없고 쓴 돈을 손으로 입력할 만큼 꾸준하지 않다.", 1], ["부품을 쓸 때마다 사진이 낡고 수량도 알 수 없어 현장에서 믿기 어렵다.", 1], ["교대 근무표가 없고 예측 자료 독촉은 이미 Slack과 시트에서 하고 있어 앱을 하나 더 둘 이유가 없다.", 1], ["전화가 이어지는 접수대에서 개인 휴대폰을 꺼내 말하는 것보다 포스트잇이 빠르다.", 1], ["뜯지도 않는 봉투를 열어 한 장씩 촬영하는 일은 정리를 돕기보다 단계를 하나 더 만든다.", 1], ["자기로 마음먹고도 새 퍼즐을 시작하는 사람이라 알림을 무시하면 그만이다.", 1], ["차단기는 안전을 위해 직접 다시 재 봐야 하므로 탭 기록으로 대신할 수 없다.", 1], ["가장 급한 한 시간 안의 결근 대체자 찾기와 초과근무 확인은 해결되지 않아 돈을 낼지는 더 따져 봐야 한다.", 1], ["지친 근무 연속 기간에 집에 있는 식재료를 일일이 입력할 기운이 없다.", 1]], "subgroups": {"age_band": {"35-54": {"n": 65, "adoption": {"maybe": 21, "no": 31, "yes": 13}, "payment": {"freemium": 28, "none": 31, "lifetime": 6}, "yes_rate": 0.2, "yes_maybe_rate": 0.5231, "score_mean": 2.77, "preferred_solution": {"none": 31, "promises": 16, "sleep_stop": 8, "shift_clash": 5, "did_i": 1, "letters_scam": 1, "headcount": 1, "eat": 1, "already_have": 1}}, "55+": {"n": 48, "adoption": {"no": 30, "maybe": 15, "yes": 3}, "payment": {"none": 30, "freemium": 18}, "yes_rate": 0.0625, "yes_maybe_rate": 0.375, "score_mean": 2.5, "preferred_solution": {"none": 29, "letters_scam": 9, "did_i": 4, "headcount": 3, "promises": 2, "shift_clash": 1}}, "<35": {"n": 87, "adoption": {"maybe": 39, "no": 36, "yes": 12}, "payment": {"freemium": 48, "none": 36, "lifetime": 3}, "yes_rate": 0.1379, "yes_maybe_rate": 0.5862, "score_mean": 2.77, "preferred_solution": {"none": 36, "promises": 14, "sleep_stop": 11, "payday": 8, "shift_clash": 6, "headcount": 4, "eat": 3, "did_i": 3, "already_have": 2}}}, "sex": {"Female": {"n": 106, "adoption": {"no": 48, "maybe": 43, "yes": 15}, "payment": {"none": 48, "freemium": 54, "lifetime": 4}, "yes_rate": 0.1415, "yes_maybe_rate": 0.5472, "score_mean": 2.77, "preferred_solution": {"none": 47, "promises": 15, "shift_clash": 9, "sleep_stop": 8, "letters_scam": 8, "did_i": 6, "headcount": 6, "payday": 3, "eat": 2, "already_have": 2}}, "Male": {"n": 94, "adoption": {"maybe": 32, "no": 49, "yes": 13}, "payment": {"freemium": 40, "none": 49, "lifetime": 5}, "yes_rate": 0.1383, "yes_maybe_rate": 0.4787, "score_mean": 2.63, "preferred_solution": {"none": 49, "promises": 17, "sleep_stop": 11, "payday": 5, "shift_clash": 3, "eat": 2, "letters_scam": 2, "headcount": 2, "did_i": 2, "already_have": 1}}}, "quota_segment": {"IN_grad_18_39": {"n": 15, "adoption": {"no": 10, "maybe": 4, "yes": 1}, "payment": {"none": 10, "freemium": 5}, "yes_rate": 0.0667, "yes_maybe_rate": 0.3333, "score_mean": 2.4, "preferred_solution": {"none": 10, "promises": 2, "sleep_stop": 2, "shift_clash": 1}}, "IN_grad_40plus": {"n": 15, "adoption": {"yes": 3, "maybe": 2, "no": 10}, "payment": {"freemium": 4, "lifetime": 1, "none": 10}, "yes_rate": 0.2, "yes_maybe_rate": 0.3333, "score_mean": 2.47, "preferred_solution": {"none": 10, "promises": 4, "sleep_stop": 1}}, "SG_18_39": {"n": 15, "adoption": {"no": 9, "maybe": 6}, "payment": {"none": 9, "freemium": 6}, "yes_rate": 0.0, "yes_maybe_rate": 0.4, "score_mean": 2.4, "preferred_solution": {"none": 9, "sleep_stop": 4, "headcount": 1, "promises": 1}}, "SG_40plus": {"n": 15, "adoption": {"maybe": 5, "no": 7, "yes": 3}, "payment": {"freemium": 8, "none": 7}, "yes_rate": 0.2, "yes_maybe_rate": 0.5333, "score_mean": 2.93, "preferred_solution": {"none": 7, "headcount": 3, "letters_scam": 2, "shift_clash": 1, "promises": 1, "did_i": 1}}, "US_18_24": {"n": 20, "adoption": {"maybe": 11, "no": 5, "yes": 4}, "payment": {"freemium": 15, "none": 5}, "yes_rate": 0.2, "yes_maybe_rate": 0.75, "score_mean": 2.95, "preferred_solution": {"none": 5, "payday": 4, "sleep_stop": 2, "promises": 2, "shift_clash": 2, "did_i": 2, "already_have": 1, "eat": 1, "headcount": 1}}, "US_65plus": {"n": 20, "adoption": {"no": 12, "maybe": 6, "yes": 2}, "payment": {"none": 12, "freemium": 8}, "yes_rate": 0.1, "yes_maybe_rate": 0.4, "score_mean": 2.55, "preferred_solution": {"none": 11, "letters_scam": 6, "did_i": 2, "promises": 1}}, "US_married_28_49": {"n": 20, "adoption": {"no": 10, "maybe": 7, "yes": 3}, "payment": {"none": 10, "freemium": 9, "lifetime": 1}, "yes_rate": 0.15, "yes_maybe_rate": 0.5, "score_mean": 2.75, "preferred_solution": {"none": 10, "promises": 7, "headcount": 2, "sleep_stop": 1}}, "US_office_40_64": {"n": 20, "adoption": {"no": 11, "maybe": 8, "yes": 1}, "payment": {"none": 11, "freemium": 8, "lifetime": 1}, "yes_rate": 0.05, "yes_maybe_rate": 0.45, "score_mean": 2.45, "preferred_solution": {"none": 11, "promises": 4, "letters_scam": 2, "eat": 1, "sleep_stop": 1, "headcount": 1}}, "US_service_shift": {"n": 20, "adoption": {"yes": 3, "maybe": 10, "no": 7}, "payment": {"freemium": 11, "none": 7, "lifetime": 2}, "yes_rate": 0.15, "yes_maybe_rate": 0.65, "score_mean": 2.9, "preferred_solution": {"none": 7, "shift_clash": 5, "sleep_stop": 3, "promises": 2, "eat": 2, "did_i": 1}}, "US_single_25_39": {"n": 20, "adoption": {"no": 5, "maybe": 9, "yes": 6}, "payment": {"none": 5, "freemium": 12, "lifetime": 3}, "yes_rate": 0.3, "yes_maybe_rate": 0.75, "score_mean": 3.2, "preferred_solution": {"none": 5, "promises": 5, "sleep_stop": 5, "payday": 2, "shift_clash": 2, "already_have": 1}}, "US_trades_driver": {"n": 20, "adoption": {"no": 11, "yes": 2, "maybe": 7}, "payment": {"none": 11, "lifetime": 1, "freemium": 8}, "yes_rate": 0.1, "yes_maybe_rate": 0.45, "score_mean": 2.6, "preferred_solution": {"none": 11, "promises": 3, "did_i": 2, "payday": 2, "already_have": 1, "shift_clash": 1}}}, "education_level": {"9th_12th_no_diploma": {"n": 11, "adoption": {"no": 5, "yes": 2, "maybe": 4}, "payment": {"none": 5, "freemium": 6}, "yes_rate": 0.1818, "yes_maybe_rate": 0.5455, "score_mean": 3.0, "preferred_solution": {"none": 5, "promises": 3, "letters_scam": 1, "headcount": 1, "shift_clash": 1}}, "Graduate & above": {"n": 30, "adoption": {"no": 20, "maybe": 6, "yes": 4}, "payment": {"none": 20, "freemium": 9, "lifetime": 1}, "yes_rate": 0.1333, "yes_maybe_rate": 0.3333, "score_mean": 2.43, "preferred_solution": {"none": 20, "promises": 6, "sleep_stop": 3, "shift_clash": 1}}, "Lower Secondary": {"n": 1, "adoption": {"no": 1}, "payment": {"none": 1}, "yes_rate": 0.0, "yes_maybe_rate": 0.0, "score_mean": 2.0, "preferred_solution": {"none": 1}}, "Other Diploma": {"n": 2, "adoption": {"no": 1, "maybe": 1}, "payment": {"none": 1, "freemium": 1}, "yes_rate": 0.0, "yes_maybe_rate": 0.5, "score_mean": 2.5, "preferred_solution": {"none": 1, "sleep_stop": 1}}, "Polytechnic": {"n": 2, "adoption": {"no": 2}, "payment": {"none": 2}, "yes_rate": 0.0, "yes_maybe_rate": 0.0, "score_mean": 2.0, "preferred_solution": {"none": 2}}, "Post Secondary (Non-Tertiary)": {"n": 4, "adoption": {"maybe": 2, "no": 2}, "payment": {"freemium": 2, "none": 2}, "yes_rate": 0.0, "yes_maybe_rate": 0.5, "score_mean": 2.5, "preferred_solution": {"none": 2, "headcount": 1, "sleep_stop": 1}}, "Primary": {"n": 2, "adoption": {"maybe": 1, "yes": 1}, "payment": {"freemium": 2}, "yes_rate": 0.5, "yes_maybe_rate": 1.0, "score_mean": 4.0, "preferred_solution": {"headcount": 2}}, "Secondary": {"n": 4, "adoption": {"no": 2, "maybe": 2}, "payment": {"none": 2, "freemium": 2}, "yes_rate": 0.0, "yes_maybe_rate": 0.5, "score_mean": 3.0, "preferred_solution": {"none": 2, "headcount": 1, "did_i": 1}}, "University": {"n": 15, "adoption": {"no": 8, "yes": 2, "maybe": 5}, "payment": {"none": 8, "freemium": 7}, "yes_rate": 0.1333, "yes_maybe_rate": 0.4667, "score_mean": 2.6, "preferred_solution": {"none": 8, "promises": 2, "sleep_stop": 2, "letters_scam": 2, "shift_clash": 1}}, "associates": {"n": 15, "adoption": {"maybe": 9, "no": 6}, "payment": {"freemium": 9, "none": 6}, "yes_rate": 0.0, "yes_maybe_rate": 0.6, "score_mean": 2.67, "preferred_solution": {"none": 6, "shift_clash": 3, "promises": 2, "letters_scam": 2, "headcount": 2}}, "bachelors": {"n": 24, "adoption": {"no": 12, "maybe": 9, "yes": 3}, "payment": {"none": 12, "freemium": 11, "lifetime": 1}, "yes_rate": 0.125, "yes_maybe_rate": 0.5, "score_mean": 2.62, "preferred_solution": {"none": 12, "promises": 5, "sleep_stop": 3, "eat": 2, "letters_scam": 1, "shift_clash": 1}}, "graduate": {"n": 20, "adoption": {"no": 11, "maybe": 6, "yes": 3}, "payment": {"none": 11, "freemium": 7, "lifetime": 2}, "yes_rate": 0.15, "yes_maybe_rate": 0.45, "score_mean": 2.6, "preferred_solution": {"none": 11, "promises": 4, "sleep_stop": 2, "did_i": 1, "shift_clash": 1, "letters_scam": 1}}, "high_school": {"n": 33, "adoption": {"maybe": 14, "no": 13, "yes": 6}, "payment": {"freemium": 18, "none": 13, "lifetime": 2}, "yes_rate": 0.1818, "yes_maybe_rate": 0.6061, "score_mean": 2.82, "preferred_solution": {"none": 13, "payday": 4, "promises": 4, "sleep_stop": 3, "already_have": 2, "shift_clash": 2, "did_i": 2, "eat": 1, "letters_scam": 1, "headcount": 1}}, "less_than_9th": {"n": 2, "adoption": {"no": 1, "yes": 1}, "payment": {"none": 1, "freemium": 1}, "yes_rate": 0.5, "yes_maybe_rate": 0.5, "score_mean": 3.5, "preferred_solution": {"did_i": 1, "promises": 1}}, "some_college": {"n": 35, "adoption": {"maybe": 16, "no": 13, "yes": 6}, "payment": {"freemium": 19, "none": 13, "lifetime": 3}, "yes_rate": 0.1714, "yes_maybe_rate": 0.6286, "score_mean": 2.86, "preferred_solution": {"none": 13, "promises": 5, "sleep_stop": 4, "payday": 4, "did_i": 3, "shift_clash": 2, "letters_scam": 2, "eat": 1, "already_have": 1}}}}, "divergence_alerts": [{"axis": "age_band", "metric": "yes_maybe_rate", "high_group": "<35 (58.6%, n=87)", "low_group": "55+ (37.5%, n=48)", "gap_pct_pt": 21.1, "message": "[분포 분기 경보] age_band 축에서 <35 vs 55+ 격차가 21.1%p — 전체 평균만 보면 왜곡됩니다."}, {"axis": "quota_segment", "metric": "yes_maybe_rate", "high_group": "US_18_24 (75.0%, n=20)", "low_group": "IN_grad_18_39 (33.3%, n=15)", "gap_pct_pt": 41.7, "message": "[분포 분기 경보] quota_segment 축에서 US_18_24 vs IN_grad_18_39 격차가 41.7%p — 전체 평균만 보면 왜곡됩니다."}, {"axis": "quota_segment", "metric": "score_mean", "high_group": "US_single_25_39 (평균 3.2, n=20)", "low_group": "IN_grad_18_39 (평균 2.4, n=15)", "gap": 0.8, "message": "[평균 착시 경보] quota_segment 축 점수 평균 격차 0.8 (US_single_25_39 vs IN_grad_18_39) — 하위 집단별 분리 검토 필수."}, {"axis": "education_level", "metric": "yes_maybe_rate", "high_group": "some_college (62.9%, n=35)", "low_group": "Graduate & above (33.3%, n=30)", "gap_pct_pt": 29.5, "message": "[분포 분기 경보] education_level 축에서 some_college vs Graduate & above 격차가 29.5%p — 전체 평균만 보면 왜곡됩니다."}], "convergence": {"mean_jaccard": 0.0082, "max_jaccard": 0.2581, "repeated_3grams": [], "warning": false, "note": "어휘 다양성 정상 범위"}, "score_mean": 2.71, "preferred_solution": {"none": 96, "promises": 32, "sleep_stop": 19, "shift_clash": 12, "letters_scam": 10, "payday": 8, "headcount": 8, "did_i": 8, "eat": 4, "already_have": 3}, "opinion_shift": {"none": 168, "hardened": 17, "softened": 15}, "shift_rate": 0.16, "expected_n": 200, "validity_rate": 1.0, "error_count": 0, "id_violation_count": 0, "id_violations": [], "duplicate_count": 0, "duplicate_violations": [], "missing_count": 0, "missing_idxs": [], "missing_uuids": [], "source_files": ["pass2_batch0.jsonl", "pass2_batch1.jsonl", "pass2_batch2.jsonl", "pass2_batch3.jsonl", "pass2_batch4.jsonl", "pass2_batch5.jsonl", "pass2_batch6.jsonl", "pass2_batch7.jsonl"], "hypothesis_signals": [{"id": "H1", "statement": "일지에서 뽑은 후보 중 하나는 현재 쓰는 방법을 바꿀 만큼 필요하다.", "signal": "COUNTER_SIGNAL", "observed_value": 0.14, "threshold": "< 0.25", "n": 200, "falsify_if": "최선호 후보에 yes라고 답한 비율이 25% 미만이면 기각 신호", "epistemic_label": "합성 응답 신호 · 검증 전 가설"}, {"id": "H2", "statement": "다수는 현재 방법(기본 앱·메모·습관)보다 후보 중 하나를 고른다.", "signal": "SUPPORT_SIGNAL", "observed_value": 0.48, "threshold": "> 0.5", "n": 200, "falsify_if": "현재 방법 유지(none) 선택이 50%를 넘으면 기각 신호", "epistemic_label": "합성 응답 신호 · 검증 전 가설"}, {"id": "H3", "statement": "후보에 돈을 낼 사람이 의미 있게 있다.", "signal": "COUNTER_SIGNAL", "observed_value": 0.045, "threshold": "< 0.2", "n": 200, "falsify_if": "유료 의향(lifetime·monthly·paid)이 20% 미만이면 기각 신호", "epistemic_label": "합성 응답 신호 · 검증 전 가설"}]}, "stage2_ladder": null, "audit": {"audited_at": "2026-12-30T04:36:39.552095+00:00", "epistemic_banner": "합성 응답 · 검증 전 가설 (Agreement is not fidelity)", "overall_gate": "PASS", "counts": {"sampled_personas": 200, "survey_n": 200, "idi_count": 0, "fgi_count": 0}, "gates": {"G1_uuid_integrity": {"pass": true, "checked_refs": 400, "survey_missing_count": 0, "survey_duplicate_count": 0, "error_count": 0, "errors": []}, "G2_quote_grounding": {"pass": true, "quote_checks": 0, "error_count": 0, "errors": [], "ungrounded_assumptions_logged": []}, "G3_subgroup_distribution": {"pass": true, "divergence_alert_count": 4, "alerts": [{"axis": "age_band", "metric": "yes_maybe_rate", "high_group": "<35 (58.6%, n=87)", "low_group": "55+ (37.5%, n=48)", "gap_pct_pt": 21.1, "message": "[분포 분기 경보] age_band 축에서 <35 vs 55+ 격차가 21.1%p — 전체 평균만 보면 왜곡됩니다."}, {"axis": "quota_segment", "metric": "yes_maybe_rate", "high_group": "US_18_24 (75.0%, n=20)", "low_group": "IN_grad_18_39 (33.3%, n=15)", "gap_pct_pt": 41.7, "message": "[분포 분기 경보] quota_segment 축에서 US_18_24 vs IN_grad_18_39 격차가 41.7%p — 전체 평균만 보면 왜곡됩니다."}, {"axis": "quota_segment", "metric": "score_mean", "high_group": "US_single_25_39 (평균 3.2, n=20)", "low_group": "IN_grad_18_39 (평균 2.4, n=15)", "gap": 0.8, "message": "[평균 착시 경보] quota_segment 축 점수 평균 격차 0.8 (US_single_25_39 vs IN_grad_18_39) — 하위 집단별 분리 검토 필수."}, {"axis": "education_level", "metric": "yes_maybe_rate", "high_group": "some_college (62.9%, n=35)", "low_group": "Graduate & above (33.3%, n=30)", "gap_pct_pt": 29.5, "message": "[분포 분기 경보] education_level 축에서 some_college vs Graduate & above 격차가 29.5%p — 전체 평균만 보면 왜곡됩니다."}]}, "G4_model_convergence": {"pass": true, "warning": false, "idi_mean_jaccard": 0.0, "idi_repeated_3grams": [], "fgi_mean_jaccard": 0.0, "fgi_repeated_3grams": [], "survey_convergence": {"mean_jaccard": 0.0082, "max_jaccard": 0.2581, "repeated_3grams": [], "warning": false, "note": "어휘 다양성 정상 범위"}}, "G5_survey_qual_discrepancy": {"pass": true, "discrepancy_count": 0, "discrepancies": [], "fgi_conformity_alerts": []}, "G6_epistemic_and_factcheck": {"pass": true, "fact_check_count": 0, "fact_check_status_counts": {}, "has_next_real_validations": true, "synthetic_vs_real_conversion_separated": true, "stage2_synthetic_significance_disclaimed": true, "errors": []}}}, "idi": [], "fgi": []}</script>
+<script>
+const D = JSON.parse(document.getElementById('research-data').textContent);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+document.getElementById('study-title').textContent = D.decision.decision_question || D.decision.study_id || 'Synthetic Research Board';
+document.getElementById('study-sub').textContent = `결정권자: ${D.decision.decision_owner || '-'} · 표본 ${D.audit.counts.sampled_personas}명 · 설문 ${D.audit.counts.survey_n}명 · IDI ${D.audit.counts.idi_count}건 · FGI ${D.audit.counts.fgi_count}세션`;
+const gp = D.audit.overall_gate || 'PASS';
+document.getElementById('gate-pill').innerHTML = `<span class="badge ${gp==='PASS'?'b-pass':gp==='FAIL'?'b-fail':'b-warn'}">AUDIT GATE: ${esc(gp)}</span>`;
+
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section.view').forEach(v => v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ① Overview
+(() => {
+  const el = document.getElementById('view-overview');
+  const sigMap = Object.fromEntries((D.aggregate.hypothesis_signals || []).map(x => [x.id, x]));
+  const hyps = (D.hypotheses.hypotheses || []).map(h => {
+    const s = sigMap[h.id] || {};
+    const sig = s.signal || 'QUALITATIVE';
+    const cls = sig==='COUNTER_SIGNAL'?'b-cnt':sig==='CONDITIONAL_SIGNAL'?'b-cond':sig==='SUPPORT_SIGNAL'?'b-sup':'b-info';
+    return `<tr><td><strong>${esc(h.id)}</strong></td><td>${esc(h.statement)}</td><td>${esc(h.falsify_if)}</td><td><span class="badge ${cls}">${esc(sig)}</span>${s.observed_value!==undefined?` <span class="muted">(${esc(s.observed_value)}, n=${esc(s.n)})</span>`:''}</td></tr>`;
+  }).join('');
+  const stks = (D.stakeholders.groups || []).map(g => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong>${esc(g.label)}</strong>
+        <span class="badge ${g.mode==='synthetic'?'b-pass':'b-warn'}">${g.mode==='synthetic'?'합성 조사':'실제 조사 필요'}</span>
+      </div>
+      <div class="muted">얻고 싶은 것: ${esc(g.goals || '-')}</div>
+      <div class="muted">우려: ${esc(g.concerns || '-')}</div>
+      ${g.reason?`<div class="muted" style="margin-top:6px;">사유: ${esc(g.reason)}</div>`:''}
+    </div>`).join('');
+  const nexts = (D.decision.next_real_validations || []).map((n,i) => `<li><strong>0${i+1}</strong> ${esc(typeof n==='string'?n:`${n.question} — ${n.method} (${n.hypothesis||''})`)}</li>`).join('') || '<li class="muted">아직 실제 검증 항목이 등록되지 않았습니다.</li>';
+
+  const nTot = Math.max(D.aggregate?.n || 1, 1);
+  const ad = D.aggregate?.adoption || {};
+  const pay = D.aggregate?.payment || {};
+  const synYesPct = (((ad.yes || 0) / nTot) * 100).toFixed(1);
+  const synPaidPct = ((((pay.lifetime || 0) + (pay.monthly || 0) + (pay.paid || 0)) / nTot) * 100).toFixed(1);
+  const realObs = (D.decision?.conversion_separation_ledger?.observed_real_conversion) || (D.aggregate?.intent_vs_real_conversion?.observed_real_conversion) || {};
+  const realAdoptTxt = realObs.actual_signup_rate_pct != null ? `${esc(realObs.actual_signup_rate_pct)}% (n=${esc(realObs.sample_n)})` : (realObs.actual_adoption_rate != null ? `${esc((realObs.actual_adoption_rate*100).toFixed(1))}% (n=${esc(realObs.sample_n)})` : '미측정 (UNMEASURED)');
+  const realBuyTxt = realObs.actual_purchase_rate_pct != null ? `${esc(realObs.actual_purchase_rate_pct)}% (n=${esc(realObs.sample_n)})` : (realObs.actual_purchase_rate != null ? `${esc((realObs.actual_purchase_rate*100).toFixed(1))}% (n=${esc(realObs.sample_n)})` : '미측정 (UNMEASURED)');
+  const s2Warn = D.stage2_ladder?.vs_stage1_cash_mcnemar ? `<div class="alert-box" style="margin-top:12px;">⚠️ <strong>가격 실험 해석 주의:</strong> Stage 2 Exact McNemar <code>p=${esc(D.stage2_ladder.vs_stage1_cash_mcnemar.exact_two_sided_p)}</code>는 동일 LLM 합성 응답 간 프롬프트 조건 민감도일 뿐 <strong>실제 시장의 통계적 유의성이 아닙니다.</strong> 실제 페이월·결제 전환율은 반드시 분리 측정하세요.</div>` : '';
+
+  el.innerHTML = `
+    <div class="card" style="margin-bottom:18px;">
+      <h3>결정안 변화 (Decision Delta · 검증 전 후보)</h3>
+      <div class="delta-box">
+        <div class="card" style="background:var(--panel2);"><div class="muted">조사 전 결정안</div><div style="font-weight:700;margin-top:4px;">${esc(D.decision.before_decision || D.decision.decision_question || D.decision.decision_before || D.decision.decision)}</div></div>
+        <div style="font-size:24px;text-align:center;color:var(--accent);">→</div>
+        <div class="card" style="background:var(--panel2);border-color:var(--accent);"><div class="muted">조사 후 결정안 후보 (실제 검증 전)</div><div style="font-weight:700;margin-top:4px;">${esc(D.decision.after_decision_candidate || D.decision.decision_after_candidate || '조사 신호 종합 중')}</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <h3>합성 진술 의향 vs 실제 시장 구매율 분리 원장 (Synthetic Intent != Real Conversion)</h3>
+      <table>
+        <thead><tr><th>지표 구분</th><th>합성 페르소나 진술 신호 (Synthetic Stated Intent)</th><th>실제 시장 실측치 (Observed Real Conversion)</th><th>해석 규율</th></tr></thead>
+        <tbody>
+          <tr><td><strong>채택·가입</strong></td><td><code>yes ${synYesPct}%</code> (n=${esc(D.aggregate?.n || 0)})</td><td><span class="badge b-warn">${realAdoptTxt}</span></td><td class="muted">합성 채택 의향은 문제 공감도 필터일 뿐 실제 가입률과 동일시 금지</td></tr>
+          <tr><td><strong>유료 구매·결제</strong></td><td><code>paid/sub/lifetime ${synPaidPct}%</code> (n=${esc(D.aggregate?.n || 0)})</td><td><span class="badge b-warn">${realBuyTxt}</span></td><td class="muted">합성 지불 의향(WTP)과 실제 결제 전환율은 반드시 별도 슬롯에 분리 기록</td></tr>
+        </tbody>
+      </table>
+      ${s2Warn}
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <h3>사전 봉인 가설 스코어카드</h3>
+      <table><thead><tr><th>ID</th><th>가설</th><th>기각 기준</th><th>합성 신호</th></tr></thead><tbody>${hyps}</tbody></table>
+    </div>
+    <h3 style="margin:12px 0;">이해관계자 맵 (합성 가능 vs 실제 조사 이관)</h3>
+    <div class="grid">${stks}</div>
+    <div class="card"><h3>결정 전에 실제 사용자로 확인할 체크리스트</h3><ul style="padding-left:18px;margin:0;">${nexts}</ul></div>
+  `;
+})();
+
+// ② Survey Subgroups
+(() => {
+  const el = document.getElementById('view-survey');
+  const agg = D.aggregate || {};
+  const alerts = (agg.divergence_alerts || []).map(a => `<div class="alert-box">⚠️ ${esc(a.message)}</div>`).join('');
+  const axes = Object.keys(agg.subgroups || {});
+  if (!axes.length) {
+    el.innerHTML = `<div class="card">서브그룹 집계 데이터가 없습니다.</div>`;
+    return;
+  }
+  el.innerHTML = `
+    ${alerts}
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">서브그룹 분포 교차표 (평균 착시 방어)</h3>
+        <div id="axis-btns" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+      <div id="axis-content" style="margin-top:14px;"></div>
+    </div>
+    <div class="card">
+      <h3>주요 반대 논거 Top</h3>
+      <ul>${(agg.objections_top || []).map(([o,c]) => `<li>(${c}명) ${esc(o)}</li>`).join('') || '<li class="muted">없음</li>'}</ul>
+    </div>
+  `;
+  const renderAxis = ax => {
+    const grp = agg.subgroups[ax] || {};
+    document.getElementById('axis-content').innerHTML = Object.entries(grp).map(([k,v]) => {
+      const pct = Math.round((v.yes_maybe_rate || 0)*100);
+      const scoreTxt = v.score_mean !== undefined ? ` · 점수 평균 ${v.score_mean}` : '';
+      return `<div class="bar-row">
+        <div class="bar-label"><strong>${esc(k)} (n=${v.n})</strong><span>긍정/조건부 ${pct}%${scoreTxt} · adoption=${esc(JSON.stringify(v.adoption))}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+      </div>`;
+    }).join('');
+  };
+  const ab = document.getElementById('axis-btns');
+  axes.forEach((ax, i) => {
+    const b = document.createElement('button');
+    b.textContent = ax;
+    b.style.cssText = 'background:var(--panel2);color:var(--text);border:1px solid var(--border);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;';
+    b.onclick = () => renderAxis(ax);
+    ab.appendChild(b);
+    if (i === 0) renderAxis(ax);
+  });
+})();
+
+// ③ IDI Explorer
+(() => {
+  const el = document.getElementById('view-idi');
+  if (!D.idi.length) { el.innerHTML = '<div class="card">기록된 IDI 녹취가 없습니다.</div>'; return; }
+  el.innerHTML = `<div class="split-pane"><div id="idi-list"></div><div id="idi-detail" class="card"></div></div>`;
+  const list = document.getElementById('idi-list');
+  const detail = document.getElementById('idi-detail');
+  const show = idx => {
+    const d = D.idi[idx];
+    const p = d._profile || {};
+    list.querySelectorAll('.idi-item').forEach((n,i) => n.classList.toggle('active', i===idx));
+    const turns = (d.turns || []).map(t => `
+      <div class="turn">
+        <div class="q">Q${t.turn}. ${esc(t.interviewer)}</div>
+        <div class="a">${esc(t.respondent)}</div>
+        ${t.probe_reason?`<div class="muted">꼬리질문 의도: ${esc(t.probe_reason)}</div>`:''}
+        <div class="codes">${(t.codes||[]).map(c => `<span class="badge ${c.type==='opportunity'?'b-pass':c.type==='caution'?'b-fail':'b-code'}">[${esc(c.type)}] ${esc(c.label)}</span>`).join('')}</div>
+      </div>`).join('');
+    detail.innerHTML = `
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div><h3 style="margin:0;">${esc(d.interview_id)} · ${esc(d.persona_name)} (${esc(p.age)}세·${esc(p.sex)}·${esc(p.district)})</h3>
+        <div class="muted">${esc(p.occupation)} · UUID: <code>${esc(d.persona_uuid)}</code> · 세그먼트: ${esc(d.quota_segment||'-')}</div></div>
+        <span class="badge b-info">stance: ${esc((d.stance_summary||{}).adoption||'-')}</span>
+      </div>
+      <div class="card" style="background:var(--panel2);margin:12px 0;font-size:13px;">
+        <strong>Grounded Nemotron 프로필:</strong> ${esc(p.persona || '')}<br/>
+        <span class="muted">${esc(p.professional_persona || '')}</span>
+      </div>
+      ${turns}
+    `;
+  };
+  D.idi.forEach((d,i) => {
+    const item = document.createElement('div');
+    item.className = 'idi-item';
+    item.innerHTML = `<strong>${esc(d.interview_id)} · ${esc(d.persona_name)}</strong><div class="muted">${esc(d.quota_segment||d.stakeholder_group||'')}</div><div style="font-size:12px;margin-top:4px;">“${esc(d.one_liner||'')}”</div>`;
+    item.onclick = () => show(i);
+    list.appendChild(item);
+  });
+  show(0);
+})();
+
+// ④ FGI Roundtable
+(() => {
+  const el = document.getElementById('view-fgi');
+  if (!D.fgi.length) { el.innerHTML = '<div class="card">기록된 FGI 세션이 없습니다.</div>'; return; }
+  el.innerHTML = D.fgi.map(s => {
+    const preMap = Object.fromEntries((s.pre_stances||[]).map(x => [x.seat, x]));
+    const shifts = (s.post_stances||[]).map(ps => {
+      const pr = preMap[ps.seat] || {};
+      return `<tr><td>${esc(ps.seat)}</td><td><code>${esc(String(ps.persona_uuid||'').slice(0,10))}</code></td><td>${esc(pr.initial_stance||'-')}</td><td>${esc(ps.final_stance||'-')}</td><td><span class="badge ${ps.shift_driver==='group_conformity'?'b-warn':'b-info'}">${esc(ps.shift)} (${esc(ps.shift_driver)})</span></td><td>${esc(ps.shift_reason||'-')}</td></tr>`;
+    }).join('');
+    const rounds = (s.rounds||[]).map(r => `
+      <div class="card" style="background:var(--panel2);margin-top:12px;">
+        <strong>Round ${r.round} · 진행자: ${esc(r.moderator_prompt)}</strong>
+        ${(r.utterances||[]).map(u => `<div class="turn"><div class="q">${esc(u.seat)} ${u.reacts_to?`(→ ${esc(u.reacts_to)}에 반응)`:''}</div><div>${esc(u.text)}</div></div>`).join('')}
+        ${r.moderator_memo?`<div class="muted">진행자 메모: ${esc(r.moderator_memo)}</div>`:''}
+      </div>`).join('');
+    return `
+      <div class="card" style="margin-bottom:18px;">
+        <h3>${esc(s.session_id)} · 사전 vs 사후 입장 변화 (동조 vs 진정 변화 분리)</h3>
+        <table><thead><tr><th>좌석</th><th>UUID</th><th>사전 입장</th><th>사후 입장</th><th>변화·원인</th><th>사유</th></tr></thead><tbody>${shifts}</tbody></table>
+        ${rounds}
+      </div>`;
+  }).join('');
+})();
+
+// ⑤ Audit & Fact-Check
+(() => {
+  const el = document.getElementById('view-audit');
+  const g = D.audit.gates || {};
+  const cards = Object.entries(g).map(([k,v]) => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>${esc(k)}</strong>
+        <span class="badge ${v.pass?'b-pass':'b-fail'}">${v.pass?'PASS':'FAIL'}</span>
+      </div>
+      <pre style="white-space:pre-wrap;font-size:12px;color:var(--muted);margin-top:8px;">${esc(JSON.stringify(v, null, 2))}</pre>
+    </div>`).join('');
+  const fcs = (D.fact_check.items || []).map(it => `<tr><td>${esc(it.claim)}</td><td><span class="badge ${it.status==='확인됨'?'b-pass':it.status==='부분 확인'?'b-warn':'b-fail'}">${esc(it.status)}</span></td><td>${esc(it.source || '-')}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">팩트체크 항목 없음</td></tr>';
+  el.innerHTML = `
+    <div class="grid">${cards}</div>
+    <div class="card">
+      <h3>공개 자료 팩트체크 원장 (Fact-Check)</h3>
+      <table><thead><tr><th>합성 응답에서 나온 주장</th><th>판정</th><th>확인한 자료</th></tr></thead><tbody>${fcs}</tbody></table>
+    </div>
+  `;
+})();
+</script>
+</body>
+</html>

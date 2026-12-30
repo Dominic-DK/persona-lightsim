@@ -1,0 +1,128 @@
+{
+  "aggregated_at": "2026-12-30T04:36:39.324038+00:00",
+  "epistemic_label": "합성 응답 · 검증 전 가설 (Stage 2 Monetization Ladder)",
+  "gate": "PASS",
+  "valid_n": 33,
+  "expected_n": 33,
+  "missing_count": 0,
+  "missing_target_idxs": [],
+  "duplicate_count": 0,
+  "duplicate_violations": [],
+  "id_violation_count": 0,
+  "id_violations": [],
+  "error_count": 0,
+  "errors": [],
+  "model_distribution": {
+    "free_only": {
+      "n": 10,
+      "pct": 30.3
+    },
+    "free_rewarded_ad": {
+      "n": 9,
+      "pct": 27.3
+    },
+    "lifetime": {
+      "n": 2,
+      "pct": 6.1
+    },
+    "micro_credit": {
+      "n": 7,
+      "pct": 21.2
+    },
+    "reject": {
+      "n": 2,
+      "pct": 6.1
+    },
+    "subscription": {
+      "n": 3,
+      "pct": 9.1
+    }
+  },
+  "price_elasticity": {
+    "low": {
+      "label": "인하안 (-45%)",
+      "lifetime_krw": 32000,
+      "buy_n": 10,
+      "buy_pct": 30.3,
+      "buy_maybe_pct": 66.7,
+      "implied_rev_per_100_krw": 969697
+    },
+    "base": {
+      "label": "기준안 (현재)",
+      "lifetime_krw": 59000,
+      "buy_n": 4,
+      "buy_pct": 12.1,
+      "buy_maybe_pct": 30.3,
+      "implied_rev_per_100_krw": 715152
+    },
+    "high": {
+      "label": "인상·프로안 (+40%, 품질·신뢰 입증 전제)",
+      "lifetime_krw": 83000,
+      "buy_n": 0,
+      "buy_pct": 0.0,
+      "buy_maybe_pct": 15.2,
+      "implied_rev_per_100_krw": 0
+    }
+  },
+  "intent_vs_real_conversion": {
+    "synthetic_cash_intent_n": 12,
+    "synthetic_cash_intent_pct": 36.4,
+    "synthetic_wtp_buy_pct_by_tier": {
+      "low": 30.3,
+      "base": 12.1,
+      "high": 0.0
+    },
+    "observed_real_purchase_rate": {
+      "status": "UNMEASURED",
+      "low_pct": null,
+      "base_pct": null,
+      "high_pct": null,
+      "sample_n": null,
+      "source": null
+    },
+    "separation_rule": "합성 진술 구매 의향(synthetic WTP)과 합성 매출 지수는 조건 간 상대 민감도 비교용일 뿐 실제 시장 구매율(real purchase rate)이 아니며, 실측 전환율은 반드시 분리 기록한다."
+  },
+  "ad_diagnostics": {
+    "counts": {
+      "accept_only": 6,
+      "reluctant": 13,
+      "churn_brand_damage": 10,
+      "accept_and_share": 4
+    },
+    "viral_share_pct": 12.1,
+    "brand_damage_churn_pct": 30.3,
+    "safe_for_rewarded_ads": false
+  },
+  "refusal_diagnostics": {
+    "counts": {
+      "budget_zero": 6,
+      "quality_unproven": 10,
+      "subscription_fatigue": 6,
+      "none": 4,
+      "structural_ceiling": 4,
+      "free_limit_paradox": 3
+    },
+    "free_limit_paradox_pct": 9.1
+  },
+  "implied_12m_revenue_per_100_krw": {
+    "free_rewarded_ad": 61091,
+    "micro_credit": 155909,
+    "subscription": 311818,
+    "lifetime": 357576
+  },
+  "vs_stage1_cash_mcnemar": {
+    "upgraded_0_to_1": 2,
+    "downgraded_1_to_0": 0,
+    "exact_two_sided_p": 0.5,
+    "scope": "within_model_synthetic_prompt_sensitivity_only",
+    "is_real_market_significance": false,
+    "epistemic_warning": "동일 LLM 합성 응답 간 조건 변화 쌍대 민감도 지표일 뿐 실제 시장의 통계적 유의성(독립 인간 표본 검정)이 아닙니다. 실제 가격·페이월 A/B 실험으로 별도 검정해야 합니다."
+  },
+  "recommended_monetization_track": "lifetime_primary_with_micro_credit",
+  "stage3_idi_recommended_idxs": [
+    36,
+    4,
+    6,
+    14
+  ]
+}

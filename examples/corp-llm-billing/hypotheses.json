@@ -1,0 +1,71 @@
+{
+  "study_id": "corp-llm-billing",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "임원·오너(exec_owner) 그룹의 60% 이상은 사전에 헤비 사용 시 API 비용 폭증 구조와 구독 공유·백엔드 서빙의 약관 제약을 동시에 정확히 인지하지 못한다",
+      "target_group": "executive_owner",
+      "closed_question": "사전 인지 상태(awareness)가 both_aware가 아닌 비율",
+      "open_question": "현재 회사에서 직원들이 쓰는 LLM을 어떤 과금·보안 구조로 이해하고 있는가",
+      "falsify_if": "1차 블라인드 판정에서 exec_owner의 both_aware 비율이 40% 이상이면 가설을 기각한다",
+      "metric_rule": {
+        "type": "rate_equals",
+        "quota_segment": "exec_owner",
+        "field": "awareness",
+        "values": ["neither_aware", "cost_only", "compliance_only"],
+        "falsify_op": "<",
+        "falsify_threshold": 0.6
+      }
+    },
+    {
+      "id": "H2",
+      "statement": "IT·개발 실무자(it_dev)와 임원·오너(exec_owner) 사이에 API·적법 아키텍처 전환 수용성 및 사전 인지에서 20%p 이상의 뚜렷한 직급 분기가 존재한다",
+      "target_group": "it_practitioner vs executive_owner",
+      "closed_question": "직급(quota_segment)별 API·적법 전환 의향(yes+maybe) 및 사전 인지 격차",
+      "open_question": "실무 기술 관점과 경영·예산 관점에서 어디서 인식이 갈리는가",
+      "falsify_if": "quota_segment 축에서 최대-최소 집단 간 yes_maybe_rate 격차가 20%p 미만이면 직급 분기 가설을 기각한다",
+      "metric_rule": {
+        "type": "rate_equals",
+        "quota_segment": "it_dev",
+        "field": "adoption",
+        "values": ["yes", "maybe"],
+        "falsify_op": "<",
+        "falsify_threshold": 0.55,
+        "subgroup_guard_axis": "quota_segment"
+      }
+    },
+    {
+      "id": "H3",
+      "statement": "비용 폭증 현실(헤비 유저 월 500-2,500달러+ API 소진)과 적법 서빙 제약(개인/팀 구독 공용 공유·OAuth 백엔드 서빙 금지)을 브리핑하면 임원·오너의 35% 이상이 입장을 바꾸며, 순수 전사 API 대신 하이브리드(사람은 팀 구독 + 자동화/서빙만 API) 또는 팀 구독으로 재편된다",
+      "target_group": "executive_owner",
+      "closed_question": "2차 사실 브리프 주입 후 exec_owner의 입장 변화율 및 하이브리드/팀구독 선택 비율",
+      "open_question": "비용 폭증과 약관 리스크 중 무엇이 최종 의사결정을 더 강하게 꺾었는가",
+      "falsify_if": "2차 패스에서 exec_owner의 하이브리드·팀구독(freemium+monthly) 선택 비율이 40% 미만이거나 입장 변화율이 25% 미만이면 기각한다",
+      "metric_rule": {
+        "type": "rate_equals",
+        "quota_segment": "exec_owner",
+        "field": "payment",
+        "values": ["freemium", "monthly"],
+        "falsify_op": "<",
+        "falsify_threshold": 0.4
+      }
+    },
+    {
+      "id": "H4",
+      "statement": "일반 사무·영업 직장인(office_staff)은 순수 API 종량제 직접 전환보다 회사가 안전하게 제공하는 팀 구독이나 사내 지정 도구를 선호하며, 순수 API(paid) 선택 비율은 25% 미만이다",
+      "target_group": "general_worker",
+      "closed_question": "office_staff의 payment=paid(순수 API) 및 preferred_solution 분포",
+      "open_question": "일반 사무직 입장에서 과금 방식보다 더 중요한 업무 마찰은 무엇인가",
+      "falsify_if": "office_staff의 순수 API(paid) 선택 비율이 25% 이상이면 기각한다",
+      "metric_rule": {
+        "type": "rate_equals",
+        "quota_segment": "office_staff",
+        "field": "payment",
+        "values": ["paid"],
+        "falsify_op": ">=",
+        "falsify_threshold": 0.25
+      }
+    }
+  ]
+}

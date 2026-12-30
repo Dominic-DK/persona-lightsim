@@ -1,0 +1,719 @@
+{
+  "epistemic_banner": "합성 응답 · 검증 전 가설 (실제 사용자 조사로 확인 필요)",
+  "n": 100,
+  "adoption": {
+    "no": 50,
+    "maybe": 31,
+    "yes": 19
+  },
+  "payment": {
+    "none": 50,
+    "monthly": 23,
+    "freemium": 16,
+    "paid": 7,
+    "free_ads": 4
+  },
+  "intent_vs_real_conversion": {
+    "synthetic_stated_intent": {
+      "adoption_yes_rate": 0.19,
+      "adoption_yes_maybe_rate": 0.5,
+      "paid_intent_n": 30,
+      "paid_intent_rate": 0.3,
+      "paid_intent_models_counted": [
+        "lifetime",
+        "monthly",
+        "paid"
+      ]
+    },
+    "observed_real_conversion": {
+      "status": "UNMEASURED",
+      "actual_adoption_rate": null,
+      "actual_purchase_rate": null,
+      "sample_n": null,
+      "source": null
+    },
+    "separation_rule": "합성 진술 채택·지불 의향(synthetic stated intent)은 실제 시장 구매율(observed real purchase rate)과 절대 동일시하거나 합산하지 않으며, 실측 전까지 실제 구매율은 null(UNMEASURED)로 분리 기록한다."
+  },
+  "segments_top": [
+    [
+      "법무원가_제조임원",
+      1
+    ],
+    [
+      "재기준비_전직건설임원",
+      1
+    ],
+    [
+      "은퇴임박_보험임원",
+      1
+    ],
+    [
+      "내실중시_공사업임원",
+      1
+    ],
+    [
+      "숫자완벽_제조금융대표",
+      1
+    ],
+    [
+      "스마트건설_ICT임원",
+      1
+    ],
+    [
+      "교육지향_건설임원",
+      1
+    ],
+    [
+      "리스크경계_기업보험임원",
+      1
+    ],
+    [
+      "자동화집착_청년공장임원",
+      1
+    ],
+    [
+      "전통식품_공정임원",
+      1
+    ],
+    [
+      "현장형_보수건설대표",
+      1
+    ],
+    [
+      "엑셀경영_부품사대표",
+      1
+    ]
+  ],
+  "objections_top": [
+    [
+      "원가 구조를 흔들 수 있는 불투명한 사용량 청구서는 재무 내실 원칙에 어긋난다.",
+      1
+    ],
+    [
+      "현직 결재권이 없는 상태에서 복잡한 기업 라이선스까지 챙길 여력이 없다.",
+      1
+    ],
+    [
+      "감독기관 감사나 개인정보 분쟁이 터지면 퇴임 직전 체면만 구길 수 있다.",
+      1
+    ],
+    [
+      "무리한 전산 투자는 내실 위주 경영 기조와 맞지 않는다.",
+      1
+    ],
+    [
+      "호출량에 따라 매달 손익 전망치가 어긋나는 변동비 항목은 통제하기 어렵다.",
+      1
+    ],
+    [
+      "통제 기준 없이 무분별하게 호출을 열어두면 현장 프로젝트 예산이 빠르게 잠식된다.",
+      1
+    ],
+    [
+      "현장 인력들이 복잡한 개발 인터페이스를 다루다 교육 취지가 흐려질까 우려된다.",
+      1
+    ],
+    [
+      "법인 계약 정보가 외부 모델로 새어 나가면 대형 배상 책임을 피하기 어렵다.",
+      1
+    ],
+    [
+      "센서 로그를 과도하게 밀어 넣었을 때 토큰 요금이 예상보다 가파르게 뛸 수 있다.",
+      1
+    ],
+    [
+      "수십 년간 검증된 식품 제조 수치 체계를 낯선 외부 도구에 맡길 수 없다.",
+      1
+    ]
+  ],
+  "subgroups": {
+    "age_band": {
+      "35-54": {
+        "n": 68,
+        "adoption": {
+          "maybe": 24,
+          "no": 33,
+          "yes": 11
+        },
+        "payment": {
+          "monthly": 17,
+          "none": 33,
+          "paid": 7,
+          "freemium": 8,
+          "free_ads": 3
+        },
+        "yes_rate": 0.1618,
+        "yes_maybe_rate": 0.5147,
+        "score_mean": 2.26,
+        "preferred_solution": {
+          "no_adoption_or_block": 27,
+          "team_enterprise_sub": 17,
+          "personal_sub_shadow": 9,
+          "hybrid_sub_plus_api": 8,
+          "pure_api_payg": 7
+        },
+        "awareness": {
+          "neither_aware": 28,
+          "compliance_only": 19,
+          "cost_only": 12,
+          "both_aware": 9
+        }
+      },
+      "55+": {
+        "n": 15,
+        "adoption": {
+          "no": 12,
+          "yes": 3
+        },
+        "payment": {
+          "none": 12,
+          "freemium": 3
+        },
+        "yes_rate": 0.2,
+        "yes_maybe_rate": 0.2,
+        "score_mean": 1.8,
+        "preferred_solution": {
+          "no_adoption_or_block": 9,
+          "hybrid_sub_plus_api": 3,
+          "personal_sub_shadow": 3
+        },
+        "awareness": {
+          "neither_aware": 9,
+          "both_aware": 3,
+          "compliance_only": 2,
+          "cost_only": 1
+        }
+      },
+      "<35": {
+        "n": 17,
+        "adoption": {
+          "no": 5,
+          "maybe": 7,
+          "yes": 5
+        },
+        "payment": {
+          "none": 5,
+          "monthly": 6,
+          "freemium": 5,
+          "free_ads": 1
+        },
+        "yes_rate": 0.2941,
+        "yes_maybe_rate": 0.7059,
+        "score_mean": 2.76,
+        "preferred_solution": {
+          "team_enterprise_sub": 6,
+          "personal_sub_shadow": 5,
+          "hybrid_sub_plus_api": 5,
+          "no_adoption_or_block": 1
+        },
+        "awareness": {
+          "neither_aware": 8,
+          "both_aware": 4,
+          "cost_only": 4,
+          "compliance_only": 1
+        }
+      }
+    },
+    "sex": {
+      "남자": {
+        "n": 66,
+        "adoption": {
+          "maybe": 17,
+          "no": 35,
+          "yes": 14
+        },
+        "payment": {
+          "monthly": 14,
+          "none": 35,
+          "freemium": 11,
+          "paid": 5,
+          "free_ads": 1
+        },
+        "yes_rate": 0.2121,
+        "yes_maybe_rate": 0.4697,
+        "score_mean": 2.35,
+        "preferred_solution": {
+          "no_adoption_or_block": 24,
+          "team_enterprise_sub": 14,
+          "personal_sub_shadow": 12,
+          "hybrid_sub_plus_api": 11,
+          "pure_api_payg": 5
+        },
+        "awareness": {
+          "neither_aware": 28,
+          "compliance_only": 15,
+          "cost_only": 14,
+          "both_aware": 9
+        }
+      },
+      "여자": {
+        "n": 34,
+        "adoption": {
+          "no": 15,
+          "maybe": 14,
+          "yes": 5
+        },
+        "payment": {
+          "none": 15,
+          "monthly": 9,
+          "freemium": 5,
+          "free_ads": 3,
+          "paid": 2
+        },
+        "yes_rate": 0.1471,
+        "yes_maybe_rate": 0.5588,
+        "score_mean": 2.15,
+        "preferred_solution": {
+          "no_adoption_or_block": 13,
+          "team_enterprise_sub": 9,
+          "personal_sub_shadow": 5,
+          "hybrid_sub_plus_api": 5,
+          "pure_api_payg": 2
+        },
+        "awareness": {
+          "neither_aware": 17,
+          "compliance_only": 7,
+          "both_aware": 7,
+          "cost_only": 3
+        }
+      }
+    },
+    "region_tier": {
+      "비수도권": {
+        "n": 46,
+        "adoption": {
+          "no": 28,
+          "yes": 7,
+          "maybe": 11
+        },
+        "payment": {
+          "none": 28,
+          "paid": 5,
+          "freemium": 4,
+          "monthly": 7,
+          "free_ads": 2
+        },
+        "yes_rate": 0.1522,
+        "yes_maybe_rate": 0.3913,
+        "score_mean": 2.11,
+        "preferred_solution": {
+          "no_adoption_or_block": 21,
+          "personal_sub_shadow": 9,
+          "team_enterprise_sub": 7,
+          "pure_api_payg": 5,
+          "hybrid_sub_plus_api": 4
+        },
+        "awareness": {
+          "neither_aware": 23,
+          "compliance_only": 11,
+          "cost_only": 7,
+          "both_aware": 5
+        }
+      },
+      "수도권": {
+        "n": 54,
+        "adoption": {
+          "maybe": 20,
+          "no": 22,
+          "yes": 12
+        },
+        "payment": {
+          "monthly": 16,
+          "none": 22,
+          "freemium": 12,
+          "paid": 2,
+          "free_ads": 2
+        },
+        "yes_rate": 0.2222,
+        "yes_maybe_rate": 0.5926,
+        "score_mean": 2.43,
+        "preferred_solution": {
+          "team_enterprise_sub": 16,
+          "no_adoption_or_block": 16,
+          "hybrid_sub_plus_api": 12,
+          "personal_sub_shadow": 8,
+          "pure_api_payg": 2
+        },
+        "awareness": {
+          "neither_aware": 22,
+          "compliance_only": 11,
+          "both_aware": 11,
+          "cost_only": 10
+        }
+      }
+    },
+    "quota_segment": {
+      "dept_manager": {
+        "n": 25,
+        "adoption": {
+          "no": 13,
+          "maybe": 7,
+          "yes": 5
+        },
+        "payment": {
+          "none": 13,
+          "monthly": 7,
+          "paid": 2,
+          "freemium": 3
+        },
+        "yes_rate": 0.2,
+        "yes_maybe_rate": 0.48,
+        "score_mean": 2.36,
+        "preferred_solution": {
+          "no_adoption_or_block": 10,
+          "team_enterprise_sub": 7,
+          "personal_sub_shadow": 3,
+          "hybrid_sub_plus_api": 3,
+          "pure_api_payg": 2
+        },
+        "awareness": {
+          "neither_aware": 12,
+          "compliance_only": 7,
+          "cost_only": 3,
+          "both_aware": 3
+        }
+      },
+      "exec_owner": {
+        "n": 25,
+        "adoption": {
+          "maybe": 6,
+          "no": 14,
+          "yes": 5
+        },
+        "payment": {
+          "monthly": 5,
+          "none": 14,
+          "freemium": 4,
+          "paid": 2
+        },
+        "yes_rate": 0.2,
+        "yes_maybe_rate": 0.44,
+        "score_mean": 2.36,
+        "preferred_solution": {
+          "no_adoption_or_block": 9,
+          "team_enterprise_sub": 5,
+          "personal_sub_shadow": 5,
+          "hybrid_sub_plus_api": 4,
+          "pure_api_payg": 2
+        },
+        "awareness": {
+          "neither_aware": 11,
+          "compliance_only": 6,
+          "cost_only": 4,
+          "both_aware": 4
+        }
+      },
+      "it_dev": {
+        "n": 25,
+        "adoption": {
+          "maybe": 10,
+          "no": 7,
+          "yes": 8
+        },
+        "payment": {
+          "monthly": 5,
+          "freemium": 8,
+          "none": 7,
+          "free_ads": 2,
+          "paid": 3
+        },
+        "yes_rate": 0.32,
+        "yes_maybe_rate": 0.72,
+        "score_mean": 2.68,
+        "preferred_solution": {
+          "hybrid_sub_plus_api": 8,
+          "no_adoption_or_block": 7,
+          "team_enterprise_sub": 5,
+          "pure_api_payg": 3,
+          "personal_sub_shadow": 2
+        },
+        "awareness": {
+          "both_aware": 9,
+          "neither_aware": 6,
+          "compliance_only": 5,
+          "cost_only": 5
+        }
+      },
+      "office_staff": {
+        "n": 25,
+        "adoption": {
+          "no": 16,
+          "maybe": 8,
+          "yes": 1
+        },
+        "payment": {
+          "none": 16,
+          "free_ads": 2,
+          "monthly": 6,
+          "freemium": 1
+        },
+        "yes_rate": 0.04,
+        "yes_maybe_rate": 0.36,
+        "score_mean": 1.72,
+        "preferred_solution": {
+          "no_adoption_or_block": 11,
+          "personal_sub_shadow": 7,
+          "team_enterprise_sub": 6,
+          "hybrid_sub_plus_api": 1
+        },
+        "awareness": {
+          "neither_aware": 16,
+          "cost_only": 5,
+          "compliance_only": 4
+        }
+      }
+    },
+    "education_level": {
+      "2~3년제 전문대학": {
+        "n": 16,
+        "adoption": {
+          "no": 10,
+          "maybe": 4,
+          "yes": 2
+        },
+        "payment": {
+          "none": 10,
+          "monthly": 2,
+          "freemium": 2,
+          "free_ads": 1,
+          "paid": 1
+        },
+        "yes_rate": 0.125,
+        "yes_maybe_rate": 0.375,
+        "score_mean": 1.81,
+        "preferred_solution": {
+          "no_adoption_or_block": 10,
+          "team_enterprise_sub": 2,
+          "hybrid_sub_plus_api": 2,
+          "personal_sub_shadow": 1,
+          "pure_api_payg": 1
+        },
+        "awareness": {
+          "neither_aware": 8,
+          "compliance_only": 3,
+          "both_aware": 3,
+          "cost_only": 2
+        }
+      },
+      "4년제 대학교": {
+        "n": 60,
+        "adoption": {
+          "no": 26,
+          "yes": 13,
+          "maybe": 21
+        },
+        "payment": {
+          "none": 26,
+          "freemium": 10,
+          "paid": 6,
+          "monthly": 15,
+          "free_ads": 3
+        },
+        "yes_rate": 0.2167,
+        "yes_maybe_rate": 0.5667,
+        "score_mean": 2.42,
+        "preferred_solution": {
+          "no_adoption_or_block": 19,
+          "team_enterprise_sub": 15,
+          "hybrid_sub_plus_api": 10,
+          "personal_sub_shadow": 10,
+          "pure_api_payg": 6
+        },
+        "awareness": {
+          "neither_aware": 22,
+          "compliance_only": 16,
+          "cost_only": 12,
+          "both_aware": 10
+        }
+      },
+      "고등학교": {
+        "n": 7,
+        "adoption": {
+          "no": 6,
+          "maybe": 1
+        },
+        "payment": {
+          "none": 6,
+          "monthly": 1
+        },
+        "yes_rate": 0.0,
+        "yes_maybe_rate": 0.1429,
+        "score_mean": 1.43,
+        "preferred_solution": {
+          "no_adoption_or_block": 4,
+          "personal_sub_shadow": 2,
+          "team_enterprise_sub": 1
+        },
+        "awareness": {
+          "neither_aware": 6,
+          "cost_only": 1
+        }
+      },
+      "대학원": {
+        "n": 17,
+        "adoption": {
+          "maybe": 5,
+          "no": 8,
+          "yes": 4
+        },
+        "payment": {
+          "monthly": 5,
+          "none": 8,
+          "freemium": 4
+        },
+        "yes_rate": 0.2353,
+        "yes_maybe_rate": 0.5294,
+        "score_mean": 2.59,
+        "preferred_solution": {
+          "team_enterprise_sub": 5,
+          "personal_sub_shadow": 4,
+          "no_adoption_or_block": 4,
+          "hybrid_sub_plus_api": 4
+        },
+        "awareness": {
+          "neither_aware": 9,
+          "compliance_only": 3,
+          "both_aware": 3,
+          "cost_only": 2
+        }
+      }
+    }
+  },
+  "divergence_alerts": [
+    {
+      "axis": "age_band",
+      "metric": "yes_maybe_rate",
+      "high_group": "<35 (70.6%, n=17)",
+      "low_group": "55+ (20.0%, n=15)",
+      "gap_pct_pt": 50.6,
+      "message": "[분포 분기 경보] age_band 축에서 <35 vs 55+ 격차가 50.6%p — 전체 평균만 보면 왜곡됩니다."
+    },
+    {
+      "axis": "age_band",
+      "metric": "score_mean",
+      "high_group": "<35 (평균 2.76, n=17)",
+      "low_group": "55+ (평균 1.8, n=15)",
+      "gap": 0.96,
+      "message": "[평균 착시 경보] age_band 축 점수 평균 격차 0.96 (<35 vs 55+) — 하위 집단별 분리 검토 필수."
+    },
+    {
+      "axis": "region_tier",
+      "metric": "yes_maybe_rate",
+      "high_group": "수도권 (59.3%, n=54)",
+      "low_group": "비수도권 (39.1%, n=46)",
+      "gap_pct_pt": 20.1,
+      "message": "[분포 분기 경보] region_tier 축에서 수도권 vs 비수도권 격차가 20.1%p — 전체 평균만 보면 왜곡됩니다."
+    },
+    {
+      "axis": "quota_segment",
+      "metric": "yes_maybe_rate",
+      "high_group": "it_dev (72.0%, n=25)",
+      "low_group": "office_staff (36.0%, n=25)",
+      "gap_pct_pt": 36.0,
+      "message": "[분포 분기 경보] quota_segment 축에서 it_dev vs office_staff 격차가 36.0%p — 전체 평균만 보면 왜곡됩니다."
+    },
+    {
+      "axis": "quota_segment",
+      "metric": "score_mean",
+      "high_group": "it_dev (평균 2.68, n=25)",
+      "low_group": "office_staff (평균 1.72, n=25)",
+      "gap": 0.96,
+      "message": "[평균 착시 경보] quota_segment 축 점수 평균 격차 0.96 (it_dev vs office_staff) — 하위 집단별 분리 검토 필수."
+    },
+    {
+      "axis": "education_level",
+      "metric": "yes_maybe_rate",
+      "high_group": "4년제 대학교 (56.7%, n=60)",
+      "low_group": "고등학교 (14.3%, n=7)",
+      "gap_pct_pt": 42.4,
+      "message": "[분포 분기 경보] education_level 축에서 4년제 대학교 vs 고등학교 격차가 42.4%p — 전체 평균만 보면 왜곡됩니다."
+    },
+    {
+      "axis": "education_level",
+      "metric": "score_mean",
+      "high_group": "대학원 (평균 2.59, n=17)",
+      "low_group": "고등학교 (평균 1.43, n=7)",
+      "gap": 1.16,
+      "message": "[평균 착시 경보] education_level 축 점수 평균 격차 1.16 (대학원 vs 고등학교) — 하위 집단별 분리 검토 필수."
+    }
+  ],
+  "convergence": {
+    "mean_jaccard": 0.0092,
+    "max_jaccard": 0.125,
+    "repeated_3grams": [],
+    "warning": false,
+    "note": "어휘 다양성 정상 범위"
+  },
+  "score_mean": 2.28,
+  "preferred_solution": {
+    "no_adoption_or_block": 37,
+    "team_enterprise_sub": 23,
+    "personal_sub_shadow": 17,
+    "hybrid_sub_plus_api": 16,
+    "pure_api_payg": 7
+  },
+  "awareness": {
+    "neither_aware": 45,
+    "compliance_only": 22,
+    "cost_only": 17,
+    "both_aware": 16
+  },
+  "expected_n": 100,
+  "validity_rate": 1.0,
+  "error_count": 0,
+  "id_violation_count": 0,
+  "id_violations": [],
+  "duplicate_count": 0,
+  "duplicate_violations": [],
+  "missing_count": 0,
+  "missing_idxs": [],
+  "missing_uuids": [],
+  "source_files": [
+    "pass1_batch1.jsonl",
+    "pass1_batch2.jsonl",
+    "pass1_batch3.jsonl",
+    "pass1_batch4.jsonl"
+  ],
+  "hypothesis_signals": [
+    {
+      "id": "H1",
+      "statement": "임원·오너(exec_owner) 그룹의 60% 이상은 사전에 헤비 사용 시 API 비용 폭증 구조와 구독 공유·백엔드 서빙의 약관 제약을 동시에 정확히 인지하지 못한다",
+      "signal": "SUPPORT_SIGNAL",
+      "observed_value": 0.84,
+      "threshold": "< 0.6",
+      "n": 25,
+      "falsify_if": "1차 블라인드 판정에서 exec_owner의 both_aware 비율이 40% 이상이면 가설을 기각한다",
+      "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+    },
+    {
+      "id": "H2",
+      "statement": "IT·개발 실무자(it_dev)와 임원·오너(exec_owner) 사이에 API·적법 아키텍처 전환 수용성 및 사전 인지에서 20%p 이상의 뚜렷한 직급 분기가 존재한다",
+      "signal": "SUPPORT_SIGNAL",
+      "observed_value": 0.72,
+      "threshold": "< 0.55",
+      "n": 25,
+      "falsify_if": "quota_segment 축에서 최대-최소 집단 간 yes_maybe_rate 격차가 20%p 미만이면 직급 분기 가설을 기각한다",
+      "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+    },
+    {
+      "id": "H3",
+      "statement": "비용 폭증 현실(헤비 유저 월 500-2,500달러+ API 소진)과 적법 서빙 제약(개인/팀 구독 공용 공유·OAuth 백엔드 서빙 금지)을 브리핑하면 임원·오너의 35% 이상이 입장을 바꾸며, 순수 전사 API 대신 하이브리드(사람은 팀 구독 + 자동화/서빙만 API) 또는 팀 구독으로 재편된다",
+      "signal": "COUNTER_SIGNAL",
+      "observed_value": 0.36,
+      "threshold": "< 0.4",
+      "n": 25,
+      "falsify_if": "2차 패스에서 exec_owner의 하이브리드·팀구독(freemium+monthly) 선택 비율이 40% 미만이거나 입장 변화율이 25% 미만이면 기각한다",
+      "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+    },
+    {
+      "id": "H4",
+      "statement": "일반 사무·영업 직장인(office_staff)은 순수 API 종량제 직접 전환보다 회사가 안전하게 제공하는 팀 구독이나 사내 지정 도구를 선호하며, 순수 API(paid) 선택 비율은 25% 미만이다",
+      "signal": "SUPPORT_SIGNAL",
+      "observed_value": 0.0,
+      "threshold": ">= 0.25",
+      "n": 25,
+      "falsify_if": "office_staff의 순수 API(paid) 선택 비율이 25% 이상이면 기각한다",
+      "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+ {
+  "id": "shift_clash",
+  "name": "Work-and-life clash check",
+  "desc": "Photograph or type a posted work roster; it becomes calendar entries. Ask \"am I free Thursday evening?\" and it shows work, travel and personal plans together. It does not connect to employer systems, so later roster changes must be re-entered.",
+  "today": "NurseGrid, Shift Day, Supershift, Google/Apple Calendar"
+ },
+ {
+  "id": "sleep_stop",
+  "name": "Stop-by-time",
+  "desc": "Reads tomorrow's first commitment and shows the latest time to stop screens, hobbies and caffeine for the sleep length you set, including after night shifts. Sends a reminder; it cannot make you stop.",
+  "today": "iPhone Sleep/alarms, Pillow, AutoSleep"
+ },
+ {
+  "id": "promises",
+  "name": "Said-I-would",
+  "desc": "After a chat or visit, say one sentence (\"send Dana the quote by Friday\"). It files who, what and when, and lists what is still open per person. It does not read your messages or record conversations.",
+  "today": "Apple Reminders, notes app, voice memo"
+ },
+ {
+  "id": "did_i",
+  "name": "Did I?",
+  "desc": "One tap on a widget or watch, or an optional photo, logs \"stove off\", \"door locked\" or \"pill taken\" with the time, so you can look instead of going back. If you forget to tap, there is no record. Not a medical device.",
+  "today": "pill box, pill reminder apps, walking back to look"
+ },
+ {
+  "id": "letters_scam",
+  "name": "What does this want?",
+  "desc": "Photograph a letter or paste a text: it says in plain words who it claims to be from, what it asks, by what date, and lists warning signs with the official number to call. It can be wrong and does not give legal advice.",
+  "today": "asking family, Trend Micro ScamCheck, general AI chat apps"
+ },
+ {
+  "id": "payday",
+  "name": "Until payday",
+  "desc": "You enter pay dates, expected pay and bills (or photograph paper bills). It shows what is left to spend until the next pay, and adjusts when hours are cut. No bank connection, so spending is entered by hand.",
+  "today": "bank app, Rocket Money, YNAB, spreadsheet"
+ },
+ {
+  "id": "headcount",
+  "name": "Who is in, who brings what",
+  "desc": "Send one link; people reply without installing anything. You see confirmed, unanswered and who brings what, and can nudge only those who have not replied.",
+  "today": "WhatsApp/group text polls, Partiful, SignUpGenius"
+ },
+ {
+  "id": "eat",
+  "name": "Decide dinner",
+  "desc": "At a time you choose, shows three dinners from food you said you have and minutes available; two people can each tap one. On work shifts it can nudge you to eat or put leftovers away. Food at home is entered by you.",
+  "today": "asking spouse, takeaway, NYT Cooking, meal planners"
+ },
+ {
+  "id": "already_have",
+  "name": "Already own it?",
+  "desc": "Take photos of shelves, van bins or pantry; search them by word while in a shop. Quantities are not tracked automatically and photos go out of date.",
+  "today": "memory, photo roll, Pantry Check, Sortly"
+ }
+]

@@ -1,0 +1,174 @@
+{
+  "study_id": "corp-llm-billing",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "cards": [
+    {
+      "card_id": "exec-hybrid-pivot",
+      "segment": "비용충격_하이브리드선회_임원",
+      "country": "korea",
+      "size_pct": 25.0,
+      "immutable": {
+        "label": "서성묵 (38세·남·전북 부안·기업 고위 임원)",
+        "demographics": "38세 남자, 전북 부안군, 4년제 대학교, 기업 고위 임원",
+        "narrative": "부안 금속 제련 공장에서 수학적 모델링으로 생산 수율을 0.1%라도 끌어올리려 매달리며 전 공정 스마트 팩토리 자동화를 추진하는 젊은 임원."
+      },
+      "evidence": [
+        {
+          "persona_idx": 8,
+          "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+          "field": "professional_persona",
+          "quote": "서성묵 씨는 부안의 금속 제련 공장에서 수학적 모델링을 활용해 생산 수율을 0.1%라도 더 끌어올리는 정밀한 공정 관리에 집착합니다."
+        }
+      ],
+      "judgment": {
+        "adoption": "yes",
+        "payment": "freemium",
+        "key_reason": "반복 에이전트 과금이 정액 대비 수십-수백 배 뛸 수 있다는 실측을 보고 순수 API 고집을 접고 설비 파이프라인만 캐싱 API, 개인 분석은 정액 플랜으로 분리하는 하이브리드로 선회.",
+        "key_objection": "공정 센서 로그 연동 파이프라인에 무한 재시도 방지와 토큰 상한 경보를 촘촘히 설계해야 한다.",
+        "opinion_shift": "softened"
+      }
+    },
+    {
+      "card_id": "exec-shadow-to-block",
+      "segment": "섀도우묵인철회_차단선회_임원",
+      "country": "korea",
+      "size_pct": 18.0,
+      "immutable": {
+        "label": "류광수 (57세·남·경남 창원·기업 고위 임원)",
+        "demographics": "57세 남자, 경남 창원시 마산합포구, 4년제 대학교, 기업 고위 임원",
+        "narrative": "창원 물류센터 현장에서 작업복 차림으로 현장 직원들과 믹스커피를 마시며 운송 병목과 갈등을 중재하는 실무형 베테랑 임원."
+      },
+      "evidence": [
+        {
+          "persona_idx": 18,
+          "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+          "field": "professional_persona",
+          "quote": "류광수 씨는 창원 물류센터 현장에서 작업복 차림으로 노동자들과 믹스커피를 마시며 갈등을 중재하는 유연한 임원입니다."
+        }
+      ],
+      "judgment": {
+        "adoption": "no",
+        "payment": "none",
+        "key_reason": "직원의 개인 계정 사용·공유가 Shadow AI 유출과 약관 위반에 해당하고 API 비용 폭증 위험도 크다는 사실에 부담을 느껴, 기존 묵인에서 전사 지침 수립 전 사용 중단으로 방어 태세를 굳힘.",
+        "key_objection": "서류 행정 여력이 부족한 물류센터에서 별도 보안 감사와 월 과금 통제를 자체 수행하기 어렵다.",
+        "opinion_shift": "hardened"
+      }
+    },
+    {
+      "card_id": "exec-enterprise-seat",
+      "segment": "보안통제_엔터프라이즈구독확정_임원",
+      "country": "korea",
+      "size_pct": 24.0,
+      "immutable": {
+        "label": "한정민 (52세·여·대전 서구·기업 고위 임원)",
+        "demographics": "52세 여자, 대전 서구, 4년제 대학교, 기업 고위 임원",
+        "narrative": "대전 금융권에서 복잡한 자금 흐름 속 리스크를 냉철하게 찾아내고 차분한 논리로 협상을 주도하는 리스크 관리 중심 임원."
+      },
+      "evidence": [
+        {
+          "persona_idx": 22,
+          "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+          "field": "professional_persona",
+          "quote": "한정민 씨는 금융권 임원으로서 복잡한 자금 흐름 속에서 리스크를 귀신같이 찾아내며, 차가운 논리로 협상을 주도합니다."
+        }
+      ],
+      "judgment": {
+        "adoption": "yes",
+        "payment": "monthly",
+        "key_reason": "헤비 API 비용 폭증 위험을 피하면서도 기업용 팀·엔터프라이즈 구독으로 DPA·학습 미사용·관리자 통제를 적법하게 확보할 수 있음을 확인해 타진에서 정식 좌석 도입 찬성으로 확정.",
+        "key_objection": "임직원 개인 계정 접속을 네트워크 단에서 차단하고 좌석당 사용 로그를 분기마다 점검해야 한다.",
+        "opinion_shift": "softened"
+      }
+    },
+    {
+      "card_id": "exec-pure-api-gateway",
+      "segment": "ERP통합_게이트웨이API고수_ICT임원",
+      "country": "korea",
+      "size_pct": 5.0,
+      "immutable": {
+        "label": "김광명 (49세·남·경기 이천·기업 고위 임원)",
+        "demographics": "49세 남자, 경기 이천시, 4년제 대학교, 기업 고위 임원",
+        "narrative": "이천 기계 설비 공장에서 자동화율 95% 달성을 목표로 공정 데이터를 매일 분석하며 스마트 팩토리와 ERP 고도화를 지휘하는 ICT 전략가."
+      },
+      "evidence": [
+        {
+          "persona_idx": 16,
+          "persona_uuid": "ac666f772dbd42ac812f0b0f2fb80b8c",
+          "field": "professional_persona",
+          "quote": "김광명 씨는 이천의 기계 설비 공장에서 생산 라인의 병목 구간을 찾아내어 실시간으로 해결하는 스마트 팩토리 구축의 핵심 전략가입니다."
+        }
+      ],
+      "judgment": {
+        "adoption": "yes",
+        "payment": "paid",
+        "key_reason": "ERP·설비 제어 통합의 상업 API 필수성과 라이트 사무직 월 2-5달러 원가 우위가 공장 구조에 맞아 캐싱·상한 조건부 단일 사내 API 게이트웨이 입장을 유지.",
+        "key_objection": "일부 개발·설비 담당자의 반복 쿼리가 급증할 때 자동 차단되는 토큰 상한 장치를 게이트웨이에 필수 탑재해야 한다.",
+        "opinion_shift": "none"
+      }
+    },
+    {
+      "card_id": "mgr-it-hybrid-architect",
+      "segment": "코딩비용충격_하이브리드설계_관리자·개발자",
+      "country": "korea",
+      "size_pct": 14.0,
+      "immutable": {
+        "label": "권경민 (39세·남·울산 남구·전산 개발 관리자) / 이승환 (44세·남·광주·SW 프로그래머)",
+        "demographics": "39-44세 남자, 비수도권 제조·인쇄 SW 실무 및 전산 관리자",
+        "narrative": "공정 자동화·소프트웨어 설계를 담당해 기술 구조는 이해하지만, 경영진의 변동비 예산 경계와 개발자 헤비 토큰 소모 사이에서 현실적 균형을 찾는 실무 리더."
+      },
+      "evidence": [
+        {
+          "persona_idx": 47,
+          "persona_uuid": "09aae3842174430b8315c273f3e62434",
+          "field": "professional_persona",
+          "quote": "권경민 씨는 인쇄 공정 자동화 시스템의 설계부터 배포까지 도맡았던 꼼꼼한 관리자로, 현재는 울산 남구의 도서관으로 매일 아침 출근하며 전산 팀장으로의 복귀를 준비하고 있습니다."
+        },
+        {
+          "persona_idx": 63,
+          "persona_uuid": "ff314abd699445f2a651526c5b682c15",
+          "field": "professional_persona",
+          "quote": "이승환 씨는 광주 광산구의 인쇄 업체에서 복제 공정을 최적화하는 소프트웨어를 짜며 수학적 분석력을 발휘하지만"
+        }
+      ],
+      "judgment": {
+        "adoption": "yes",
+        "payment": "freemium",
+        "key_reason": "개발자 코딩 에이전트를 순수 API로 돌리면 1인당 월 500-2,500달러 이상 치솟는 실측과 경영진의 변동비 경계를 보고 개발 보조는 정액 좌석, 사내봇·시제품 연동만 상한 API로 쪼개는 하이브리드로 선회.",
+        "key_objection": "중소·중견기업 임원에게 변동비 예산 승인을 받으려면 호출 상한 잠금과 부서별 과금 배분을 먼저 증명해야 한다.",
+        "opinion_shift": "softened"
+      }
+    },
+    {
+      "card_id": "staff-shadow-split",
+      "segment": "섀도우이탈_공식구독요구vs사용중단_일반사무직",
+      "country": "korea",
+      "size_pct": 14.0,
+      "immutable": {
+        "label": "이정훈 (33세·남·경기 파주·회계 사무원) / 정정순 (50세·여·경기 화성·영업원)",
+        "demographics": "33-50세 남녀, 수도권 중소업체 회계·공단 영업 일반 직장인",
+        "narrative": "1차에서는 무료·개인 계정으로 엑셀 함수나 카탈로그 문구를 가볍게 물어보던 Shadow AI 사용자였으나, 보안·약관 경고를 듣고 두 갈래로 극명하게 갈라진 일반 직장인."
+      },
+      "evidence": [
+        {
+          "persona_idx": 76,
+          "persona_uuid": "1a8656e182694ae99ea7477229a2de48",
+          "field": "professional_persona",
+          "quote": "이정훈 씨는 파주의 한 소매업체에서 엑셀 피벗 테이블과 복잡한 함수를 자유자재로 활용해 월별 매출 보고서를 뽑아내는 회계 사무원입니다."
+        },
+        {
+          "persona_idx": 87,
+          "persona_uuid": "407d7b53393d4c61b6c0ed85e3c23837",
+          "field": "professional_persona",
+          "quote": "정정순 씨는 화성시 공단 지역의 거친 현장 분위기를 꿰뚫고 있으며, 복잡한 합성 고무의 물성을 현장 작업자들이 단번에 알아듣게 설명하는 능력이 탁월합니다."
+        }
+      ],
+      "judgment": {
+        "adoption": "maybe",
+        "payment": "monthly",
+        "key_reason": "30대 디지털 친화 사무직(이정훈)은 유출 우려를 털어낼 공식 팀 구독 지원을 요구한 반면, 50대 현장 영업직(정정순)은 사양서 유출·징계 위험을 감수할 이유가 없다며 개인 활용마저 중단으로 돌아섬.",
+        "key_objection": "소규모 사업장 대표에게 인당 월 20-25달러 구독비를 정식 경비로 설득하거나, 사내 공식 지침이 나오기 전까지 기밀 입력 기준이 불명확함.",
+        "opinion_shift": "softened"
+      }
+    }
+  ]
+}

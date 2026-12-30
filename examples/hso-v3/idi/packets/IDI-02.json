@@ -1,0 +1,129 @@
+{
+  "interview_id": "IDI-02",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "isolation_contract": {
+    "single_persona_only": true,
+    "cross_interviewee_visibility": false,
+    "forbid_profile_fabrication": true,
+    "allow_dont_know": true
+  },
+  "persona_ref": {
+    "idx": 0,
+    "uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+    "persona_name": "이은별",
+    "quota_segment": "kr_app_dev",
+    "stakeholder_group": "primary"
+  },
+  "profile": {
+    "uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+    "professional_persona": "이은별 씨는 검증된 라이브러리를 활용해 오류 없는 결과물을 만드는 데 능숙한 소프트웨어 프로그래머로, 갑작스러운 버그 앞에서도 당황하지 않고 로그를 훑으며 현실적인 해결책을 찾아냅니다. 무리한 승진이나 급격한 기술 스택 확장보다는 현재 맡은 시스템의 숙련도를 높여 조직 내에서 대체 불가능한 안정적인 존재가 되는 것에 가치를 둡니다.",
+    "sports_persona": "이은별 씨는 격렬한 운동보다는 부모님과 함께 수리산 자락의 완만한 산책길을 느릿하게 걷는 시간을 통해 정서적인 환기를 합니다. 주말이면 땀 흘리는 헬스장보다는 자연 풍경이 한눈에 들어오는 조용한 숲길을 선택해 천천히 발걸음을 옮깁니다.",
+    "arts_persona": "이은별 씨는 닌텐도 스위치로 작은 마을을 세밀하게 꾸미는 정교한 작업에 몰입하거나, 유튜브 뷰티 채널의 영상을 따라 하며 손끝에 화려한 색을 입히는 셀프 네일 아트를 즐깁니다. 퇴근 후에는 넷플릭스 최신 시리즈를 몰아보며 타인의 삶과 이야기에 깊이 빠져드는 시간을 갖습니다.",
+    "travel_persona": "이은별 씨는 가족과 함께 전국의 유명한 수목원이나 탁 트인 바닷가로 떠나 정적인 풍경을 감상하며 마음의 여유를 찾는 여행을 즐깁니다. 빡빡한 일정표를 짜기보다 발길 닿는 대로 움직이며 자연이 주는 평온함 속에 머무는 시간을 소중히 여깁니다.",
+    "culinary_persona": "이은별 씨는 일주일에 대여섯 번은 집 근처 식당에서 식사를 해결하며, 특히 퇴근 후 단골 일식집에서 시원한 하이볼에 사케동을 곁들여 하루의 피로를 씻어냅니다. 가끔은 가족들과 함께 구워 먹는 두툼한 한우 고깃집을 찾아 풍성한 저녁 식사를 하며 유대감을 쌓습니다.",
+    "family_persona": "이은별 씨는 군포 산본신도시의 정돈된 아파트에서 부모님과 함께 지내며 갈등 없이 원만한 관계를 유지하는 화목한 가정환경 속에서 심리적 안정감을 얻습니다. 주말이면 가족과 함께 수리산을 오르거나 거실에 모여 소소한 대화를 나누는 평범하고도 평온한 일상을 가장 중요하게 생각합니다.",
+    "persona": "이은별 씨는 군포시에서 부모님과 함께 거주하며 안정적인 소프트웨어 개발 업무와 소소한 취미 생활 사이에서 조화로운 삶을 꾸려가는 33세 직장인입니다.",
+    "cultural_background": "군포시 산본신도시의 정돈된 주거 환경에서 성장해 현재까지 부모님과 함께 지내며, 가족 간의 유대감이 깊고 평온한 일상을 유지하는 것을 중요하게 생각합니다. 갈등을 일으키기보다 원만한 관계를 지향하는 성격이라 주변 사람들과 두루 잘 지내며, 수리산 산책로를 함께 걷는 가족 나들이에서 정서적 안정감을 얻습니다.",
+    "skills_and_expertise": "전문대학에서 익힌 실무 중심의 기술을 바탕으로 범용 소프트웨어의 유지보수와 안정적인 운영에 능숙하며, 검증된 라이브러리를 활용해 오류 없는 결과물을 만들어내는 데 강점이 있습니다. 업무 중 예상치 못한 버그가 발생해도 당황하지 않고 차분하게 로그를 분석해 현실적인 해결책을 찾아내는 능력이 탁월합니다.",
+    "skills_and_expertise_list": "['자바 스프링 프레임워크 기반 시스템 유지보수', '오라클 SQL 쿼리 최적화 및 데이터 추출', '윈도우 환경의 소프트웨어 패치 및 배포 관리', '사용자 요구사항 정의서 작성 및 기능 구현']",
+    "hobbies_and_interests": "퇴근 후 집 근처 일식집에서 시원한 하이볼과 사케동을 즐기며 하루의 긴장을 풀거나, 주말이면 침대 위에서 넷플릭스 시리즈를 몰아보며 충분한 휴식을 취합니다. 기분 전환이 필요할 때는 유튜브 뷰티 채널을 보며 셀프 네일 아트를 하거나, 닌텐도 스위치로 정교하게 마을을 꾸미는 게임을 하며 시간을 보냅니다.",
+    "hobbies_and_interests_list": "['닌텐도 스위치 모여봐요 동물의 숲 마을 꾸미기', '산본역 인근 숨은 일식 맛집 탐방', '유튜브 뷰티 튜토리얼 기반 셀프 케어', '수리산 둘레길 가벼운 산책과 풍경 사진 찍기']",
+    "career_goals_and_ambitions": "무리한 승진이나 급격한 직종 변경보다는 현재 직장에서의 숙련도를 높여 대체 불가능한 안정적인 개발자로 자리 잡는 것을 목표로 합니다. 가끔은 최신 기술 스택을 빠르게 습득하지 못한다는 생각에 조바심을 느끼기도 하지만, 결국 자신이 가장 잘 다룰 수 있는 도구로 완벽한 결과물을 내는 것에 가치를 둡니다.",
+    "sex": "여자",
+    "age": 33,
+    "marital_status": "미혼",
+    "military_status": "비현역",
+    "family_type": "부모와 동거",
+    "housing_type": "아파트",
+    "education_level": "2~3년제 전문대학",
+    "bachelors_field": "해당없음",
+    "occupation": "범용 소프트웨어 프로그래머",
+    "district": "경기-군포시",
+    "province": "경기",
+    "country": "대한민국",
+    "idx": 0,
+    "persona_name": "이은별",
+    "quota_segment": "kr_app_dev",
+    "stakeholder_group": "primary",
+    "quota_label": "한국 일반 웹·앱·소프트웨어 개발자"
+  },
+  "guide": {
+    "study_id": "hso-v3",
+    "solution_alternatives": [
+      "대안 A (alt_a_ontology_cli): 5차원 하네스 온톨로지 명세(V1-V5, C1-C7)와 로컬 Python CLI 스캐너 레포를 직접 클론해 터미널에서 실행하고 웹 아틀라스로 분석",
+      "대안 B (alt_b_oneclick_plugin): 온톨로지 용어 없이 지금 쓰는 코딩 도구·IDE 안에서 /doctor 명령 한 번으로 토큰 낭비와 깨진 설정만 즉시 알려주고 고쳐주는 내장 플러그인",
+      "대안 C (alt_c_manual_status_quo): 별도 진단 도구를 깔지 않고 기존처럼 단일 AI 앱/툴만 쓰거나 문제가 생길 때만 설정 파일을 직접 손으로 정리"
+    ],
+    "sections": [
+      {
+        "stage": "1_recent_experience",
+        "title": "최근 AI 도구·개발 환경 설정 경험 회상 (해법 언급 금지)",
+        "questions": [
+          {
+            "id": "P1",
+            "hypothesis_id": "H1",
+            "text": "가장 최근에 업무나 개인 프로젝트에서 AI 도구나 개발 환경 설정을 쓰다가 예상과 다르게 동작해 시간을 낭비했던 경험을 떠올려 주시겠어요? 언제, 어떤 작업 중에 겪으셨나요?"
+          }
+        ]
+      },
+      {
+        "stage": "2_pain_and_workaround",
+        "title": "현재 불편·우회 방식·새 도구 도입 거부선",
+        "questions": [
+          {
+            "id": "P2",
+            "hypothesis_id": "H2",
+            "text": "그때 문제가 생겼을 때 실제로 어떻게 해결하셨고, 새로운 진단·관리 오픈소스 도구를 내 PC에 깔아 볼지 말지 결정할 때 가장 걸리는 지점은 무엇인가요?"
+          }
+        ]
+      },
+      {
+        "stage": "3_concept_and_alternatives",
+        "title": "3가지 대안 비교 및 거부선 (마지막 단계)",
+        "questions": [
+          {
+            "id": "P3",
+            "hypothesis_id": "H3",
+            "text": "세 가지 선택지(대안 A: 5차원 온톨로지 명세 + GitHub 클론 Python CLI 스캐너 / 대안 B: 용어 없이 기존 툴 안 /doctor 원클릭 플러그인 / 대안 C: 별도 도구 없이 기존 방식 유지) 중 실제로 쓰실 것과 절대 쓰지 않을 이유를 말씀해 주세요."
+          }
+        ]
+      }
+    ]
+  },
+  "transcript_output_schema": {
+    "interview_id": "IDI-02",
+    "persona_idx": 0,
+    "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+    "persona_name": "이은별",
+    "quota_segment": "kr_app_dev",
+    "stakeholder_group": "primary",
+    "one_liner": "핵심 한마디 (응답자 원문 인용)",
+    "turns": [
+      {
+        "turn": 1,
+        "interviewer": "질문",
+        "respondent": "응답자 1인칭 발화",
+        "probe_reason": "왜 이 꼬리 질문을 던졌는가",
+        "codes": [
+          {
+            "type": "code|opportunity|caution|gap",
+            "label": "짧은 코드",
+            "quote": "발화 내 원문 인용"
+          }
+        ]
+      }
+    ],
+    "stance_summary": {
+      "adoption": "yes|maybe|no",
+      "conditions": [
+        "수용 조건"
+      ],
+      "dealbreakers": [
+        "거부선"
+      ],
+      "ungrounded_assumptions": [
+        "프로필에 없어 추정한 요소가 있으면 정직하게 기록"
+      ]
+    }
+  }
+}

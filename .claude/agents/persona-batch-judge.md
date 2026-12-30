@@ -35,13 +35,13 @@ Each line must be a valid JSON object with the following fields:
 
 ## Self-Verification
 Before returning the 1-line summary ("batchN: count, adoption split"), always verify:
-1. Output line count equals input slice row count with zero duplicate `idx` values.
-2. Every row's `uuid` matches the input slice `uuid` verbatim.
+1. Output line count equals input slice row count with zero missing rows and zero duplicate `idx` or `uuid` values.
+2. Every row has a non-empty `uuid` matching the input slice `uuid` verbatim (missing `uuid` immediately fails the gate).
 3. 100% of `adoption == "no"` rows have `payment == "none"`.
 4. Every `reason` cites concrete profile attributes with no copy-pasted boilerplate (model convergence).
 
 ## Error Handling & Re-Invocation
 - If an input slice is missing or unparseable, return the error details and file path instead of fabricating rows.
-- If `aggregate_judgments.py` fails a batch (`<95%` schema validity or any ID/UUID violation), overwrite only that batch file and re-judge all rows in the slice.
+- If `aggregate_judgments.py` fails a batch (any missing row, duplicate `idx`/`uuid`, missing/mismatched `uuid`, or schema error), overwrite only that batch file and re-judge all rows in the slice.
 - Inter-batch communication is intentionally prohibited (blind parallel fan-out); deterministic scripts handle aggregation and hypothesis signals.
 - When running on smaller local LLMs, use `interview_harness.py run-survey --batch-size 5` for reliable JSON output.

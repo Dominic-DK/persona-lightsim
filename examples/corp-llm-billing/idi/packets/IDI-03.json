@@ -1,0 +1,141 @@
+{
+  "interview_id": "IDI-03",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "isolation_contract": {
+    "single_persona_only": true,
+    "cross_interviewee_visibility": false,
+    "forbid_profile_fabrication": true,
+    "allow_dont_know": true
+  },
+  "persona_ref": {
+    "idx": 22,
+    "uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+    "persona_name": "한정민",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner"
+  },
+  "profile": {
+    "uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+    "professional_persona": "한정민 씨는 금융권 임원으로서 복잡한 자금 흐름 속에서 리스크를 귀신같이 찾아내며, 차가운 논리로 협상을 주도합니다. 한정민 씨는 회의 중 고성이 오가는 팽팽한 상황에서도 특유의 차분한 어조로 핵심을 짚어내며 실리를 챙기는 능력이 탁월합니다.",
+    "sports_persona": "한정민 씨는 격렬한 운동보다는 주말에 친구들과 장태산 자연휴양림의 메타세쿼이아 길을 천천히 거니는 것으로 몸을 움직입니다. 한정민 씨는 야심 차게 운동 계획을 세워놓고도 그날의 기분에 따라 집에서 쉬는 쪽을 선택하는 유연한 면모를 보입니다.",
+    "arts_persona": "한정민 씨는 거실에 김동률의 묵직한 저음이 깔린 음악을 틀어놓고 최신 드라마를 정주행하며 일주일의 피로를 씻어냅니다. 한정민 씨는 둔산동 단골 미용실에서 과감하게 머리 모양을 바꾸며 자신의 기분과 정체성을 표현하는 시간을 즐깁니다.",
+    "travel_persona": "한정민 씨는 마음 맞는 친구들과 함께 전국의 숨은 명승지를 찾아다니며 자연이 주는 고요한 풍경을 사진에 담습니다. 한정민 씨는 빽빽한 일정표 없이 발길 닿는 대로 움직이며 그곳의 공기와 분위기에 젖어드는 여행을 즐깁니다.",
+    "culinary_persona": "한정민 씨는 한 달에 한 번 정갈한 나물 정식을 먹으러 다니며 입맛을 정돈하고, 평소에는 분식집의 떡볶이와 김밥으로 소소한 행복을 찾습니다. 한정민 씨는 일주일에 한 번 배달 음식을 시켜 먹으며 집안일에서 완전히 벗어나 오롯이 자신만을 위한 식사 시간을 갖습니다.",
+    "family_persona": "한정민 씨는 대전 서구의 한적한 단독주택에서 자녀와 단둘이 생활하며, 때로는 엄격한 보호자로 때로는 다정한 친구로 자녀의 곁을 지킵니다. 한정민 씨는 가장으로서의 무거운 책임감을 묵묵히 짊어지고 있지만, 집 안에서는 자녀와 함께 뒹굴며 편안한 일상을 공유합니다.",
+    "persona": "한정민 씨는 냉철한 금융권 임원의 모습과 자녀를 향한 따뜻한 모성애, 그리고 자연 속의 고요함을 사랑하는 다면적인 삶을 사는 50대 여성입니다.",
+    "cultural_background": "대전 서구의 한적한 주택가에서 자녀와 오붓하게 지내며, 금융권 임원이라는 사회적 위치와 한부모 가정의 가장이라는 책임감을 묵묵히 수행합니다. 학창 시절 서비스 전공을 하며 몸에 익힌 상대의 기분을 살피는 유연함이 지금의 단단한 사회적 기반이 되었습니다.",
+    "skills_and_expertise": "기업의 자금 흐름을 분석해 리스크를 예측하고, 복잡한 이해관계가 얽힌 계약 조건에서 실리를 챙기는 협상에 능숙합니다. 감정적인 충돌이 예상되는 회의에서도 차분한 어조로 논점을 정리해 빠르게 결론을 이끌어냅니다.",
+    "skills_and_expertise_list": "['기업 리스크 관리', '고액 자산가 포트폴리오 설계', '조직 갈등 중재 협상', '전략적 성과 지표 분석']",
+    "hobbies_and_interests": "주말이면 마음 맞는 친구들과 함께 장태산 자연휴양림의 메타세쿼이아 길을 걷거나, 집에서 김동률의 노래를 틀어놓고 밀린 드라마를 정주행하며 시간을 보냅니다. 가끔 기분 전환을 위해 둔산동의 단골 미용실에서 머리 모양을 바꾸거나 정갈한 나물 정식을 먹으러 다닙니다.",
+    "hobbies_and_interests_list": "['장태산 휴양림 산책', '김동률 음악 감상', '둔산동 네일 및 헤어 관리', '넷플릭스 최신 시리즈 시청', '동네 분식집 떡볶이 투어']",
+    "career_goals_and_ambitions": "후배 임원들이 조직에 잘 적응하도록 돕는 멘토로서의 역할에 집중하며, 안정적인 자산 관리를 통해 자녀의 독립 이후를 차근차근 준비합니다.",
+    "sex": "여자",
+    "age": 52,
+    "marital_status": "이혼",
+    "military_status": "비현역",
+    "family_type": "자녀와 거주 (한부모)",
+    "housing_type": "단독주택",
+    "education_level": "4년제 대학교",
+    "bachelors_field": "서비스",
+    "occupation": "기업 고위 임원",
+    "district": "대전-서구",
+    "province": "대전",
+    "country": "대한민국",
+    "idx": 22,
+    "persona_name": "한정민",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner",
+    "quota_label": "임원·대표이사·오너"
+  },
+  "guide": {
+    "study_id": "corp-llm-billing",
+    "solution_alternatives": [
+      "대안 1 (personal_sub_shadow): 직원 개인 구독(월 20달러) 각자 사용 또는 법인카드 실비 지원",
+      "대안 2 (team_enterprise_sub): 기업용 팀·엔터프라이즈 정액 구독(인당 월 20-25달러+, 학습 미사용·관리 콘솔 포함)",
+      "대안 3 (pure_api_payg): 전사 사내 시스템·게이트웨이를 통한 순수 API 종량제 직접 서빙",
+      "대안 4 (hybrid_sub_plus_api): 하이브리드 분리(인간 업무 보조 UI는 팀/엔터프라이즈 정액 구독, 사내 자동화·고객 서빙 백엔드만 API 키 분리)",
+      "대안 5 (no_adoption_or_block): 비용·보안 불확실성으로 도입 보류 또는 사내 차단 유지"
+    ],
+    "sections": [
+      {
+        "stage": "1_recent_experience",
+        "title": "최근 업무 중 AI 도구 활용 및 비용·보안 경험 회상 (해법 언급 금지)",
+        "questions": [
+          {
+            "id": "Q1",
+            "hypothesis_id": "H1",
+            "text": "가장 최근에 회사 업무나 팀 운영 과정에서 ChatGPT나 Claude 같은 생성형 AI 도구를 쓰거나 도입 논의가 나왔을 때를 떠올려 주세요. 어떤 계기로 시작했고 결제나 계정 관리는 어떻게 이뤄졌나요?"
+          }
+        ]
+      },
+      {
+        "stage": "2_awareness_and_pain",
+        "title": "과금 구조 및 적법 서빙·약관 제약 사전 인지 점검",
+        "questions": [
+          {
+            "id": "Q2",
+            "hypothesis_id": "H1",
+            "text": "현재 시점에서 정액 구독제와 종량제 API의 비용 차이, 그리고 개인·팀 구독 계정을 회사 시스템이나 여러 직원에게 연결해 쓸 때의 약관 및 보안 제약을 어느 정도 알고 계신가요?"
+          },
+          {
+            "id": "Q3",
+            "hypothesis_id": "H2",
+            "text": "지금 회사에서 AI 도구를 공식 도입하거나 확대할 때 본인 직급 입장에서 가장 걱정되는 걸림돌은 무엇인가요?"
+          }
+        ]
+      },
+      {
+        "stage": "3_fact_brief_and_alternatives",
+        "title": "사실 브리프(비용 현실 + 적법 서빙 경계) 제공 후 5개 대안 비교",
+        "questions": [
+          {
+            "id": "Q4",
+            "hypothesis_id": "H3",
+            "text": "헤비 사용 구간(코딩 에이전트·반복 자동화)에서는 동일 사용량 기준 API 비용이 월 정액 구독보다 수십 배에서 수백 배까지 늘어날 수 있는 반면, 라이트 사무직은 API가 더 저렴할 수 있고, 개인·팀 구독 공유나 백엔드 서빙은 약관 위반이며 대고객·사내 시스템 서빙은 API가 필요하다는 사실을 알고 난 뒤 기존 선택이나 도입 의향이 바뀌셨나요?"
+          },
+          {
+            "id": "Q5",
+            "hypothesis_id": "H4",
+            "text": "개인 구독 실비 지원, 기업용 팀·엔터프라이즈 정액 구독, 전사 순수 API 종량제, 하이브리드(사람은 팀 구독 + 서빙·자동화만 API), 도입 보류 중 현재 회사에 가장 현실적인 선택지와 절대 수용할 수 없는 조건을 말씀해 주세요."
+          }
+        ]
+      }
+    ]
+  },
+  "transcript_output_schema": {
+    "interview_id": "IDI-03",
+    "persona_idx": 22,
+    "persona_uuid": "081fbcc5eb284dbf862fd43cd1d5ff58",
+    "persona_name": "한정민",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner",
+    "one_liner": "핵심 한마디 (응답자 원문 인용)",
+    "turns": [
+      {
+        "turn": 1,
+        "interviewer": "질문",
+        "respondent": "응답자 1인칭 발화",
+        "probe_reason": "왜 이 꼬리 질문을 던졌는가",
+        "codes": [
+          {
+            "type": "code|opportunity|caution|gap",
+            "label": "짧은 코드",
+            "quote": "발화 내 원문 인용"
+          }
+        ]
+      }
+    ],
+    "stance_summary": {
+      "adoption": "yes|maybe|no",
+      "conditions": [
+        "수용 조건"
+      ],
+      "dealbreakers": [
+        "거부선"
+      ],
+      "ungrounded_assumptions": [
+        "프로필에 없어 추정한 요소가 있으면 정직하게 기록"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "study_name": "hso-v3",
+  "country": "korea",
+  "quotas": [
+    {
+      "id": "kr_app_dev",
+      "label": "한국 일반 웹·앱·소프트웨어 개발자",
+      "stakeholder_group": "primary",
+      "country": "korea",
+      "n": 15,
+      "filters": {
+        "occupation_regex": "개발|소프트웨어|프로그래머|웹|앱"
+      }
+    },
+    {
+      "id": "kr_ai_infra_lead",
+      "label": "한국 시스템·데이터·보안·시니어 엔지니어",
+      "stakeholder_group": "primary",
+      "country": "korea",
+      "n": 15,
+      "filters": {
+        "occupation_regex": "엔지니어|데이터|시스템|보안|네트워크|클라우드|IT",
+        "age_min": 32
+      }
+    },
+    {
+      "id": "kr_pm_solo_maker",
+      "label": "한국 IT 기획·디자인·1인 창업 빌더",
+      "stakeholder_group": "secondary",
+      "country": "korea",
+      "n": 10,
+      "filters": {
+        "occupation_regex": "기획|디자이너|창업|대표|마케터|컨설턴트",
+        "text_regex": "IT|디지털|데이터|온라인|플랫폼"
+      }
+    },
+    {
+      "id": "us_swe_architect",
+      "label": "미국 소프트웨어·데이터·DevOps 엔지니어",
+      "stakeholder_group": "global",
+      "country": "usa",
+      "n": 10,
+      "filters": {
+        "occupation_regex": "software|developer|engineer|architect|devops|data"
+      }
+    }
+  ]
+}

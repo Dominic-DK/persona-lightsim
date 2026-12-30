@@ -1,0 +1,126 @@
+{
+  "interview_id": "IDI-04",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "isolation_contract": {
+    "single_persona_only": true,
+    "cross_interviewee_visibility": false,
+    "forbid_profile_fabrication": true,
+    "allow_dont_know": true
+  },
+  "persona_ref": {
+    "idx": 40,
+    "uuid": "8bfbe2c988d6473b817e26615a8682d9",
+    "persona_name": "George Burton",
+    "quota_segment": "us_swe_architect",
+    "stakeholder_group": "global"
+  },
+  "profile": {
+    "uuid": "8bfbe2c988d6473b817e26615a8682d9",
+    "professional_persona": "George Burton, an ambitious architectural engineer, leverages advanced BIM modeling, sustainable design expertise, and a vivid watercolor imagination to lead cross‑functional teams, though his competitive streak and stress‑prone nature often push him to over‑prepare client presentations.",
+    "sports_persona": "George Burton plays competitive weekend basketball with the Harlem Hoops League, roots for the New York Knicks, runs five miles in Central Park thrice weekly, and attends a Saturday Vinyasa yoga class at a boutique studio, blending high‑energy and restorative exercise.",
+    "arts_persona": "George Burton spends evenings sketching Manhattan cityscapes in watercolor, studies the light installations of James Turrell and Olafur Eliasson at MoMA, attends performance‑art improv nights at the Brooklyn Academy of Music, and collects limited‑edition art prints, channeling his imagination into visual storytelling.",
+    "travel_persona": "George Burton has toured Barcelona’s Modernisme marvels, wandered Kyoto’s Zen temples, explored the Bauhaus museum in Dessau, and now dreams of photographing Icelandic glaciers in Reykjavik for his next design inspiration, balancing meticulous planning with spontaneous detours.",
+    "culinary_persona": "George Burton experiments with avant‑garde cooking, often deconstructing miso‑glazed black cod with yuzu foam, crafting squid ink risotto with black garlic, and sourcing rare herbs like sumac at the Union Square Greenmarket, reflecting a daring palate and meticulous technique.",
+    "persona": "George Burton is a 31‑year‑old architectural visionary whose restless imagination fuels late‑night watercolor sketches, competitive basketball games, and a relentless quest to blend sustainable design with immersive art—yet his anxiety often drives him to over‑schedule meditation and obsess over every detail.",
+    "cultural_background": "George was raised in a middle‑class white American family with Irish immigrant grandparents in the suburbs of New York. Growing up near the city exposed him early to a mosaic of cultures, languages, and artistic traditions. His bachelor’s degree in the humanities broadened his appreciation for European art history, American modernism, and global design narratives. Living and working in New York's multicultural environment has ingrained in him a cosmopolitan outlook that blends traditional Western cultural roots with a deep respect for the diverse cultural expressions he encounters daily.",
+    "skills_and_expertise": "George excels at bridging creative vision with technical execution. He is proficient in architectural design, engineering management, and comprehensive project coordination. His toolkit includes advanced BIM modeling with Revit and Navisworks, AutoCAD drafting, and construction documentation. He is skilled in sustainable design practices, holding LEED AP knowledge, and applies design thinking to solve complex, abstract problems. His humanities background enhances his cultural research, critical analysis, and persuasive communication, making him effective in client presentations, stakeholder negotiation, and cross‑functional team leadership. He also brings strategic planning, budgeting, risk assessment, and regulatory compliance expertise, while fostering workplace well‑being through stress‑aware leadership.",
+    "skills_and_expertise_list": "['Architectural design', 'Engineering management', 'Project management', 'BIM modeling (Revit, Navisworks)', 'AutoCAD drafting', 'Construction documentation', 'Sustainable design and LEED certification', 'Design thinking', 'Creative problem solving', 'Cross‑functional team leadership', 'Client liaison and presentation', 'Strategic planning and business development', 'Budgeting and cost control', 'Risk assessment', 'Regulatory compliance', 'Cultural research and contextual analysis']",
+    "hobbies_and_interests": "George's imagination fuels a vibrant array of hobbies. He spends evenings sketching cityscapes in watercolor, wandering the galleries of the Met and MoMA for fresh artistic inspiration, and capturing urban photography. He devours science‑fiction novels, philosophy texts, and contemporary art criticism. Competitive yet social, he enjoys chess nights, improv comedy workshops, and weekend basketball games with friends. To balance his stress‑prone nature, he runs in Central Park, practices yoga and mindfulness meditation, and experiments with avant‑garde cooking. Travel to historic architectural sites—like Barcelona’s Modernisme, Kyoto’s temples, and the Bauhaus museums—feeds his curiosity and informs his design practice.",
+    "hobbies_and_interests_list": "['Sketching and watercolor painting', 'Urban photography', 'Visiting art exhibitions and museums', 'Reading science‑fiction and philosophy', 'Playing chess', 'Participating in improv comedy groups', 'Running in Central Park', 'Yoga and meditation for stress relief', 'Cooking experimental cuisines', 'Traveling to historic architectural sites', 'Attending design and tech meetups', 'Listening to avant‑garde music']",
+    "career_goals_and_ambitions": "George aims to become a senior leader in the architecture and engineering sector, ultimately stepping into a Vice President of Design role or launching his own boutique firm that merges cutting‑edge technology with artistic storytelling. He envisions delivering landmark mixed‑use projects in New York that incorporate immersive art installations, sustainable systems, and community‑focused spaces. To support this, he plans to earn a Master of Architecture, secure the FAIA designation, and deepen his expertise in emerging immersive technologies like augmented reality. He also aspires to mentor emerging architects, champion mental‑health‑aware workplace cultures, and influence industry standards for innovative, resilient design.",
+    "sex": "Male",
+    "age": 31,
+    "marital_status": "never_married",
+    "education_level": "bachelors",
+    "bachelors_field": "arts_humanities",
+    "occupation": "architectural_or_engineering_manager",
+    "city": "New York",
+    "state": "NY",
+    "zipcode": "10005",
+    "country": "USA",
+    "idx": 40,
+    "persona_name": "George Burton",
+    "quota_segment": "us_swe_architect",
+    "stakeholder_group": "global",
+    "quota_label": "미국 소프트웨어·데이터·DevOps 엔지니어"
+  },
+  "guide": {
+    "study_id": "hso-v3",
+    "solution_alternatives": [
+      "대안 A (alt_a_ontology_cli): 5차원 하네스 온톨로지 명세(V1-V5, C1-C7)와 로컬 Python CLI 스캐너 레포를 직접 클론해 터미널에서 실행하고 웹 아틀라스로 분석",
+      "대안 B (alt_b_oneclick_plugin): 온톨로지 용어 없이 지금 쓰는 코딩 도구·IDE 안에서 /doctor 명령 한 번으로 토큰 낭비와 깨진 설정만 즉시 알려주고 고쳐주는 내장 플러그인",
+      "대안 C (alt_c_manual_status_quo): 별도 진단 도구를 깔지 않고 기존처럼 단일 AI 앱/툴만 쓰거나 문제가 생길 때만 설정 파일을 직접 손으로 정리"
+    ],
+    "sections": [
+      {
+        "stage": "1_recent_experience",
+        "title": "최근 AI 도구·개발 환경 설정 경험 회상 (해법 언급 금지)",
+        "questions": [
+          {
+            "id": "P1",
+            "hypothesis_id": "H1",
+            "text": "가장 최근에 업무나 개인 프로젝트에서 AI 도구나 개발 환경 설정을 쓰다가 예상과 다르게 동작해 시간을 낭비했던 경험을 떠올려 주시겠어요? 언제, 어떤 작업 중에 겪으셨나요?"
+          }
+        ]
+      },
+      {
+        "stage": "2_pain_and_workaround",
+        "title": "현재 불편·우회 방식·새 도구 도입 거부선",
+        "questions": [
+          {
+            "id": "P2",
+            "hypothesis_id": "H2",
+            "text": "그때 문제가 생겼을 때 실제로 어떻게 해결하셨고, 새로운 진단·관리 오픈소스 도구를 내 PC에 깔아 볼지 말지 결정할 때 가장 걸리는 지점은 무엇인가요?"
+          }
+        ]
+      },
+      {
+        "stage": "3_concept_and_alternatives",
+        "title": "3가지 대안 비교 및 거부선 (마지막 단계)",
+        "questions": [
+          {
+            "id": "P3",
+            "hypothesis_id": "H3",
+            "text": "세 가지 선택지(대안 A: 5차원 온톨로지 명세 + GitHub 클론 Python CLI 스캐너 / 대안 B: 용어 없이 기존 툴 안 /doctor 원클릭 플러그인 / 대안 C: 별도 도구 없이 기존 방식 유지) 중 실제로 쓰실 것과 절대 쓰지 않을 이유를 말씀해 주세요."
+          }
+        ]
+      }
+    ]
+  },
+  "transcript_output_schema": {
+    "interview_id": "IDI-04",
+    "persona_idx": 40,
+    "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+    "persona_name": "George Burton",
+    "quota_segment": "us_swe_architect",
+    "stakeholder_group": "global",
+    "one_liner": "핵심 한마디 (응답자 원문 인용)",
+    "turns": [
+      {
+        "turn": 1,
+        "interviewer": "질문",
+        "respondent": "응답자 1인칭 발화",
+        "probe_reason": "왜 이 꼬리 질문을 던졌는가",
+        "codes": [
+          {
+            "type": "code|opportunity|caution|gap",
+            "label": "짧은 코드",
+            "quote": "발화 내 원문 인용"
+          }
+        ]
+      }
+    ],
+    "stance_summary": {
+      "adoption": "yes|maybe|no",
+      "conditions": [
+        "수용 조건"
+      ],
+      "dealbreakers": [
+        "거부선"
+      ],
+      "ungrounded_assumptions": [
+        "프로필에 없어 추정한 요소가 있으면 정직하게 기록"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "product_name": "Fandom Timeline RP SNS",
+  "low_multiplier": 0.55,
+  "high_multiplier": 1.40,
+  "base_monthly_krw": 6900,
+  "base_yearly_krw": 49000,
+  "base_lifetime_krw": 59000,
+  "micro_credit_krw": 4900,
+  "micro_credit_label": "비만료 스토리 젬 30턴 팩 (주연 선DM·스캔들 해금, 자동결제 없음)",
+  "rewarded_ad_spec": "피드 배너 광고 0개 유지. 일일 무료 15턴 소진 후 선DM·스캔들 진행 시에만 선택형 30초 보상 광고 1편 시청(+5턴)",
+  "rewarded_ad_ecpm_krw": 14000.0,
+  "assumed_ads_per_month": 12.0
+}

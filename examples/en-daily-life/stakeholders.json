@@ -1,0 +1,17 @@
+{
+ "study_id": "en-daily-life",
+ "groups": [
+  {
+   "id": "primary",
+   "label": "영어권 성인 이용자",
+   "mode": "synthetic",
+   "data_source": "nemotron-personas-usa/singapore/india"
+  },
+  {
+   "id": "uk_ca_au",
+   "label": "영국·캐나다·호주·아일랜드·뉴질랜드",
+   "mode": "real_research_required",
+   "reason": "데이터셋에 없음"
+  }
+ ]
+}

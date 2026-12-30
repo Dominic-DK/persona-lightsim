@@ -1,0 +1,45 @@
+{
+  "study_id": "fandom_rp",
+  "groups": [
+    {
+      "id": "fandom_19_26",
+      "label": "한·미 19-26세 Z세대 서브컬처·팬덤 코호트 (n=28)",
+      "mode": "synthetic",
+      "data_source": "nemotron-personas-korea + nemotron-personas-usa",
+      "goals": "세계관 과몰입, 빠른 도파민 이벤트, 저렴하거나 무료로 오래 즐기기",
+      "concerns": "일일 무료 에너지 조기 고갈, 번역투·어색한 인터넷 말투, 학생 예산 부담"
+    },
+    {
+      "id": "fandom_27_33",
+      "label": "한·미 27-33세 밀레니얼 직장인 팬덤 코호트 (n=28)",
+      "mode": "synthetic",
+      "data_source": "nemotron-personas-korea + nemotron-personas-usa",
+      "goals": "퇴근 후 짧은 시간 높은 서사 몰입, 실제 인간관계 피로 없는 안전한 덕질",
+      "concerns": "50턴 이후 AI 기억력 붕괴, 자동갱신 구독 피로, 주변 시선·프라이버시"
+    },
+    {
+      "id": "fandom_34_40",
+      "label": "한·미 34-40세 성인 웹소설·팬덤 코호트 (n=28)",
+      "mode": "synthetic",
+      "data_source": "nemotron-personas-korea + nemotron-personas-usa",
+      "goals": "성인 감성에 맞는 깊이 있는 세계관·서사 몰입, 돈으로 시간·불편을 해결",
+      "concerns": "10대 취향으로만 치우친 유치한 연출, 육아·업무 중 짧은 세션 중단, 가상 반응 공허함"
+    },
+    {
+      "id": "general_baseline",
+      "label": "한·미 19-40세 일반 대조군 (n=16)",
+      "mode": "synthetic",
+      "data_source": "nemotron-personas-korea + nemotron-personas-usa",
+      "goals": "현실 여가·유튜브·드라마·실제 지인 SNS 중심",
+      "concerns": "AI 역할극 자체에 대한 낯설음 및 필요성 부재"
+    },
+    {
+      "id": "ip_copyright_holders",
+      "label": "실존 연예인·상업 IP 권리자 및 앱스토어 심사 정책 (합성 풀 부족)",
+      "mode": "real_research_required",
+      "reason": "실존 아이돌 초상권·상업 웹소설/애니 2차 창작 가이드라인 및 스토어 연령 등급 심사는 일반 인구 합성 풀로 검증 불가 — 법무 검토 및 UGC 비공개 정책 분리 필수",
+      "goals": "IP 침해 방지 및 브랜드 보호",
+      "concerns": "무단 실존 인물 페르소나 공개 배포 및 선정성 이슈"
+    }
+  ]
+}

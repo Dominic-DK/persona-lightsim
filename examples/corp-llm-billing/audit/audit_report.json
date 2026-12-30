@@ -1,0 +1,159 @@
+{
+  "audited_at": "2026-12-30T04:36:39.859331+00:00",
+  "epistemic_banner": "합성 응답 · 검증 전 가설 (Agreement is not fidelity)",
+  "overall_gate": "PASS",
+  "counts": {
+    "sampled_personas": 100,
+    "survey_n": 100,
+    "idi_count": 5,
+    "fgi_count": 0
+  },
+  "gates": {
+    "G1_uuid_integrity": {
+      "pass": true,
+      "checked_refs": 213,
+      "survey_missing_count": 0,
+      "survey_duplicate_count": 0,
+      "error_count": 0,
+      "errors": []
+    },
+    "G2_quote_grounding": {
+      "pass": true,
+      "quote_checks": 81,
+      "error_count": 0,
+      "errors": [],
+      "ungrounded_assumptions_logged": [
+        "IDI-01: 프로필에 공장 매출 규모가 명시되어 있지 않아, 지방 중소·중견 금속 제련 라인의 일반적 수준인 연 매출 300억-500억 원대 및 수율 0.1%당 연 3,000만-5,000만 원 원가 절감 구조를 추정해 응답에 반영함",
+        "IDI-01: 프로필에 사내 부서 인원 구성이 없어, 공정기술팀·품질관리팀 핵심 엔지니어 5-8명 및 기존 MES/PLC/수기 작업 일지 혼재 환경을 제련 공장 맥락에서 추정함",
+        "IDI-01: 프로필에 전북 부안 지역 채용 시장 데이터가 직접 기재되어 있지는 않으나, 지역 공단 특성에 기반한 AI/MLOps 전담 인력 채용 난이도를 현장 추론으로 반영함",
+        "IDI-02: 프로필에는 창원 물류센터 고위 임원이라는 직책만 명시되어 있어, 소속 기업의 전체 규모·본사 임원회의 구조·전사 IT 조직 유무는 한국 중견 물류센터 맥락으로 추정함",
+        "IDI-02: 창원 물류센터의 구체적 영업이익률·운송 건당 마진, 일일 운송장·클레임 처리 건수, 현장직과 사무직 인력 비율(약 8:2 표현) 및 WMS 사용 여부는 프로필에 없어 물류센터 일반 운영 특성으로 추정함",
+        "IDI-02: 센터장 재량 지불 한계선(연 100-200만 원)과 지게차·설비 품의 절차는 프로필에 없는 예산 운영 디테일로 추정함",
+        "IDI-03: 프로필에 소속 금융사의 구체적 업권(은행·증권·캐피탈·자산운용)과 임직원 수·연간 IT 예산이 명시되지 않아, 초대형 금융지주 본사가 아닌 대전 거점 단위 금융조직/중견 금융사 임원 규모로 상정함",
+        "IDI-03: 금융권 망분리 규제, 금감원 검사, 투자심의위원회 결재 구조 및 연간 3천만 원 마지노선 금액은 프로필에 없는 항목으로 국내 금융권 실무 관행에 근거해 보충 추정함",
+        "IDI-03: 사내 기존 AI·MLOps 전담 인력 보유 여부가 프로필에 없어 로컬 서버 구축 시 신규 전담 인력 채용이 필요한 상황으로 가정함",
+        "IDI-04: 프로필에 회사의 정확한 내근 직원 수(서너 명 규모)와 연 매출·현금 보유 규모가 명시되어 있지 않아 나주 지역 소규모 전문 공사업체 맥락으로 추정함",
+        "IDI-04: 관급·민간 입찰 시방서 검토 비중과 내근 직원의 무료 챗GPT 법규 요약 시도는 프로필의 '건축 관련 법규 해석' 역량에서 확장 추론함",
+        "IDI-04: 정부 AX 바우처·스마트 건설 지원사업 및 외부 컨설팅 구조에 대한 경험적 불신은 56세 전문 공사업체 오너의 업력에 기반해 추정함",
+        "IDI-05: 프로필에는 '이천의 기계 설비 공장'과 '자동화율 95% 목표', '기업 고위 임원'만 명시되어 있으며, 회사의 정확한 연 매출·임직원 수·생산 라인 수·시간당 다운타임 손실액(수백만-1천만 원)·연간 원가 절감 기대치(3-5억 원)·연간 최대 AI 예산 상한(1.5억-2.5억 원)은 중견급 스마트 팩토리 제조 현장을 전제한 합리적 추정치임",
+        "IDI-05: 이천 지역 제조 공장의 MLOps·AI 전담 엔지니어 채용·유지 난이도와 AWS·Azure 등 클라우드 엔터프라이즈 API·DPA 활용 선호는 정보통신기술 전공 제조 임원의 현실 맥락에서 도출한 추정치임",
+        "IDI-05: 다른 중소·중견 제조사들의 MES·ERP 데이터 정합성 수준(50-60%대 미만) 및 SI 제안서 반응은 프로필의 은퇴 후 영세 제조업체 디지털 전환 컨설팅 목표와 연계해 추론한 응답자 시각임"
+      ]
+    },
+    "G3_subgroup_distribution": {
+      "pass": true,
+      "divergence_alert_count": 5,
+      "alerts": [
+        {
+          "axis": "age_band",
+          "metric": "yes_maybe_rate",
+          "high_group": "<35 (82.3%, n=17)",
+          "low_group": "55+ (20.0%, n=15)",
+          "gap_pct_pt": 62.3,
+          "message": "[분포 분기 경보] age_band 축에서 <35 vs 55+ 격차가 62.3%p — 전체 평균만 보면 왜곡됩니다."
+        },
+        {
+          "axis": "age_band",
+          "metric": "score_mean",
+          "high_group": "<35 (평균 3.0, n=17)",
+          "low_group": "55+ (평균 1.6, n=15)",
+          "gap": 1.4,
+          "message": "[평균 착시 경보] age_band 축 점수 평균 격차 1.4 (<35 vs 55+) — 하위 집단별 분리 검토 필수."
+        },
+        {
+          "axis": "quota_segment",
+          "metric": "yes_maybe_rate",
+          "high_group": "it_dev (72.0%, n=25)",
+          "low_group": "office_staff (40.0%, n=25)",
+          "gap_pct_pt": 32.0,
+          "message": "[분포 분기 경보] quota_segment 축에서 it_dev vs office_staff 격차가 32.0%p — 전체 평균만 보면 왜곡됩니다."
+        },
+        {
+          "axis": "education_level",
+          "metric": "yes_maybe_rate",
+          "high_group": "4년제 대학교 (60.0%, n=60)",
+          "low_group": "고등학교 (14.3%, n=7)",
+          "gap_pct_pt": 45.7,
+          "message": "[분포 분기 경보] education_level 축에서 4년제 대학교 vs 고등학교 격차가 45.7%p — 전체 평균만 보면 왜곡됩니다."
+        },
+        {
+          "axis": "education_level",
+          "metric": "score_mean",
+          "high_group": "대학원 (평균 2.94, n=17)",
+          "low_group": "고등학교 (평균 1.43, n=7)",
+          "gap": 1.51,
+          "message": "[평균 착시 경보] education_level 축 점수 평균 격차 1.51 (대학원 vs 고등학교) — 하위 집단별 분리 검토 필수."
+        }
+      ]
+    },
+    "G4_model_convergence": {
+      "pass": true,
+      "warning": false,
+      "idi_mean_jaccard": 0.0855,
+      "idi_repeated_3grams": [
+        {
+          "phrase": "로컬 llm 서버",
+          "count": 2,
+          "pct": 40.0
+        },
+        {
+          "phrase": "차원의 ax 도입은",
+          "count": 2,
+          "pct": 40.0
+        },
+        {
+          "phrase": "처음에 풀고 싶었던",
+          "count": 2,
+          "pct": 40.0
+        },
+        {
+          "phrase": "수십 배에서 수백",
+          "count": 2,
+          "pct": 40.0
+        },
+        {
+          "phrase": "연봉 1억 넘는",
+          "count": 2,
+          "pct": 40.0
+        },
+        {
+          "phrase": "제가 처음에 풀고",
+          "count": 2,
+          "pct": 40.0
+        },
+        {
+          "phrase": "수백만 원에서 천만",
+          "count": 2,
+          "pct": 40.0
+        }
+      ],
+      "fgi_mean_jaccard": 0.0,
+      "fgi_repeated_3grams": [],
+      "survey_convergence": {
+        "mean_jaccard": 0.0069,
+        "max_jaccard": 0.1463,
+        "repeated_3grams": [],
+        "warning": false,
+        "note": "어휘 다양성 정상 범위"
+      }
+    },
+    "G5_survey_qual_discrepancy": {
+      "pass": true,
+      "discrepancy_count": 0,
+      "discrepancies": [],
+      "fgi_conformity_alerts": []
+    },
+    "G6_epistemic_and_factcheck": {
+      "pass": true,
+      "fact_check_count": 6,
+      "fact_check_status_counts": {
+        "확인됨": 5,
+        "확인 불가": 1
+      },
+      "has_next_real_validations": true,
+      "synthetic_vs_real_conversion_separated": true,
+      "stage2_synthetic_significance_disclaimed": true,
+      "errors": []
+    }
+  }
+}

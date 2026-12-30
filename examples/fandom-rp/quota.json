@@ -1,0 +1,100 @@
+{
+  "study_name": "fandom_rp",
+  "country": "korea",
+  "quotas": [
+    {
+      "id": "KR_19_26_FANDOM",
+      "label": "한국 19-26세 서브컬처·팬덤 코호트",
+      "stakeholder_group": "fandom_19_26",
+      "country": "korea",
+      "n": 14,
+      "filters": {
+        "age_min": 19,
+        "age_max": 26,
+        "text_regex": "웹소설|웹툰|아이돌|애니|코스프레|팬덤|게임|판타지|덕질|일러스트|소설|만화"
+      }
+    },
+    {
+      "id": "KR_27_33_FANDOM",
+      "label": "한국 27-33세 밀레니얼 서브컬처·팬덤 코호트",
+      "stakeholder_group": "fandom_27_33",
+      "country": "korea",
+      "n": 14,
+      "filters": {
+        "age_min": 27,
+        "age_max": 33,
+        "text_regex": "웹소설|웹툰|아이돌|애니|코스프레|팬덤|게임|판타지|덕질|일러스트|소설|만화"
+      }
+    },
+    {
+      "id": "KR_34_40_FANDOM",
+      "label": "한국 34-40세 성인 서브컬처·웹소설·팬덤 코호트",
+      "stakeholder_group": "fandom_34_40",
+      "country": "korea",
+      "n": 14,
+      "filters": {
+        "age_min": 34,
+        "age_max": 40,
+        "text_regex": "웹소설|웹툰|아이돌|애니|코스프레|팬덤|게임|판타지|덕질|일러스트|소설|만화"
+      }
+    },
+    {
+      "id": "KR_19_40_GENERAL",
+      "label": "한국 19-40세 일반 대조군",
+      "stakeholder_group": "general_baseline",
+      "country": "korea",
+      "n": 8,
+      "filters": {
+        "age_min": 19,
+        "age_max": 40
+      }
+    },
+    {
+      "id": "US_19_26_FANDOM",
+      "label": "미국 19-26세 서브컬처·팬덤 코호트",
+      "stakeholder_group": "fandom_19_26",
+      "country": "usa",
+      "n": 14,
+      "filters": {
+        "age_min": 19,
+        "age_max": 26,
+        "text_regex": "anime|manga|fanfic|fandom|roleplay|cosplay|gaming|video game|fantasy|sci-fi|k-pop|comic|creative writing|dungeons|graphic novel"
+      }
+    },
+    {
+      "id": "US_27_33_FANDOM",
+      "label": "미국 27-33세 밀레니얼 서브컬처·팬덤 코호트",
+      "stakeholder_group": "fandom_27_33",
+      "country": "usa",
+      "n": 14,
+      "filters": {
+        "age_min": 27,
+        "age_max": 33,
+        "text_regex": "anime|manga|fanfic|fandom|roleplay|cosplay|gaming|video game|fantasy|sci-fi|k-pop|comic|creative writing|dungeons|graphic novel"
+      }
+    },
+    {
+      "id": "US_34_40_FANDOM",
+      "label": "미국 34-40세 성인 서브컬처·팬덤 코호트",
+      "stakeholder_group": "fandom_34_40",
+      "country": "usa",
+      "n": 14,
+      "filters": {
+        "age_min": 34,
+        "age_max": 40,
+        "text_regex": "anime|manga|fanfic|fandom|roleplay|cosplay|gaming|video game|fantasy|sci-fi|k-pop|comic|creative writing|dungeons|graphic novel"
+      }
+    },
+    {
+      "id": "US_19_40_GENERAL",
+      "label": "미국 19-40세 일반 대조군",
+      "stakeholder_group": "general_baseline",
+      "country": "usa",
+      "n": 8,
+      "filters": {
+        "age_min": 19,
+        "age_max": 40
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "interview_id": "IDI-01",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "isolation_contract": {
+    "single_persona_only": true,
+    "cross_interviewee_visibility": false,
+    "forbid_profile_fabrication": true,
+    "allow_dont_know": true
+  },
+  "persona_ref": {
+    "idx": 36,
+    "uuid": "0eb6418b99ef4d03b53891f3b8d871cf",
+    "persona_name": "성환선",
+    "quota_segment": "KR_34_40_FANDOM",
+    "stakeholder_group": "fandom_34_40"
+  },
+  "profile": {
+    "uuid": "0eb6418b99ef4d03b53891f3b8d871cf",
+    "professional_persona": "성환선 씨는 화성시의 한 유통업체에서 계절별 매출 데이터를 분석해 다음 달 행사 품목을 결정하는 마케팅 업무를 수행합니다. 성환선 씨는 교육학 전공자답게 복잡한 프로모션 절차를 아르바이트생들이 한눈에 이해할 수 있도록 구체적인 업무 매뉴얼로 정리해 배포합니다.",
+    "sports_persona": "성환선 씨는 주말마다 아이를 조수석에 태우고 용인이나 광주의 한적한 숲길로 드라이브를 떠납니다. 성환선 씨는 울창한 나무 사이를 천천히 걸으며 머릿속을 복잡하게 채운 업무 고민과 육아의 고단함을 털어냅니다.",
+    "arts_persona": "성환선 씨는 퇴근 후 소파에 기대어 일본 만화 단행본을 읽으며 자신만의 작은 도피처를 찾습니다. 성환선 씨는 넷플릭스에서 일본 드라마를 몰아보며 일상의 지루함을 달래고 잠시나마 현실의 무게를 잊습니다.",
+    "travel_persona": "성환선 씨는 친한 친구들과 함께 강원도 양양의 조용한 리조트로 떠나 온종일 낮잠을 자거나 책을 읽으며 휴식합니다. 성환선 씨는 숙소 창밖의 바다 풍경을 멍하게 바라보며 그동안 쌓인 마음의 짐을 내려놓습니다.",
+    "culinary_persona": "성환선 씨는 퇴근길 동탄역 근처 단골 일식집에 들러 정갈하게 담긴 사시미 정식으로 하루의 보상을 받습니다. 성환선 씨는 고기 없는 나물 반찬과 구수한 된장찌개가 나오는 한식 백반집에서 아이와 함께 저녁 식사를 자주 합니다.",
+    "family_persona": "성환선 씨는 동탄의 아파트 단지에서 아이의 하나뿐인 보호자로서 매일 아침 전쟁 같은 등원 준비를 치릅니다. 성환선 씨는 아이가 잠든 밤이면 거실에 앉아 아이의 미래를 걱정하며 한숨을 내쉬다가도, 아이의 작은 잠꼬대 한 번에 금세 마음이 녹아내립니다.",
+    "persona": "성환선 씨는 동탄에서 아이를 홀로 키우며 유통업계 마케터로 분투하는, 강인함과 섬세함을 동시에 가진 서른여섯 살의 엄마입니다.",
+    "cultural_background": "경기 화성 동탄의 아파트 단지에서 아이를 홀로 키우며 치열한 일상을 보내고 있습니다. 교육학을 전공했지만 현실적인 생계와 적성을 고려해 유통업계로 진로를 틀어 정착한 삶의 궤적을 가지고 있습니다.",
+    "skills_and_expertise": "소매 시장의 계절별 소비 패턴을 분석해 실제 매출로 연결하는 프로모션을 기획합니다. 교육 전공 경험을 살려 아르바이트생들이 바로 이해하고 적용할 수 있는 구체적인 업무 매뉴얼을 만드는 데 능숙합니다.",
+    "skills_and_expertise_list": "['소매점 시즌별 프로모션 기획', '소비자 구매 행동 데이터 분석', '현장 직원 교육 매뉴얼 제작', '지역 상권 특성 분석 및 적용']",
+    "hobbies_and_interests": "주말이면 아이를 태우고 인근 숲길로 드라이브를 나가 나무 사이를 걸으며 복잡한 마음을 비워냅니다. 퇴근 후에는 좋아하는 일본 만화책을 읽거나 동네 단골 일식집에서 정갈한 사시미 정식을 먹으며 하루의 피로를 풉니다.",
+    "hobbies_and_interests_list": "['화성 인근 숲길 드라이브 및 산책', '일본 만화책 수집과 탐독', '동네 일식 전문점 맛집 탐방', 'TV 예능 프로그램을 통한 휴식']",
+    "career_goals_and_ambitions": "현재의 소득 수준을 높여 아이의 교육 환경을 더 안정적으로 만들어주는 것이 최우선 과제입니다. 실무 능력을 인정받아 팀장급 관리자로 승진해 고용 안정성을 확보하고자 합니다.",
+    "sex": "여자",
+    "age": 36,
+    "marital_status": "이혼",
+    "military_status": "비현역",
+    "family_type": "자녀와 거주 (한부모)",
+    "housing_type": "아파트",
+    "education_level": "4년제 대학교",
+    "bachelors_field": "교육",
+    "occupation": "마케팅 전문가",
+    "district": "경기-화성시",
+    "province": "경기",
+    "country": "대한민국",
+    "idx": 36,
+    "persona_name": "성환선",
+    "quota_segment": "KR_34_40_FANDOM",
+    "stakeholder_group": "fandom_34_40",
+    "quota_label": "한국 34-40세 성인 서브컬처·웹소설·팬덤 코호트"
+  },
+  "guide": {
+    "study_id": "fandom_rp",
+    "solution_alternatives": [
+      "Alt_A_1on1_Chat: 기존 1:1 AI 캐릭터 채팅 앱 (단일 캐릭터 대화방 중심)",
+      "Alt_B_Timeline_RP: 가상 타임라인 피드 + 실시간 트렌드 여론 + 주연 캐릭터 선DM 롤플레잉 SNS",
+      "Alt_C_Real_SNS_RP: 실제 SNS 부계정·커뮤니티 역극 또는 기존 콘텐츠(웹소설·영상·게임) 감상만 유지"
+    ],
+    "sections": [
+      {
+        "stage": "1_recent_experience",
+        "title": "최근 서브컬처·팬덤 몰입 경험 회상 (해법 언급 금지)",
+        "questions": [
+          {
+            "id": "P1",
+            "hypothesis_id": "H1",
+            "text": "가장 최근에 좋아하는 작품, 세계관, 게임, 또는 캐릭터에 몰입해 시간을 보냈던 경험을 떠올려 주시겠어요? 언제 어떤 방식으로 즐기셨고, 끝나고 나서 어떤 점이 아쉬웠나요?"
+          }
+        ]
+      },
+      {
+        "stage": "2_pain_and_workaround",
+        "title": "기존 1:1 챗봇·실제 SNS 덕질의 피로와 우회 방식",
+        "questions": [
+          {
+            "id": "P2",
+            "hypothesis_id": "H4",
+            "text": "좋아하는 세계관으로 직접 상상하거나 커뮤니티·AI 캐릭터 채팅을 써보신 적이 있다면, 중간에 흥미가 식거나 불편해서 그만둔 계기는 무엇이었나요? 경험이 없다면 굳이 안 써보신 이유가 무엇인가요?"
+          }
+        ]
+      },
+      {
+        "stage": "3_concept_and_alternatives",
+        "title": "대안 3종 비교 및 과금·턴 제한 거부선 확인 (마지막 단계)",
+        "questions": [
+          {
+            "id": "P3",
+            "hypothesis_id": "H2",
+            "text": "세 가지 방식(1:1 AI 캐릭터 채팅 / 가상 타임라인 피드와 실트 여론·주연 선DM이 돌아가는 팬덤 롤플레잉 SNS / 실제 SNS 부계정이나 기존 콘텐츠 감상만 유지) 중 본인 일상에 가장 맞는 것은 무엇이며, 일일 무료 턴 제한·선택형 보상 광고·비만료 단건 팩·월 구독 중 절대 받아들이기 어려운 조건은 무엇인가요?"
+          }
+        ]
+      }
+    ]
+  },
+  "transcript_output_schema": {
+    "interview_id": "IDI-01",
+    "persona_idx": 36,
+    "persona_uuid": "0eb6418b99ef4d03b53891f3b8d871cf",
+    "persona_name": "성환선",
+    "quota_segment": "KR_34_40_FANDOM",
+    "stakeholder_group": "fandom_34_40",
+    "one_liner": "핵심 한마디 (응답자 원문 인용)",
+    "turns": [
+      {
+        "turn": 1,
+        "interviewer": "질문",
+        "respondent": "응답자 1인칭 발화",
+        "probe_reason": "왜 이 꼬리 질문을 던졌는가",
+        "codes": [
+          {
+            "type": "code|opportunity|caution|gap",
+            "label": "짧은 코드",
+            "quote": "발화 내 원문 인용"
+          }
+        ]
+      }
+    ],
+    "stance_summary": {
+      "adoption": "yes|maybe|no",
+      "conditions": [
+        "수용 조건"
+      ],
+      "dealbreakers": [
+        "거부선"
+      ],
+      "ungrounded_assumptions": [
+        "프로필에 없어 추정한 요소가 있으면 정직하게 기록"
+      ]
+    }
+  }
+}

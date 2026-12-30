@@ -1,0 +1,129 @@
+{
+  "interview_id": "IDI-04",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "isolation_contract": {
+    "single_persona_only": true,
+    "cross_interviewee_visibility": false,
+    "forbid_profile_fabrication": true,
+    "allow_dont_know": true
+  },
+  "persona_ref": {
+    "idx": 14,
+    "uuid": "ba2e910e0da4469a925d5d3f3f5acf0b",
+    "persona_name": "최수진",
+    "quota_segment": "KR_27_33_FANDOM",
+    "stakeholder_group": "fandom_27_33"
+  },
+  "profile": {
+    "uuid": "ba2e910e0da4469a925d5d3f3f5acf0b",
+    "professional_persona": "최수진 씨는 아이들의 돌발 행동에도 당황하지 않고 상황을 유연하게 이끄는 유치원 교사입니다. 최수진 씨는 전공을 살려 아이들의 상상력을 자극하는 입체적인 미술 교구를 직접 설계하고 제작하며, 무리한 승진보다는 아이들과 깊은 신뢰를 쌓는 평온한 교직 생활에 만족합니다.",
+    "sports_persona": "최수진 씨는 겨울이면 스노보드를 타러 강원도 스키장으로 향하고, 평소에는 동네 친구들과 볼링장에서 가볍게 내기를 하며 스트레스를 풉니다. 최수진 씨는 정적인 운동보다는 기구 필라테스의 팽팽한 긴장감을 통해 몸의 균형을 잡는 시간을 갖습니다.",
+    "arts_persona": "최수진 씨는 퇴근 후 침대에 누워 네이버 웹툰의 일상툰을 보며 하루의 긴장을 해소합니다. 최수진 씨는 주말이면 밤리단길의 독립 서점을 찾아 이름 모를 작가의 에세이를 읽으며 내면을 돌보는 시간을 보냅니다.",
+    "travel_persona": "최수진 씨는 낯선 곳에서의 모험보다는 남편이나 친구와 함께 조용한 펜션에서 뒹굴거리는 휴양 여행을 떠납니다. 최수진 씨는 빡빡한 일정 대신 정해진 곳 없이 쉬는 시간을 가지며 심리적인 안정을 찾습니다.",
+    "culinary_persona": "최수진 씨는 주말마다 남편과 단골 일식집을 찾아 두툼한 연어가 올라간 사케동을 주문해 먹습니다. 최수진 씨는 고기보다는 나물이나 생선 중심의 한식을 즐기며, 일주일에 한 번쯤은 집에서 편하게 배달 음식을 시켜 먹으며 일주일의 고단함을 달랩니다.",
+    "family_persona": "최수진 씨는 일산 호수공원 근처의 정돈된 환경에서 남편과 함께 단란한 가정을 이루어 살아가고 있습니다. 최수진 씨는 갈등을 싫어해 주로 상대의 의견에 맞추려 노력하지만, 때로는 거절하지 못한 채 혼자 부담을 떠안고 속으로 삭이는 면이 있습니다.",
+    "persona": "최수진 씨는 일산에서 아이들을 사랑하는 유치원 교사로 일하며, 예술적 감성과 안정적인 일상을 추구하는 20대 후반의 여성입니다.",
+    "cultural_background": "일산 호수공원 근처의 정돈된 계획도시 환경에서 성장하여 안정적인 생활 양식에 익숙합니다. 인문학 전공자로서 주말이면 밤리단길의 작은 독립 서점을 찾아 에세이를 읽으며 내면을 돌보는 시간을 보냅니다.",
+    "skills_and_expertise": "아이들의 갑작스러운 돌발 행동에도 당황하지 않고 유연하게 상황을 전환하는 능력이 탁월합니다. 특히 전공을 살려 아이들의 상상력을 자극하는 입체적인 미술 교구를 직접 설계하고 제작하는 데 능숙합니다.",
+    "skills_and_expertise_list": "['영유아 발달 단계별 맞춤 교육', '창의적 미술 교구 제작 및 수업 설계', '학부모 심리 상담 및 갈등 중재', '유아 정서 케어 및 행동 수정']",
+    "hobbies_and_interests": "퇴근 후 침대에 누워 네이버 웹툰의 일상툰을 보며 하루의 긴장을 해소합니다. 주말에는 남편과 함께 동네 단골 일식집에서 사케동을 먹거나, 체중 관리를 위해 기구 필라테스 센터에서 땀을 흘리며 몸을 움직입니다.",
+    "hobbies_and_interests_list": "['네이버 웹툰 정주행', '기구 필라테스', '일산 호수공원 산책', '겨울 시즌 스노보드', '메가박스 최신 영화 관람']",
+    "career_goals_and_ambitions": "무리한 직위 상승보다는 지금처럼 아이들과 깊은 신뢰를 쌓으며 평온한 교직 생활을 유지하는 것을 지향합니다. 동료 교사들과의 원만한 관계 속에서 아이들이 가장 편안함을 느끼는 선생님으로 남고자 합니다.",
+    "sex": "여자",
+    "age": 28,
+    "marital_status": "배우자있음",
+    "military_status": "비현역",
+    "family_type": "배우자와 거주",
+    "housing_type": "주택 이외의 거처",
+    "education_level": "4년제 대학교",
+    "bachelors_field": "예술·인문",
+    "occupation": "유치원 교사",
+    "district": "경기-고양시 일산동구",
+    "province": "경기",
+    "country": "대한민국",
+    "idx": 14,
+    "persona_name": "최수진",
+    "quota_segment": "KR_27_33_FANDOM",
+    "stakeholder_group": "fandom_27_33",
+    "quota_label": "한국 27-33세 밀레니얼 서브컬처·팬덤 코호트"
+  },
+  "guide": {
+    "study_id": "fandom_rp",
+    "solution_alternatives": [
+      "Alt_A_1on1_Chat: 기존 1:1 AI 캐릭터 채팅 앱 (단일 캐릭터 대화방 중심)",
+      "Alt_B_Timeline_RP: 가상 타임라인 피드 + 실시간 트렌드 여론 + 주연 캐릭터 선DM 롤플레잉 SNS",
+      "Alt_C_Real_SNS_RP: 실제 SNS 부계정·커뮤니티 역극 또는 기존 콘텐츠(웹소설·영상·게임) 감상만 유지"
+    ],
+    "sections": [
+      {
+        "stage": "1_recent_experience",
+        "title": "최근 서브컬처·팬덤 몰입 경험 회상 (해법 언급 금지)",
+        "questions": [
+          {
+            "id": "P1",
+            "hypothesis_id": "H1",
+            "text": "가장 최근에 좋아하는 작품, 세계관, 게임, 또는 캐릭터에 몰입해 시간을 보냈던 경험을 떠올려 주시겠어요? 언제 어떤 방식으로 즐기셨고, 끝나고 나서 어떤 점이 아쉬웠나요?"
+          }
+        ]
+      },
+      {
+        "stage": "2_pain_and_workaround",
+        "title": "기존 1:1 챗봇·실제 SNS 덕질의 피로와 우회 방식",
+        "questions": [
+          {
+            "id": "P2",
+            "hypothesis_id": "H4",
+            "text": "좋아하는 세계관으로 직접 상상하거나 커뮤니티·AI 캐릭터 채팅을 써보신 적이 있다면, 중간에 흥미가 식거나 불편해서 그만둔 계기는 무엇이었나요? 경험이 없다면 굳이 안 써보신 이유가 무엇인가요?"
+          }
+        ]
+      },
+      {
+        "stage": "3_concept_and_alternatives",
+        "title": "대안 3종 비교 및 과금·턴 제한 거부선 확인 (마지막 단계)",
+        "questions": [
+          {
+            "id": "P3",
+            "hypothesis_id": "H2",
+            "text": "세 가지 방식(1:1 AI 캐릭터 채팅 / 가상 타임라인 피드와 실트 여론·주연 선DM이 돌아가는 팬덤 롤플레잉 SNS / 실제 SNS 부계정이나 기존 콘텐츠 감상만 유지) 중 본인 일상에 가장 맞는 것은 무엇이며, 일일 무료 턴 제한·선택형 보상 광고·비만료 단건 팩·월 구독 중 절대 받아들이기 어려운 조건은 무엇인가요?"
+          }
+        ]
+      }
+    ]
+  },
+  "transcript_output_schema": {
+    "interview_id": "IDI-04",
+    "persona_idx": 14,
+    "persona_uuid": "ba2e910e0da4469a925d5d3f3f5acf0b",
+    "persona_name": "최수진",
+    "quota_segment": "KR_27_33_FANDOM",
+    "stakeholder_group": "fandom_27_33",
+    "one_liner": "핵심 한마디 (응답자 원문 인용)",
+    "turns": [
+      {
+        "turn": 1,
+        "interviewer": "질문",
+        "respondent": "응답자 1인칭 발화",
+        "probe_reason": "왜 이 꼬리 질문을 던졌는가",
+        "codes": [
+          {
+            "type": "code|opportunity|caution|gap",
+            "label": "짧은 코드",
+            "quote": "발화 내 원문 인용"
+          }
+        ]
+      }
+    ],
+    "stance_summary": {
+      "adoption": "yes|maybe|no",
+      "conditions": [
+        "수용 조건"
+      ],
+      "dealbreakers": [
+        "거부선"
+      ],
+      "ungrounded_assumptions": [
+        "프로필에 없어 추정한 요소가 있으면 정직하게 기록"
+      ]
+    }
+  }
+}

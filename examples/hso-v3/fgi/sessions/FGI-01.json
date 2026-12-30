@@ -1,0 +1,402 @@
+{
+  "session_id": "FGI-01",
+  "topic": "AI 코딩 도구 설정·하네스 진단 도구(HSO v3.0), 실제로 깔아서 쓸 것인가 vs 또 하나의 메타 장난감인가",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "panel_size": 6,
+  "panel_diversity": {
+    "age_range": [
+      31,
+      57
+    ],
+    "sex_distribution": {
+      "여자": 2,
+      "남자": 3,
+      "Male": 1
+    },
+    "province_count": 5
+  },
+  "protocol_rounds": [
+    {
+      "round": 0,
+      "name": "Pre-FGI Blind Stance",
+      "rule": "토론 시작 전 각 패널이 서로의 의견을 보지 않은 상태에서 초기 입장·우려를 독립 기록한다."
+    },
+    {
+      "round": 1,
+      "name": "최근 경험 공유",
+      "rule": "해법 언급 없이 각자 가장 최근에 겪은 구체 장면을 1인칭으로 공유한다."
+    },
+    {
+      "round": 2,
+      "name": "쟁점 분기·반박",
+      "rule": "모더레이터가 서로 다른 두 경험을 짚어 주며 찬반이 아닌 '왜 다르게 겪었는지' 차이를 끌어낸다. 소수 의견 보호 필수."
+    },
+    {
+      "round": 3,
+      "name": "대안 3종 비교·스트레스 테스트",
+      "rule": "단일 솔루션이 아니라 대안 2-3개를 나란히 놓고 각자의 거부선(dealbreaker)과 조건을 논쟁한다."
+    },
+    {
+      "round": 4,
+      "name": "Post-FGI Debrief & Stance Shift",
+      "rule": "토론 후 각 패널이 독립적으로 입장 변화(none/softened/hardened/reversed)와 변화 사유(타인 논거 수용 vs 단순 동조 구분)를 기록한다."
+    }
+  ],
+  "participants": [
+    {
+      "seat": "P1",
+      "persona_idx": 15,
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "persona_name": "오정아",
+      "age": 44,
+      "sex": "여자",
+      "district": "충청북-증평군",
+      "occupation": "정보 시스템 운영자",
+      "quota_segment": "kr_ai_infra_lead",
+      "stakeholder_group": "primary",
+      "profile": {
+        "uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+        "professional_persona": "오정아 씨는 증평의 교육기관에서 학사 행정 시스템을 관리하며, 기기 조작에 서툰 선배 교직원들이 당황할 때면 곁에서 조용히 문제를 해결해 주는 든든한 해결사입니다. 업무 매뉴얼을 기계적으로 따르기보다 현장에서 즉각적으로 대응하는 실무 능력이 뛰어나지만, 가끔 책상 위 서류 정리를 미뤄두어 나중에 한꺼번에 처리하느라 진땀을 뺍니다.",
+        "sports_persona": "오정아 씨는 정적인 휴식을 즐기며, 주말이면 거실 소파에 깊숙이 몸을 파묻고 아무런 움직임 없이 시간을 보내는 것에서 가장 큰 에너지를 얻습니다. 땀 흘리는 스포츠 대신 가족들과 함께 가벼운 산책을 하거나, 집 안에서 느긋하게 스트레칭을 하며 뭉친 근육을 푸는 정도의 활동으로 만족합니다.",
+        "arts_persona": "오정아 씨는 성시경의 감미로운 발라드를 들으며 일주일의 소음을 지워내고, 유튜브에서 침착맨의 엉뚱한 입담이 담긴 영상을 보며 소리 내어 낄낄거리는 소박한 문화생활을 즐깁니다. 세련된 전시회나 공연장보다는 집이라는 가장 편안한 공간에서 자신이 좋아하는 콘텐츠에 몰입하며 정신적인 해방감을 느끼는 시간을 소중히 여깁니다.",
+        "travel_persona": "오정아 씨는 가족들과 함께 북적이는 관광지를 돌아다니기보다, 조용한 펜션이나 리조트에서 함께 맛있는 것을 먹고 푹 쉬는 휴양 중심의 여행을 떠납니다. 여행지에서도 빽빽한 일정표를 짜기보다 그날의 기분에 따라 움직이는 느슨한 여정을 보내며, 가족들이 편안하게 쉬는 모습을 보는 것에서 진정한 행복을 찾습니다.",
+        "culinary_persona": "오정아 씨는 2주에 한 번쯤 가족들과 외식을 하며 정갈한 나물 정식이나 시원한 콩비지찌개 같은 고기 없는 한식, 혹은 분위기 좋은 곳에서 파스타와 리조또 같은 양식을 즐깁니다. 일주일에 한 번은 배달 앱으로 좋아하는 야식을 시켜 먹으며 일주일의 스트레스를 풀지만, 건강 검진 결과가 생각날 때면 샐러드를 추가해 죄책감을 덜어내려 노력합니다.",
+        "family_persona": "오정아 씨는 배우자 그리고 자녀들과 함께 집이라는 울타리 안에서 서로의 온기를 나누며, 충청도 특유의 은근한 정으로 가족들을 살뜰히 챙깁니다. 직장에서는 유능한 운영자이지만 집에서는 아이들의 고민을 묵묵히 들어주는 다정한 엄마이자, 남편과 소소한 일상을 공유하며 저녁 시간이 조금만 더 길어지기를 바라는 평범한 아내입니다.",
+        "persona": "오정아 씨는 증평에서 교육 시스템 운영자로 일하며, 안정적인 삶과 소박한 휴식 사이에서 균형을 찾는 40대 중반의 유연한 성격의 소유자입니다.",
+        "cultural_background": "증평군 보강천 주변의 여유로운 마을 분위기 속에서 성장했으며, 전문대 시절부터 체득한 실무 중심의 사고방식과 40대 중반 특유의 유연함이 조화를 이룹니다. 이웃들과 적당한 거리를 유지하면서도 필요할 때 서로 돕는 충청도식의 은근한 정과 원만한 인간관계를 중시하는 삶을 살아왔습니다.",
+        "skills_and_expertise": "교육기관의 복잡한 학사 행정 시스템 오류를 빠르게 진단해 해결하며, 디지털 기기에 서툰 교직원들이 당황하지 않도록 눈높이에 맞춰 차근차근 설명해 주는 현장 대응 능력이 탁월합니다.",
+        "skills_and_expertise_list": "['학사 행정 데이터베이스 관리 및 최적화', '교육 서비스 전용 네트워크 장애 복구', '비전문가 대상 소프트웨어 매뉴얼 작성', '시스템 보안 업데이트 및 취약점 점검']",
+        "hobbies_and_interests": "주말 오후 거실 소파에서 유튜브의 '침착맨' 영상을 보며 낄낄거리거나, 노이즈 캔슬링 헤드셋을 쓰고 성시경의 발라드를 들으며 짧은 낮잠으로 일주일의 정신적 피로를 씻어내는 시간을 가집니다.",
+        "hobbies_and_interests_list": "['유튜브 알고리즘 기반의 영상 시청', '성시경의 감성 발라드 감상', '토요일 오후의 깊은 낮잠', '주 1회 즐기는 매콤한 로제 떡볶이 배달 음식']",
+        "career_goals_and_ambitions": "현재의 안정적인 소득 수준을 유지하며 직장 내에서 갈등 없이 신뢰받는 운영 전문가로 남고 싶어 하며, 업무 프로세스를 효율화해 가족과 함께 보내는 저녁 시간을 조금 더 확보하는 것에 가치를 둡니다.",
+        "sex": "여자",
+        "age": 44,
+        "marital_status": "배우자있음",
+        "military_status": "비현역",
+        "family_type": "배우자·자녀와 거주",
+        "housing_type": "주택 이외의 거처",
+        "education_level": "2~3년제 전문대학",
+        "bachelors_field": "해당없음",
+        "occupation": "정보 시스템 운영자",
+        "district": "충청북-증평군",
+        "province": "충청북",
+        "country": "대한민국",
+        "idx": 15,
+        "persona_name": "오정아",
+        "quota_segment": "kr_ai_infra_lead",
+        "stakeholder_group": "primary",
+        "quota_label": "한국 시스템·데이터·보안·시니어 엔지니어"
+      }
+    },
+    {
+      "seat": "P2",
+      "persona_idx": 0,
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "persona_name": "이은별",
+      "age": 33,
+      "sex": "여자",
+      "district": "경기-군포시",
+      "occupation": "범용 소프트웨어 프로그래머",
+      "quota_segment": "kr_app_dev",
+      "stakeholder_group": "primary",
+      "profile": {
+        "uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+        "professional_persona": "이은별 씨는 검증된 라이브러리를 활용해 오류 없는 결과물을 만드는 데 능숙한 소프트웨어 프로그래머로, 갑작스러운 버그 앞에서도 당황하지 않고 로그를 훑으며 현실적인 해결책을 찾아냅니다. 무리한 승진이나 급격한 기술 스택 확장보다는 현재 맡은 시스템의 숙련도를 높여 조직 내에서 대체 불가능한 안정적인 존재가 되는 것에 가치를 둡니다.",
+        "sports_persona": "이은별 씨는 격렬한 운동보다는 부모님과 함께 수리산 자락의 완만한 산책길을 느릿하게 걷는 시간을 통해 정서적인 환기를 합니다. 주말이면 땀 흘리는 헬스장보다는 자연 풍경이 한눈에 들어오는 조용한 숲길을 선택해 천천히 발걸음을 옮깁니다.",
+        "arts_persona": "이은별 씨는 닌텐도 스위치로 작은 마을을 세밀하게 꾸미는 정교한 작업에 몰입하거나, 유튜브 뷰티 채널의 영상을 따라 하며 손끝에 화려한 색을 입히는 셀프 네일 아트를 즐깁니다. 퇴근 후에는 넷플릭스 최신 시리즈를 몰아보며 타인의 삶과 이야기에 깊이 빠져드는 시간을 갖습니다.",
+        "travel_persona": "이은별 씨는 가족과 함께 전국의 유명한 수목원이나 탁 트인 바닷가로 떠나 정적인 풍경을 감상하며 마음의 여유를 찾는 여행을 즐깁니다. 빡빡한 일정표를 짜기보다 발길 닿는 대로 움직이며 자연이 주는 평온함 속에 머무는 시간을 소중히 여깁니다.",
+        "culinary_persona": "이은별 씨는 일주일에 대여섯 번은 집 근처 식당에서 식사를 해결하며, 특히 퇴근 후 단골 일식집에서 시원한 하이볼에 사케동을 곁들여 하루의 피로를 씻어냅니다. 가끔은 가족들과 함께 구워 먹는 두툼한 한우 고깃집을 찾아 풍성한 저녁 식사를 하며 유대감을 쌓습니다.",
+        "family_persona": "이은별 씨는 군포 산본신도시의 정돈된 아파트에서 부모님과 함께 지내며 갈등 없이 원만한 관계를 유지하는 화목한 가정환경 속에서 심리적 안정감을 얻습니다. 주말이면 가족과 함께 수리산을 오르거나 거실에 모여 소소한 대화를 나누는 평범하고도 평온한 일상을 가장 중요하게 생각합니다.",
+        "persona": "이은별 씨는 군포시에서 부모님과 함께 거주하며 안정적인 소프트웨어 개발 업무와 소소한 취미 생활 사이에서 조화로운 삶을 꾸려가는 33세 직장인입니다.",
+        "cultural_background": "군포시 산본신도시의 정돈된 주거 환경에서 성장해 현재까지 부모님과 함께 지내며, 가족 간의 유대감이 깊고 평온한 일상을 유지하는 것을 중요하게 생각합니다. 갈등을 일으키기보다 원만한 관계를 지향하는 성격이라 주변 사람들과 두루 잘 지내며, 수리산 산책로를 함께 걷는 가족 나들이에서 정서적 안정감을 얻습니다.",
+        "skills_and_expertise": "전문대학에서 익힌 실무 중심의 기술을 바탕으로 범용 소프트웨어의 유지보수와 안정적인 운영에 능숙하며, 검증된 라이브러리를 활용해 오류 없는 결과물을 만들어내는 데 강점이 있습니다. 업무 중 예상치 못한 버그가 발생해도 당황하지 않고 차분하게 로그를 분석해 현실적인 해결책을 찾아내는 능력이 탁월합니다.",
+        "skills_and_expertise_list": "['자바 스프링 프레임워크 기반 시스템 유지보수', '오라클 SQL 쿼리 최적화 및 데이터 추출', '윈도우 환경의 소프트웨어 패치 및 배포 관리', '사용자 요구사항 정의서 작성 및 기능 구현']",
+        "hobbies_and_interests": "퇴근 후 집 근처 일식집에서 시원한 하이볼과 사케동을 즐기며 하루의 긴장을 풀거나, 주말이면 침대 위에서 넷플릭스 시리즈를 몰아보며 충분한 휴식을 취합니다. 기분 전환이 필요할 때는 유튜브 뷰티 채널을 보며 셀프 네일 아트를 하거나, 닌텐도 스위치로 정교하게 마을을 꾸미는 게임을 하며 시간을 보냅니다.",
+        "hobbies_and_interests_list": "['닌텐도 스위치 모여봐요 동물의 숲 마을 꾸미기', '산본역 인근 숨은 일식 맛집 탐방', '유튜브 뷰티 튜토리얼 기반 셀프 케어', '수리산 둘레길 가벼운 산책과 풍경 사진 찍기']",
+        "career_goals_and_ambitions": "무리한 승진이나 급격한 직종 변경보다는 현재 직장에서의 숙련도를 높여 대체 불가능한 안정적인 개발자로 자리 잡는 것을 목표로 합니다. 가끔은 최신 기술 스택을 빠르게 습득하지 못한다는 생각에 조바심을 느끼기도 하지만, 결국 자신이 가장 잘 다룰 수 있는 도구로 완벽한 결과물을 내는 것에 가치를 둡니다.",
+        "sex": "여자",
+        "age": 33,
+        "marital_status": "미혼",
+        "military_status": "비현역",
+        "family_type": "부모와 동거",
+        "housing_type": "아파트",
+        "education_level": "2~3년제 전문대학",
+        "bachelors_field": "해당없음",
+        "occupation": "범용 소프트웨어 프로그래머",
+        "district": "경기-군포시",
+        "province": "경기",
+        "country": "대한민국",
+        "idx": 0,
+        "persona_name": "이은별",
+        "quota_segment": "kr_app_dev",
+        "stakeholder_group": "primary",
+        "quota_label": "한국 일반 웹·앱·소프트웨어 개발자"
+      }
+    },
+    {
+      "seat": "P3",
+      "persona_idx": 30,
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "persona_name": "오웅기",
+      "age": 40,
+      "sex": "남자",
+      "district": "서울-마포구",
+      "occupation": "경영 컨설턴트",
+      "quota_segment": "kr_pm_solo_maker",
+      "stakeholder_group": "secondary",
+      "profile": {
+        "uuid": "cd7506b4767a464dbab4b14baa7df513",
+        "professional_persona": "오웅기 씨는 중소 제조 공장의 복잡한 도면과 데이터를 훑으며 병목 구간을 수치로 잡아내는 경영 컨설턴트입니다. 화려한 전략 보고서보다 현장 작업자가 바로 적용할 수 있는 실무형 개선안을 짜는 데 몰두하며, 대체 불가능한 숙련공 같은 전문가가 되기를 바랍니다.",
+        "sports_persona": "오웅기 씨는 주말이면 반려견의 리드줄을 잡고 망원 한강공원의 강바람을 맞으며 천천히 발걸음을 옮깁니다. 격렬한 운동보다는 반려견과 보조를 맞추어 걷는 느긋한 산책을 통해 한 주간 쌓인 업무 스트레스를 털어냅니다.",
+        "arts_persona": "오웅기 씨는 스팀에서 찾은 독특한 분위기의 인디 게임을 플레이하거나, 밤늦게 타츠로 야마시타의 시티팝을 틀어놓고 멍하게 시간을 보내는 것을 즐깁니다. 정교하게 설계된 게임의 로직과 세련된 도시적 리듬의 음악에서 정서적 안정을 찾습니다.",
+        "travel_persona": "오웅기 씨는 부모님을 모시고 전국의 이름난 노포를 찾아다니는 음식 관광 여행을 떠납니다. 지역마다 특색 있는 제철 식재료로 만든 토속 음식을 함께 맛보며 가족 간의 유대감을 확인하고 효도를 실천합니다.",
+        "culinary_persona": "오웅기 씨는 외식이나 배달 음식을 거의 찾지 않으며, 가끔 외출할 때는 나물 비빔밥이나 청국장 같은 소박한 한식당을 찾습니다. 가끔 기분을 전환하고 싶을 때만 롯데리아나 도미노피자와 같은 익숙한 브랜드의 패스트푸드를 선택합니다.",
+        "family_persona": "오웅기 씨는 망원동 골목의 오래된 연립주택에서 부모님을 모시며, 퇴근길 망원시장에 들러 어머니가 좋아하시는 제철 나물을 사 가는 다정한 아들입니다. 40대 미혼 남성으로서 부모님에 대한 책임감을 기쁘게 받아들이며 집안의 든든한 버팀목 역할을 수행합니다.",
+        "persona": "오웅기 씨는 망원동에서 부모님과 함께 살며 중소기업의 효율을 높이는 경영 컨설턴트로 활동하는, 현실적이고 다정한 40대 남성입니다.",
+        "cultural_background": "망원동의 조용한 골목 연립주택에서 부모님과 함께 지내며, 퇴근길에 망원시장에 들러 제철 나물이나 밑반찬을 사 가는 소소한 일상을 보냅니다. 40대 남성으로서 사회적 성취와 효도라는 책임감 사이에서 적절한 균형을 잡으며 살아가는 세대적 특징을 가지고 있습니다.",
+        "skills_and_expertise": "공학적 설계를 기반으로 기업의 생산 공정 내 병목 구간을 찾아내고 이를 수치화하여 개선안을 도출하는 데 능숙합니다. 복잡한 제조 현장의 데이터를 분석해 경영진이 즉각적으로 실행할 수 있는 효율적인 운영 전략을 수립하여 제안합니다.",
+        "skills_and_expertise_list": "['제조 공정 최적화 모델링', '생산성 지표 분석 및 도출', '공급망 관리 전략 수립', '기술 도입 타당성 검토', '다양한 이해관계자 조율']",
+        "hobbies_and_interests": "주말이면 반려견과 함께 한강 공원을 천천히 산책하거나 스팀의 인디 게임을 즐기며 업무의 긴장을 내려놓습니다. 평일 저녁에는 동네 목욕탕에서 뜨거운 탕에 몸을 담그고 땀을 뺀 뒤, 시원한 캔맥주 한 캔과 함께 시티팝 음악을 듣는 시간으로 하루를 마무리합니다.",
+        "hobbies_and_interests_list": "['반려견 산책', '스팀 인디 게임', '동네 목욕탕 이용', '시티팝 감상', '부모님과 함께하는 지역 맛집 탐방']",
+        "career_goals_and_ambitions": "단순한 전략 제안을 넘어 중소 제조 기업들이 디지털 전환을 통해 자생력을 갖추도록 돕는 실무형 전문 어드바이저가 되고자 합니다. 과도한 경쟁보다는 자신의 전문 영역에서 대체 불가능한 숙련도를 인정받으며 안정적으로 활동하는 삶을 꿈꿉니다.",
+        "sex": "남자",
+        "age": 40,
+        "marital_status": "미혼",
+        "military_status": "비현역",
+        "family_type": "부모와 동거",
+        "housing_type": "연립주택",
+        "education_level": "4년제 대학교",
+        "bachelors_field": "공학·제조·건설",
+        "occupation": "경영 컨설턴트",
+        "district": "서울-마포구",
+        "province": "서울",
+        "country": "대한민국",
+        "idx": 30,
+        "persona_name": "오웅기",
+        "quota_segment": "kr_pm_solo_maker",
+        "stakeholder_group": "secondary",
+        "quota_label": "한국 IT 기획·디자인·1인 창업 빌더"
+      }
+    },
+    {
+      "seat": "P4",
+      "persona_idx": 40,
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "persona_name": "George Burton",
+      "age": 31,
+      "sex": "Male",
+      "district": null,
+      "occupation": "architectural_or_engineering_manager",
+      "quota_segment": "us_swe_architect",
+      "stakeholder_group": "global",
+      "profile": {
+        "uuid": "8bfbe2c988d6473b817e26615a8682d9",
+        "professional_persona": "George Burton, an ambitious architectural engineer, leverages advanced BIM modeling, sustainable design expertise, and a vivid watercolor imagination to lead cross‑functional teams, though his competitive streak and stress‑prone nature often push him to over‑prepare client presentations.",
+        "sports_persona": "George Burton plays competitive weekend basketball with the Harlem Hoops League, roots for the New York Knicks, runs five miles in Central Park thrice weekly, and attends a Saturday Vinyasa yoga class at a boutique studio, blending high‑energy and restorative exercise.",
+        "arts_persona": "George Burton spends evenings sketching Manhattan cityscapes in watercolor, studies the light installations of James Turrell and Olafur Eliasson at MoMA, attends performance‑art improv nights at the Brooklyn Academy of Music, and collects limited‑edition art prints, channeling his imagination into visual storytelling.",
+        "travel_persona": "George Burton has toured Barcelona’s Modernisme marvels, wandered Kyoto’s Zen temples, explored the Bauhaus museum in Dessau, and now dreams of photographing Icelandic glaciers in Reykjavik for his next design inspiration, balancing meticulous planning with spontaneous detours.",
+        "culinary_persona": "George Burton experiments with avant‑garde cooking, often deconstructing miso‑glazed black cod with yuzu foam, crafting squid ink risotto with black garlic, and sourcing rare herbs like sumac at the Union Square Greenmarket, reflecting a daring palate and meticulous technique.",
+        "persona": "George Burton is a 31‑year‑old architectural visionary whose restless imagination fuels late‑night watercolor sketches, competitive basketball games, and a relentless quest to blend sustainable design with immersive art—yet his anxiety often drives him to over‑schedule meditation and obsess over every detail.",
+        "cultural_background": "George was raised in a middle‑class white American family with Irish immigrant grandparents in the suburbs of New York. Growing up near the city exposed him early to a mosaic of cultures, languages, and artistic traditions. His bachelor’s degree in the humanities broadened his appreciation for European art history, American modernism, and global design narratives. Living and working in New York's multicultural environment has ingrained in him a cosmopolitan outlook that blends traditional Western cultural roots with a deep respect for the diverse cultural expressions he encounters daily.",
+        "skills_and_expertise": "George excels at bridging creative vision with technical execution. He is proficient in architectural design, engineering management, and comprehensive project coordination. His toolkit includes advanced BIM modeling with Revit and Navisworks, AutoCAD drafting, and construction documentation. He is skilled in sustainable design practices, holding LEED AP knowledge, and applies design thinking to solve complex, abstract problems. His humanities background enhances his cultural research, critical analysis, and persuasive communication, making him effective in client presentations, stakeholder negotiation, and cross‑functional team leadership. He also brings strategic planning, budgeting, risk assessment, and regulatory compliance expertise, while fostering workplace well‑being through stress‑aware leadership.",
+        "skills_and_expertise_list": "['Architectural design', 'Engineering management', 'Project management', 'BIM modeling (Revit, Navisworks)', 'AutoCAD drafting', 'Construction documentation', 'Sustainable design and LEED certification', 'Design thinking', 'Creative problem solving', 'Cross‑functional team leadership', 'Client liaison and presentation', 'Strategic planning and business development', 'Budgeting and cost control', 'Risk assessment', 'Regulatory compliance', 'Cultural research and contextual analysis']",
+        "hobbies_and_interests": "George's imagination fuels a vibrant array of hobbies. He spends evenings sketching cityscapes in watercolor, wandering the galleries of the Met and MoMA for fresh artistic inspiration, and capturing urban photography. He devours science‑fiction novels, philosophy texts, and contemporary art criticism. Competitive yet social, he enjoys chess nights, improv comedy workshops, and weekend basketball games with friends. To balance his stress‑prone nature, he runs in Central Park, practices yoga and mindfulness meditation, and experiments with avant‑garde cooking. Travel to historic architectural sites—like Barcelona’s Modernisme, Kyoto’s temples, and the Bauhaus museums—feeds his curiosity and informs his design practice.",
+        "hobbies_and_interests_list": "['Sketching and watercolor painting', 'Urban photography', 'Visiting art exhibitions and museums', 'Reading science‑fiction and philosophy', 'Playing chess', 'Participating in improv comedy groups', 'Running in Central Park', 'Yoga and meditation for stress relief', 'Cooking experimental cuisines', 'Traveling to historic architectural sites', 'Attending design and tech meetups', 'Listening to avant‑garde music']",
+        "career_goals_and_ambitions": "George aims to become a senior leader in the architecture and engineering sector, ultimately stepping into a Vice President of Design role or launching his own boutique firm that merges cutting‑edge technology with artistic storytelling. He envisions delivering landmark mixed‑use projects in New York that incorporate immersive art installations, sustainable systems, and community‑focused spaces. To support this, he plans to earn a Master of Architecture, secure the FAIA designation, and deepen his expertise in emerging immersive technologies like augmented reality. He also aspires to mentor emerging architects, champion mental‑health‑aware workplace cultures, and influence industry standards for innovative, resilient design.",
+        "sex": "Male",
+        "age": 31,
+        "marital_status": "never_married",
+        "education_level": "bachelors",
+        "bachelors_field": "arts_humanities",
+        "occupation": "architectural_or_engineering_manager",
+        "city": "New York",
+        "state": "NY",
+        "zipcode": "10005",
+        "country": "USA",
+        "idx": 40,
+        "persona_name": "George Burton",
+        "quota_segment": "us_swe_architect",
+        "stakeholder_group": "global",
+        "quota_label": "미국 소프트웨어·데이터·DevOps 엔지니어"
+      }
+    },
+    {
+      "seat": "P5",
+      "persona_idx": 16,
+      "persona_uuid": "07edb3aa0b954ddeb34dadc7cd4bb02e",
+      "persona_name": "강정한",
+      "age": 57,
+      "sex": "남자",
+      "district": "대전-서구",
+      "occupation": "시스템 소프트웨어 설계 및 분석가",
+      "quota_segment": "kr_ai_infra_lead",
+      "stakeholder_group": "primary",
+      "profile": {
+        "uuid": "07edb3aa0b954ddeb34dadc7cd4bb02e",
+        "professional_persona": "강정한 씨는 대전의 정보서비스 기업에서 복잡하게 얽힌 구형 레거시 시스템의 실타래를 풀어내 최적의 설계도를 그리는 해결사로 통하며, 이제는 후배들의 실수를 조용히 바로잡아주는 든든한 기술적 버팀목 역할을 수행합니다. 갈등을 싫어하는 성격 탓에 회의 시간에는 주로 경청하지만, 단 한 줄의 코드 오류로 시스템이 멈출 수 있는 치명적인 지점을 귀신같이 찾아내어 보고서에 묵묵히 적어 넣습니다.",
+        "sports_persona": "강정한 씨는 격렬한 운동보다는 한밭수목원의 울창한 소나무 숲길을 천천히 거닐며 나무 냄새를 맡는 정적인 활동에서 비로소 살아있음을 느낍니다. 몸이 무거워 빠른 걸음은 어렵지만, 흙길을 밟으며 머릿속의 복잡한 설계도를 지워내는 삼림욕 시간을 통해 일주일간 쌓인 정신적 피로를 씻어냅니다.",
+        "arts_persona": "강정한 씨는 퇴근 후 거실 소파에 깊숙이 파묻혀 유튜브로 오래된 SF 영화 리뷰 영상을 보며 미래 세계의 상상력에 젖어드는 시간을 가장 소중히 여깁니다. 최신 유행하는 예술 전시회보다는 고전 SF 영화 속의 투박한 기계 장치들이 주는 아날로그적 감성에 더 깊이 몰입하며 위안을 얻습니다.",
+        "travel_persona": "강정한 씨는 아내와 함께 강원도 평창의 전나무 숲길이나 제주도의 오름처럼 사람이 적고 풍경이 고요한 곳으로 여행을 떠나 아무 말 없이 자연을 응시하는 것을 즐깁니다. 빡빡한 여행 일정표를 짜는 일은 질색하며, 발길 닿는 대로 걷다 마음에 드는 벤치가 나오면 한참을 앉아 멍하게 풍경을 감상하는 느긋한 여행 방식을 고수합니다.",
+        "culinary_persona": "강정한 씨는 주 5일 이상 외식을 하며 주로 둔산동 인근의 나물 정식집이나 청국장 전문점에서 자극적이지 않은 한식을 즐기지만, 금요일 밤만큼은 바삭한 굽네치킨의 오리지널 메뉴에 시원한 맥주를 곁들이며 일주일의 긴장을 해소합니다. 배달 앱을 사용하는 것이 낯설고 번거로워 웬만한 음식은 직접 식당에 가서 먹거나 포장해 오는 고집스러운 습관이 있습니다.",
+        "family_persona": "강정한 씨는 아내의 세심한 내조 덕분에 집이라는 안전한 울타리 안에서 정서적 안정을 찾으며, 가정 내에서도 갈등을 만들기보다 아내의 의견에 조용히 따르는 순한 남편의 모습을 보입니다. 때로는 자신의 솔직한 욕구를 숨기고 상대방에게 맞춰주다 보니 가슴 한구석에 답답함이 쌓이기도 하지만, 함께 거실 소파에 앉아 TV를 보는 정적인 시간이 그에게는 가장 큰 행복입니다.",
+        "persona": "강정한 씨는 대전 둔산동에서 레거시 시스템 전문가로 일하며 고소득을 올리지만, 내면의 고독과 신체적 무거움을 안고 고요한 휴식과 가족의 품에서 안식을 찾는 중년 남성입니다.",
+        "cultural_background": "대전 서구 둔산동의 계획도시 분위기 속에서 생활하며, 한국의 초기 네트워크 인프라가 구축되던 격동의 기술 시대를 현장에서 겪었습니다. 높은 소득과 전문직이라는 사회적 위치를 가졌지만, 정작 주변 사람들의 눈치를 살피고 갈등을 피하려는 성격 탓에 내면의 피로감이 누적되어 있으며, 집이라는 폐쇄적이고 안전한 공간에서만 온전한 휴식을 느낍니다.",
+        "skills_and_expertise": "복잡하게 얽힌 구형 레거시 시스템의 구조를 한눈에 파악해 최적의 효율을 낼 수 있는 설계도로 그려내는 능력이 탁월합니다. 수십 년간 쌓인 데이터의 흐름을 분석해 잠재적인 시스템 충돌 지점을 정확히 찾아내며, 동료들이 놓친 세밀한 기술적 결함을 조용히 수정해 전체 공정의 안정성을 높입니다.",
+        "skills_and_expertise_list": "['대규모 시스템 아키텍처 설계', '레거시 소프트웨어 최적화 및 분석', '정보통신 네트워크 트래픽 제어', '기술 문서 표준화 및 체계화']",
+        "hobbies_and_interests": "주말이면 아내와 함께 한밭수목원의 울창한 나무 사이를 천천히 거닐며 복잡한 생각을 비워내거나, 동네 단골 목욕탕의 뜨거운 탕에 몸을 담그고 묵은 피로를 풉니다. 퇴근 후에는 거실 소파에 깊숙이 파묻혀 유튜브로 오래된 SF 영화 리뷰를 보거나, 가끔은 짜릿한 손맛이 있는 모바일 게임에 몰입하며 일상의 스트레스를 해소합니다.",
+        "hobbies_and_interests_list": "['한밭수목원 산책과 삼림욕', '동네 목욕탕 사우나 이용', '유튜브 고전 영화 리뷰 시청', '모바일 전략 게임', '주말 저녁 치킨과 맥주']",
+        "career_goals_and_ambitions": "이제는 전면에서 프로젝트를 진두지휘하며 압박감을 느끼기보다, 후배들이 시행착오를 줄일 수 있도록 돕는 기술적 조력자이자 멘토로 남기를 원합니다. 급격한 기술적 전환보다는 현재 운영 중인 시스템이 아무런 사고 없이 평온하게 유지되는 상태에서 자연스럽게 은퇴를 준비하는 삶을 지향합니다.",
+        "sex": "남자",
+        "age": 57,
+        "marital_status": "배우자있음",
+        "military_status": "비현역",
+        "family_type": "배우자와 거주",
+        "housing_type": "아파트",
+        "education_level": "4년제 대학교",
+        "bachelors_field": "정보통신기술",
+        "occupation": "시스템 소프트웨어 설계 및 분석가",
+        "district": "대전-서구",
+        "province": "대전",
+        "country": "대한민국",
+        "idx": 16,
+        "persona_name": "강정한",
+        "quota_segment": "kr_ai_infra_lead",
+        "stakeholder_group": "primary",
+        "quota_label": "한국 시스템·데이터·보안·시니어 엔지니어"
+      }
+    },
+    {
+      "seat": "P6",
+      "persona_idx": 1,
+      "persona_uuid": "9fd2e16dcf394949885abf782ecca8a5",
+      "persona_name": "김원상",
+      "age": 41,
+      "sex": "남자",
+      "district": "경기-부천시 원미구",
+      "occupation": "전자제품 개발 기술자 및 연구원",
+      "quota_segment": "kr_app_dev",
+      "stakeholder_group": "primary",
+      "profile": {
+        "uuid": "9fd2e16dcf394949885abf782ecca8a5",
+        "professional_persona": "김원상 씨는 회로 설계부터 펌웨어 최적화까지 전 과정을 꼼꼼하게 챙기며, 특히 해결되지 않는 하드웨어 오류를 끝까지 추적해 잡아내는 집요한 디버깅 과정에서 희열을 느끼는 연구원입니다. 팀 내에서는 묵묵히 제 자리를 지키며 후배들이 기술적으로 막힐 때마다 찾아와 조언을 구하는 믿음직한 수석 연구원 지망생으로 통합니다.",
+        "sports_persona": "김원상 씨는 새벽 수영으로 몸을 깨우고 일과를 시작하며, 스트레스가 쌓인 저녁에는 단골 당구장에서 지인들과 3쿠션의 정교한 각도를 계산하며 시간을 보냅니다. 가끔은 경기장을 직접 찾아가 응원하는 스포츠 관람의 열기에 몸을 맡기기도 하며, 정적인 연구실 생활에서 오는 답답함을 역동적인 신체 활동으로 해소합니다.",
+        "arts_persona": "김원상 씨는 퇴근 후 침대에 누워 유튜브로 최신 가전제품 리뷰 영상을 보거나 IT 커뮤니티의 기술 토론 글을 읽으며 세상의 변화를 살피는 것으로 하루를 마무리합니다. 화려한 예술 작품보다는 정교하게 설계된 기계의 작동 원리나 효율적인 시스템 구조를 보는 것에서 미학적인 만족감을 느낍니다.",
+        "travel_persona": "김원상 씨는 복잡한 관광지 순례보다는 친한 친구들과 함께 조용한 온천이나 스파 리조트를 찾아 뜨끈한 물에 몸을 담그고 밀린 이야기를 나누는 휴식형 여행을 즐깁니다. 낯선 곳에서의 모험보다는 이미 검증된 유명 온천지의 단골 숙소를 다시 찾는 것을 선호하며, 그곳에서 느끼는 익숙한 안락함 속에서 진정한 재충전을 합니다.",
+        "culinary_persona": "김원상 씨는 주 2~3회 정도 부천역 인근의 단골 일식집에서 두툼한 사시미에 소주 한 잔을 곁들이며 하루의 피로를 씻어내고, 가벼운 식사가 필요할 때는 고기 없는 정갈한 나물 정식 같은 한식을 찾습니다. 배달 음식의 자극적인 맛보다는 식당에서 갓 나온 음식의 온기를 느끼는 것을 좋아해, 배달 앱을 켜는 일은 몇 달에 한 번 있을까 말까 한 드문 일입니다.",
+        "family_persona": "김원상 씨는 부천의 오피스텔에서 홀로 지내며 자신만의 규칙적인 생활 리듬을 유지하는 미혼 남성으로, 가족의 빈자리를 취미 생활과 오랜 친구들과의 유대로 채우고 있습니다. 주변의 결혼 권유에 적당히 웃으며 맞추지만, 사실은 누구의 간섭도 받지 않고 온전히 통제할 수 있는 지금의 독립적인 공간과 고요한 시간을 깊이 사랑합니다.",
+        "persona": "김원상 씨는 부천에서 거주하며 정교한 전자제품 개발에 매진하는 40대 연구원으로, 새벽 수영과 당구, 일식과 소주라는 확고한 루틴 속에서 건강 관리와 삶의 균형을 찾아가는 안정 지향적 인물입니다.",
+        "cultural_background": "부천 원미구의 오피스텔에서 홀로 지내며, 학창 시절부터 정보통신 분야에 매진해 온 공학도입니다. 주말이면 부천역 인근의 익숙한 식당을 찾거나 집 근처 산책로를 걷는 규칙적인 일상을 유지하며 마음의 평온을 찾습니다.",
+        "skills_and_expertise": "회로 설계부터 펌웨어 최적화까지 전자제품 개발의 전 과정을 꼼꼼하게 챙기며, 특히 예기치 못한 하드웨어 오류를 집요하게 추적해 잡아내는 디버깅 능력이 탁월합니다.",
+        "skills_and_expertise_list": "['PCB 회로 설계 및 최적화', '임베디드 시스템 펌웨어 개발', '하드웨어 디버깅 및 성능 분석', 'ICT 표준 규격 분석', '기술 사양서 및 상세 설계서 작성']",
+        "hobbies_and_interests": "새벽마다 부천시민체육센터에서 수영을 하며 하루를 시작하고, 퇴근 후에는 지인들과 함께 3쿠션 당구를 치며 시간을 보냅니다. 주말에는 일식집에서 신선한 사시미에 소주 한 잔을 곁들이거나, 지인들과 온천 여행을 떠나 피로를 씻어내는 시간을 즐깁니다.",
+        "hobbies_and_interests_list": "['부천시민체육센터 새벽 수영', '3쿠션 당구', 'K-리그 경기 현장 직관', '동네 일식당 오마카세 탐방', '전국 온천 및 스파 여행']",
+        "career_goals_and_ambitions": "현재 소속된 연구소에서 기술적 신뢰도를 꾸준히 쌓아 팀 내에서 대체 불가능한 수석 연구원으로 자리 잡고, 후배들이 믿고 의지할 수 있는 안정적인 기술 관리 체계를 구축하고 싶어 합니다.",
+        "sex": "남자",
+        "age": 41,
+        "marital_status": "미혼",
+        "military_status": "비현역",
+        "family_type": "혼자 거주",
+        "housing_type": "주택 이외의 거처",
+        "education_level": "대학원",
+        "bachelors_field": "정보통신기술",
+        "occupation": "전자제품 개발 기술자 및 연구원",
+        "district": "경기-부천시 원미구",
+        "province": "경기",
+        "country": "대한민국",
+        "idx": 1,
+        "persona_name": "김원상",
+        "quota_segment": "kr_app_dev",
+        "stakeholder_group": "primary",
+        "quota_label": "한국 일반 웹·앱·소프트웨어 개발자"
+      }
+    }
+  ],
+  "guide": {
+    "study_id": "hso-v3",
+    "solution_alternatives": [
+      "대안 A (alt_a_ontology_cli): 5차원 하네스 온톨로지 명세(V1-V5, C1-C7)와 로컬 Python CLI 스캐너 레포를 직접 클론해 터미널에서 실행하고 웹 아틀라스로 분석",
+      "대안 B (alt_b_oneclick_plugin): 온톨로지 용어 없이 지금 쓰는 코딩 도구·IDE 안에서 /doctor 명령 한 번으로 토큰 낭비와 깨진 설정만 즉시 알려주고 고쳐주는 내장 플러그인",
+      "대안 C (alt_c_manual_status_quo): 별도 진단 도구를 깔지 않고 기존처럼 단일 AI 앱/툴만 쓰거나 문제가 생길 때만 설정 파일을 직접 손으로 정리"
+    ],
+    "sections": [
+      {
+        "stage": "1_recent_experience",
+        "title": "최근 AI 도구·개발 환경 설정 경험 회상 (해법 언급 금지)",
+        "questions": [
+          {
+            "id": "P1",
+            "hypothesis_id": "H1",
+            "text": "가장 최근에 업무나 개인 프로젝트에서 AI 도구나 개발 환경 설정을 쓰다가 예상과 다르게 동작해 시간을 낭비했던 경험을 떠올려 주시겠어요? 언제, 어떤 작업 중에 겪으셨나요?"
+          }
+        ]
+      },
+      {
+        "stage": "2_pain_and_workaround",
+        "title": "현재 불편·우회 방식·새 도구 도입 거부선",
+        "questions": [
+          {
+            "id": "P2",
+            "hypothesis_id": "H2",
+            "text": "그때 문제가 생겼을 때 실제로 어떻게 해결하셨고, 새로운 진단·관리 오픈소스 도구를 내 PC에 깔아 볼지 말지 결정할 때 가장 걸리는 지점은 무엇인가요?"
+          }
+        ]
+      },
+      {
+        "stage": "3_concept_and_alternatives",
+        "title": "3가지 대안 비교 및 거부선 (마지막 단계)",
+        "questions": [
+          {
+            "id": "P3",
+            "hypothesis_id": "H3",
+            "text": "세 가지 선택지(대안 A: 5차원 온톨로지 명세 + GitHub 클론 Python CLI 스캐너 / 대안 B: 용어 없이 기존 툴 안 /doctor 원클릭 플러그인 / 대안 C: 별도 도구 없이 기존 방식 유지) 중 실제로 쓰실 것과 절대 쓰지 않을 이유를 말씀해 주세요."
+          }
+        ]
+      }
+    ]
+  },
+  "transcript_output_schema": {
+    "session_id": "FGI-01",
+    "pre_stances": [
+      {
+        "seat": "P1",
+        "persona_idx": 0,
+        "persona_uuid": "...",
+        "initial_stance": "yes|maybe|no",
+        "initial_concern": "..."
+      }
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "moderator_prompt": "...",
+        "utterances": [
+          {
+            "seat": "P1",
+            "persona_idx": 0,
+            "persona_uuid": "...",
+            "text": "...",
+            "reacts_to": null
+          }
+        ],
+        "moderator_memo": "분기점 및 소수의견 메모"
+      }
+    ],
+    "post_stances": [
+      {
+        "seat": "P1",
+        "persona_idx": 0,
+        "persona_uuid": "...",
+        "final_stance": "yes|maybe|no",
+        "shift": "none|softened|hardened|reversed",
+        "shift_driver": "genuine_new_info|group_conformity|none",
+        "shift_reason": "..."
+      }
+    ],
+    "emergent_fault_lines": [
+      "집단 토론에서만 드러난 핵심 갈등 축"
+    ],
+    "consensus_conditions": [
+      "다수가 동의한 최소 도입 조건"
+    ]
+  }
+}

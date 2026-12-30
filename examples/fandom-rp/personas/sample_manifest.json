@@ -1,0 +1,201 @@
+{
+  "mode": "quota_stratified",
+  "study_name": "fandom_rp",
+  "seed": 42,
+  "full_profile": true,
+  "generated_at": "2026-12-22T13:38:27.787862+00:00",
+  "output_jsonl": "examples/fandom-rp/personas/fandom_rp.jsonl",
+  "total_sampled": 100,
+  "quotas": [
+    {
+      "id": "KR_19_26_FANDOM",
+      "label": "한국 19-26세 서브컬처·팬덤 코호트",
+      "stakeholder_group": "fandom_19_26",
+      "source": "nemotron-personas-korea",
+      "filters": {
+        "age_min": 19,
+        "age_max": 26,
+        "text_regex": "웹소설|웹툰|아이돌|애니|코스프레|팬덤|게임|판타지|덕질|일러스트|소설|만화"
+      },
+      "requested_n": 14,
+      "sampled_n": 14,
+      "matched_population": 56455,
+      "total_population": 1000000,
+      "match_rate_pct": 5.646,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "KR_27_33_FANDOM",
+      "label": "한국 27-33세 밀레니얼 서브컬처·팬덤 코호트",
+      "stakeholder_group": "fandom_27_33",
+      "source": "nemotron-personas-korea",
+      "filters": {
+        "age_min": 27,
+        "age_max": 33,
+        "text_regex": "웹소설|웹툰|아이돌|애니|코스프레|팬덤|게임|판타지|덕질|일러스트|소설|만화"
+      },
+      "requested_n": 14,
+      "sampled_n": 14,
+      "matched_population": 46856,
+      "total_population": 1000000,
+      "match_rate_pct": 4.686,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "KR_34_40_FANDOM",
+      "label": "한국 34-40세 성인 서브컬처·웹소설·팬덤 코호트",
+      "stakeholder_group": "fandom_34_40",
+      "source": "nemotron-personas-korea",
+      "filters": {
+        "age_min": 34,
+        "age_max": 40,
+        "text_regex": "웹소설|웹툰|아이돌|애니|코스프레|팬덤|게임|판타지|덕질|일러스트|소설|만화"
+      },
+      "requested_n": 14,
+      "sampled_n": 14,
+      "matched_population": 35866,
+      "total_population": 1000000,
+      "match_rate_pct": 3.587,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "KR_19_40_GENERAL",
+      "label": "한국 19-40세 일반 대조군",
+      "stakeholder_group": "general_baseline",
+      "source": "nemotron-personas-korea",
+      "filters": {
+        "age_min": 19,
+        "age_max": 40
+      },
+      "requested_n": 8,
+      "sampled_n": 8,
+      "matched_population": 312830,
+      "total_population": 1000000,
+      "match_rate_pct": 31.283,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "US_19_26_FANDOM",
+      "label": "미국 19-26세 서브컬처·팬덤 코호트",
+      "stakeholder_group": "fandom_19_26",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "age_min": 19,
+        "age_max": 26,
+        "text_regex": "anime|manga|fanfic|fandom|roleplay|cosplay|gaming|video game|fantasy|sci-fi|k-pop|comic|creative writing|dungeons|graphic novel"
+      },
+      "requested_n": 14,
+      "sampled_n": 14,
+      "matched_population": 39540,
+      "total_population": 1000000,
+      "match_rate_pct": 3.954,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "US_27_33_FANDOM",
+      "label": "미국 27-33세 밀레니얼 서브컬처·팬덤 코호트",
+      "stakeholder_group": "fandom_27_33",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "age_min": 27,
+        "age_max": 33,
+        "text_regex": "anime|manga|fanfic|fandom|roleplay|cosplay|gaming|video game|fantasy|sci-fi|k-pop|comic|creative writing|dungeons|graphic novel"
+      },
+      "requested_n": 14,
+      "sampled_n": 14,
+      "matched_population": 19395,
+      "total_population": 1000000,
+      "match_rate_pct": 1.94,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "US_34_40_FANDOM",
+      "label": "미국 34-40세 성인 서브컬처·팬덤 코호트",
+      "stakeholder_group": "fandom_34_40",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "age_min": 34,
+        "age_max": 40,
+        "text_regex": "anime|manga|fanfic|fandom|roleplay|cosplay|gaming|video game|fantasy|sci-fi|k-pop|comic|creative writing|dungeons|graphic novel"
+      },
+      "requested_n": 14,
+      "sampled_n": 14,
+      "matched_population": 12573,
+      "total_population": 1000000,
+      "match_rate_pct": 1.257,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "US_19_40_GENERAL",
+      "label": "미국 19-40세 일반 대조군",
+      "stakeholder_group": "general_baseline",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "age_min": 19,
+        "age_max": 40
+      },
+      "requested_n": 8,
+      "sampled_n": 8,
+      "matched_population": 295897,
+      "total_population": 1000000,
+      "match_rate_pct": 29.59,
+      "shortfall": 0,
+      "warning": null
+    }
+  ],
+  "demographics": {
+    "n": 100,
+    "age_min": 19,
+    "age_max": 40,
+    "age_mean": 29.4,
+    "age_bands": {
+      "<35": 70,
+      "35-54": 30
+    },
+    "sex": {
+      "남자": 28,
+      "여자": 22,
+      "Male": 35,
+      "Female": 15
+    },
+    "province_top5": [
+      [
+        "unknown",
+        50
+      ],
+      [
+        "경기",
+        12
+      ],
+      [
+        "서울",
+        8
+      ],
+      [
+        "경상북",
+        5
+      ],
+      [
+        "인천",
+        5
+      ]
+    ],
+    "quota_segments": {
+      "KR_19_26_FANDOM": 14,
+      "KR_27_33_FANDOM": 14,
+      "KR_34_40_FANDOM": 14,
+      "KR_19_40_GENERAL": 8,
+      "US_19_26_FANDOM": 14,
+      "US_27_33_FANDOM": 14,
+      "US_34_40_FANDOM": 14,
+      "US_19_40_GENERAL": 8
+    }
+  }
+}

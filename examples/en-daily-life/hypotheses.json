@@ -1,0 +1,62 @@
+{
+ "study_id": "en-daily-life",
+ "sealed_at": "2026-12-29T12:30:14.401668+00:00",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "일지에서 뽑은 후보 중 하나는 현재 쓰는 방법을 바꿀 만큼 필요하다.",
+   "target_group": "primary",
+   "survey_question_id": "Q1",
+   "idi_probe_id": "P1",
+   "falsify_if": "최선호 후보에 yes라고 답한 비율이 25% 미만이면 기각 신호",
+   "metric_rule": {
+    "type": "rate_equals",
+    "field": "adoption",
+    "values": [
+     "yes"
+    ],
+    "falsify_op": "<",
+    "falsify_threshold": 0.25,
+    "subgroup_guard_axis": "age_band"
+   }
+  },
+  {
+   "id": "H2",
+   "statement": "다수는 현재 방법(기본 앱·메모·습관)보다 후보 중 하나를 고른다.",
+   "target_group": "primary",
+   "survey_question_id": "Q2",
+   "idi_probe_id": "P2",
+   "falsify_if": "현재 방법 유지(none) 선택이 50%를 넘으면 기각 신호",
+   "metric_rule": {
+    "type": "rate_equals",
+    "field": "preferred_solution",
+    "values": [
+     "none"
+    ],
+    "falsify_op": ">",
+    "falsify_threshold": 0.5,
+    "subgroup_guard_axis": "age_band"
+   }
+  },
+  {
+   "id": "H3",
+   "statement": "후보에 돈을 낼 사람이 의미 있게 있다.",
+   "target_group": "primary",
+   "survey_question_id": "Q3",
+   "idi_probe_id": "P3",
+   "falsify_if": "유료 의향(lifetime·monthly·paid)이 20% 미만이면 기각 신호",
+   "metric_rule": {
+    "type": "rate_equals",
+    "field": "payment",
+    "values": [
+     "lifetime",
+     "monthly",
+     "paid"
+    ],
+    "falsify_op": "<",
+    "falsify_threshold": 0.2,
+    "subgroup_guard_axis": "age_band"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1526 @@
+{
+  "resource::pp:brief:hso-v3": {
+    "space": "resource",
+    "node_type": "ProductBrief",
+    "node_id": "pp:brief:hso-v3",
+    "properties": {
+      "name": "hso-v3",
+      "source_path": "examples/hso-v3/brief.md",
+      "loaded_at": "2026-12-30T04:36:39.722499+00:00"
+    },
+    "updated_at": "2026-12-30T04:36:39.722588+00:00"
+  },
+  "concept::pp:segment:한국-시스템-데이터-보안-시니어-엔지니어": {
+    "space": "concept",
+    "node_type": "Segment",
+    "node_id": "pp:segment:한국-시스템-데이터-보안-시니어-엔지니어",
+    "properties": {
+      "label": "한국 시스템·데이터·보안·시니어 엔지니어",
+      "country": "대한민국",
+      "size_pct": 30.0
+    },
+    "updated_at": "2026-12-30T04:36:39.722763+00:00"
+  },
+  "concept::pp:card:card-kr_ai_infra_lead": {
+    "space": "concept",
+    "node_type": "PersonaCard",
+    "node_id": "pp:card:card-kr_ai_infra_lead",
+    "properties": {
+      "label": "오정아 (44·정보 시스템 운영자)",
+      "country": "대한민국",
+      "demographics": "44세 · 여자 · 충청북-증평군",
+      "narrative": "오정아 씨는 증평의 교육기관에서 학사 행정 시스템을 관리하며, 기기 조작에 서툰 선배 교직원들이 당황할 때면 곁에서 조용히 문제를 해결해 주는 든든한 해결사입니다. 업무 매뉴얼을 기계적으로 따르기보다 현장에서 즉각적으로 대응하는 실무 능력이 뛰어나지만, 가끔 책상 위 서류 정리를 미뤄두어 나중에 한꺼번에 처리하느라 진땀을 뺍니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.722773+00:00"
+  },
+  "resource::pp:evidence:card-kr_ai_infra_lead:0": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-kr_ai_infra_lead:0",
+    "properties": {
+      "quote": "증평 교육기관에서 학사 행정 DB와 교직원 현장 대응을 맡는 전산 운영자라 로컬 AI 코딩 에이전트 CLI를 사용할 환경이 아니다.",
+      "persona_idx": 15,
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722804+00:00"
+  },
+  "resource::pp:evidence:card-kr_ai_infra_lead:1": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-kr_ai_infra_lead:1",
+    "properties": {
+      "quote": "레거시 시스템 아키텍처 설계와 문서 표준화에 능숙하지만 은퇴를 앞두고 급격한 기술 전환을 피하며 기존 시스템의 평온한 유지에 집중하고 있다.",
+      "persona_idx": 16,
+      "persona_uuid": "07edb3aa0b954ddeb34dadc7cd4bb02e",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722812+00:00"
+  },
+  "resource::pp:evidence:card-kr_ai_infra_lead:2": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-kr_ai_infra_lead:2",
+    "properties": {
+      "quote": "학원 LMS 서버 모니터링과 SQL 출결 데이터 관리에 집중하며 매뉴얼 기반 안정 운영을 중시해 다중 AI 코딩 CLI 설정이 없다.",
+      "persona_idx": 17,
+      "persona_uuid": "0c66933507be4547b88c7efecaed5d66",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722818+00:00"
+  },
+  "concept::pp:judgment:hso-v3:card-kr_ai_infra_lead": {
+    "space": "concept",
+    "node_type": "Judgment",
+    "node_id": "pp:judgment:hso-v3:card-kr_ai_infra_lead",
+    "properties": {
+      "adoption": "no",
+      "payment": "none",
+      "key_reason": "증평 교육기관에서 학사 행정 DB와 교직원 현장 대응을 맡는 전산 운영자라 로컬 AI 코딩 에이전트 CLI를 사용할 환경이 아니다.",
+      "key_objection": "기관 전산망 유지보수 업무와 무관하며 터미널로 GitHub 저장소를 클론해 분석할 대상 자체가 없다.",
+      "opinion_shift": "none"
+    },
+    "updated_at": "2026-12-30T04:36:39.722824+00:00"
+  },
+  "concept::pp:segment:한국-일반-웹-앱-소프트웨어-개발자": {
+    "space": "concept",
+    "node_type": "Segment",
+    "node_id": "pp:segment:한국-일반-웹-앱-소프트웨어-개발자",
+    "properties": {
+      "label": "한국 일반 웹·앱·소프트웨어 개발자",
+      "country": "대한민국",
+      "size_pct": 30.0
+    },
+    "updated_at": "2026-12-30T04:36:39.722834+00:00"
+  },
+  "concept::pp:card:card-kr_app_dev": {
+    "space": "concept",
+    "node_type": "PersonaCard",
+    "node_id": "pp:card:card-kr_app_dev",
+    "properties": {
+      "label": "방태훈 (25·네트워크 시스템 개발자)",
+      "country": "대한민국",
+      "demographics": "25세 · 남자 · 경기-화성시",
+      "narrative": "방태훈 씨는 화성시 소재의 IT 기업에서 네트워크 병목 현상을 해결하는 개발자로 일하며, 인문학 전공자답게 딱딱한 기술 매뉴얼을 초등학생도 이해할 수 있을 만큼 쉽게 풀어쓰는 재주가 있습니다. 화려한 최신 프레임워크를 쫓기보다 어떤 상황에서도 서버가 죽지 않는 무던하고 견고한 시스템을 구축하는 실무 전문가로서 조직의 든든한 지지대가 되고자 합니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.722838+00:00"
+  },
+  "resource::pp:evidence:card-kr_app_dev:0": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-kr_app_dev:0",
+    "properties": {
+      "quote": "윈도우 환경에서 자바 스프링과 오라클 SQL 유지보수에 집중하며 검증된 도구만 안정적으로 쓰는 성향이라 macOS 중심의 다중 AI CLI 진단 도구가 불필요하다.",
+      "persona_idx": 0,
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722844+00:00"
+  },
+  "resource::pp:evidence:card-kr_app_dev:1": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-kr_app_dev:1",
+    "properties": {
+      "quote": "PCB 회로 설계와 임베디드 펌웨어 디버깅을 수행하는 전자제품 연구원이라 로컬에 Claude·Codex·Antigravity 같은 다중 AI 코딩 에이전트 환경이 없다.",
+      "persona_idx": 1,
+      "persona_uuid": "9fd2e16dcf394949885abf782ecca8a5",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722861+00:00"
+  },
+  "resource::pp:evidence:card-kr_app_dev:2": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-kr_app_dev:2",
+    "properties": {
+      "quote": "남동공단 생산 라인 PLC와 C++·파이썬 장비 제어 소프트웨어를 개발하는 현장 중심 임베디드 개발자라 복수 AI 코딩 CLI 하네스를 운영하지 않는다.",
+      "persona_idx": 2,
+      "persona_uuid": "56fc3173219b4485a102999572ae6ba8",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722866+00:00"
+  },
+  "concept::pp:judgment:hso-v3:card-kr_app_dev": {
+    "space": "concept",
+    "node_type": "Judgment",
+    "node_id": "pp:judgment:hso-v3:card-kr_app_dev",
+    "properties": {
+      "adoption": "maybe",
+      "payment": "none",
+      "key_reason": "리눅스 서버 관리와 네트워크 장애 진단에 익숙해 진단 도구 자체의 유용성은 인정하며, 동료들도 온톨로지 용어 장벽만 걷어낸 쉬운 내장 도구를 원한다는 점에서 가능성을 본다.",
+      "key_objection": "리눅스 기반 실무 환경에서는 macOS 앱 번들 분석이 미지원이고 V1-V5·O1-O7 같은 난해한 용어 장벽이 불필요하게 높다.",
+      "opinion_shift": "softened"
+    },
+    "updated_at": "2026-12-30T04:36:39.722872+00:00"
+  },
+  "concept::pp:segment:한국-it-기획-디자인-1인-창업-빌더": {
+    "space": "concept",
+    "node_type": "Segment",
+    "node_id": "pp:segment:한국-it-기획-디자인-1인-창업-빌더",
+    "properties": {
+      "label": "한국 IT 기획·디자인·1인 창업 빌더",
+      "country": "대한민국",
+      "size_pct": 20.0
+    },
+    "updated_at": "2026-12-30T04:36:39.722881+00:00"
+  },
+  "concept::pp:card:card-kr_pm_solo_maker": {
+    "space": "concept",
+    "node_type": "PersonaCard",
+    "node_id": "pp:card:card-kr_pm_solo_maker",
+    "properties": {
+      "label": "오웅기 (40·경영 컨설턴트)",
+      "country": "대한민국",
+      "demographics": "40세 · 남자 · 서울-마포구",
+      "narrative": "오웅기 씨는 중소 제조 공장의 복잡한 도면과 데이터를 훑으며 병목 구간을 수치로 잡아내는 경영 컨설턴트입니다. 화려한 전략 보고서보다 현장 작업자가 바로 적용할 수 있는 실무형 개선안을 짜는 데 몰두하며, 대체 불가능한 숙련공 같은 전문가가 되기를 바랍니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.722885+00:00"
+  },
+  "resource::pp:evidence:card-kr_pm_solo_maker:0": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-kr_pm_solo_maker:0",
+    "properties": {
+      "quote": "중소 제조 공장의 생산 공정 병목을 개선하는 40세 경영 컨설턴트로 화려한 이론보다 현장 즉시 적용을 중시하며 코딩 CLI를 쓰지 않는다.",
+      "persona_idx": 30,
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722890+00:00"
+  },
+  "resource::pp:evidence:card-kr_pm_solo_maker:1": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-kr_pm_solo_maker:1",
+    "properties": {
+      "quote": "부동산 사무실에서 전화 상담과 매물 정리를 수행하는 63세 텔레마케터로 소프트웨어 개발이나 CLI 도구를 사용하지 않는다.",
+      "persona_idx": 31,
+      "persona_uuid": "e502076c0bdc48deaf753cdc4edf20fb",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722895+00:00"
+  },
+  "resource::pp:evidence:card-kr_pm_solo_maker:2": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-kr_pm_solo_maker:2",
+    "properties": {
+      "quote": "보험 센터에서 고객 공감 상담과 약관 풀이를 담당하는 66세 베테랑 텔레마케터로 개발자용 터미널 도구가 전혀 필요 없다.",
+      "persona_idx": 32,
+      "persona_uuid": "94c7e59795234b1098e6e3dce1098673",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722899+00:00"
+  },
+  "concept::pp:judgment:hso-v3:card-kr_pm_solo_maker": {
+    "space": "concept",
+    "node_type": "Judgment",
+    "node_id": "pp:judgment:hso-v3:card-kr_pm_solo_maker",
+    "properties": {
+      "adoption": "no",
+      "payment": "none",
+      "key_reason": "중소 제조 공장의 생산 공정 병목을 개선하는 40세 경영 컨설턴트로 화려한 이론보다 현장 즉시 적용을 중시하며 코딩 CLI를 쓰지 않는다.",
+      "key_objection": "제조 컨설팅 실무에 AI 코딩 하네스 설정 파일이나 MCP·스킬 관리 문제가 존재하지 않아 도입할 이유가 전혀 없다.",
+      "opinion_shift": "none"
+    },
+    "updated_at": "2026-12-30T04:36:39.722905+00:00"
+  },
+  "concept::pp:segment:미국-소프트웨어-데이터-devops-엔지니어": {
+    "space": "concept",
+    "node_type": "Segment",
+    "node_id": "pp:segment:미국-소프트웨어-데이터-devops-엔지니어",
+    "properties": {
+      "label": "미국 소프트웨어·데이터·DevOps 엔지니어",
+      "country": "USA",
+      "size_pct": 20.0
+    },
+    "updated_at": "2026-12-30T04:36:39.722913+00:00"
+  },
+  "concept::pp:card:card-us_swe_architect": {
+    "space": "concept",
+    "node_type": "PersonaCard",
+    "node_id": "pp:card:card-us_swe_architect",
+    "properties": {
+      "label": "Nelson Bastidas (39·software_developer)",
+      "country": "USA",
+      "demographics": "39세 · Male · USA",
+      "narrative": "Nelson Bastidas, a 39‑year‑old full‑stack software developer, melds his rigorously organized workflow and competitive edge to architect scalable cloud‑native applications with Python, TypeScript, React, and Kubernetes, while persistently mentoring junior engineers and championing high‑performance code standards."
+    },
+    "updated_at": "2026-12-30T04:36:39.722917+00:00"
+  },
+  "resource::pp:evidence:card-us_swe_architect:0": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-us_swe_architect:0",
+    "properties": {
+      "quote": "Revit·Navisworks BIM과 AutoCAD로 건축 설계와 프로젝트 관리를 이끄는 31세 건축 엔지니어링 매니저로 AI 코딩 CLI 생태계와 무관하다.",
+      "persona_idx": 40,
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722922+00:00"
+  },
+  "resource::pp:evidence:card-us_swe_architect:1": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-us_swe_architect:1",
+    "properties": {
+      "quote": "SolidWorks·AutoCAD와 Python·MATLAB 스크립팅으로 인터랙티브 설치물과 DIY 전자를 만드는 46세 기계·시스템 엔지니어로 현재는 복수 AI 코딩 런타임을 병행하지 않는다.",
+      "persona_idx": 41,
+      "persona_uuid": "31470cb25f0d4d4b8ba06ccac9c774c5",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722926+00:00"
+  },
+  "resource::pp:evidence:card-us_swe_architect:2": {
+    "space": "resource",
+    "node_type": "Evidence",
+    "node_id": "pp:evidence:card-us_swe_architect:2",
+    "properties": {
+      "quote": "Petrel·Eclipse·CMG 저류층 시뮬레이션과 Python·MATLAB 데이터 분석을 수행하는 44세 석유공학 엔지니어로 사내 전용 엔지니어링 SW가 중심이다.",
+      "persona_idx": 42,
+      "persona_uuid": "99d23cfc4167401da13c336ecb213b83",
+      "field": "pass2_reason"
+    },
+    "updated_at": "2026-12-30T04:36:39.722931+00:00"
+  },
+  "concept::pp:judgment:hso-v3:card-us_swe_architect": {
+    "space": "concept",
+    "node_type": "Judgment",
+    "node_id": "pp:judgment:hso-v3:card-us_swe_architect",
+    "properties": {
+      "adoption": "maybe",
+      "payment": "none",
+      "key_reason": "Python·TypeScript·Kubernetes 기반 클라우드 네이티브 시스템을 설계하고 AI 생산성 도구 창업을 준비하는 39세 풀스택 개발자로 기능 개념은 여전히 유효하지만 현재 CLI·온톨로지 패키징의 팀 확산성은 의문이다.",
+      "key_objection": "V1-V5·C1-C7 같은 학술적 온톨로지 용어와 수동 클론 방식이 실무 팀 온보딩을 가로막으므로 IDE 내장 /doctor 플러그인 형태가 나오기 전에는 본격 도입이나 결제를 보류하게 된다.",
+      "opinion_shift": "softened"
+    },
+    "updated_at": "2026-12-30T04:36:39.722936+00:00"
+  },
+  "concept::pp:decision:hso-v3": {
+    "space": "concept",
+    "node_type": "Decision",
+    "node_id": "pp:decision:hso-v3",
+    "properties": {
+      "study_id": "hso-v3",
+      "created_at": "2026-12-21T03:22:00+00:00",
+      "epistemic_label": "합성 응답 · 검증 전 가설",
+      "decision_question": "HSO v3.0(harness-ontology + Dominic Harness Suite)을 현재의 '5차원 온톨로지 명세 + 수동 Python CLI 스캐너' 형태 그대로 범용 개발자에게 홍보할 것인가, 아니면 온톨로지 용어를 뒤로 숨긴 '에이전트 내장 원클릭 /doctor 플러그인' 및 멀티런타임·인프라 리드 전용 도구로 진입점과 포지셔닝을 재설계할 것인가?",
+      "decision_owner": "Dominic-DK",
+      "changeable_scope": [
+        "진입 형태 (git clone CLI vs 원클릭 /doctor 플러그인·brew/pipx)",
+        "전면 어휘 (V1-V5·C1-C7 온톨로지 전면 노출 vs 증상 요약 후면 스펙)",
+        "타깃 포지셔닝 (일반 개발자 대중 확산 vs macOS 멀티-CLI 헤비유저·플랫폼 리드 니치)"
+      ],
+      "before_decision": "HSO v3.0을 5차원 온톨로지 표준 명세와 로컬 Python CLI 스캐너 형태로 범용 개발자 커뮤니티에 공개 배포한다.",
+      "after_decision_candidate": "현재 형태의 범용 개발자 대중 홍보를 중단하고, (1) 일반 개발자 대상 진입점은 V1-V5/C1-C7 용어를 숨긴 에이전트 내장 원클릭 '/doctor' 플러그인(대안 B)과 단일 명령 설치(brew/pipx)로 재패키징하며, (2) 현재 HSO v3.0 온톨로지·아틀라스는 Claude Code + Codex + Antigravity 복수 CLI를 동시 운용하는 극소수 멀티-CLI 파워유저와 사내 AI 플랫폼팀 전용 백엔드 스펙으로 좁혀 포지셔닝한다.",
+      "decision_changes": [
+        "범용 개발자 자발적 채택(H1) 기각 신호(yes 2.0%, no 92.0%) -> 일반 웹/앱·Windows 개발자를 타깃에서 제외",
+        "온톨로지 전면 배치·수동 CLI(H3) 기각 신호(대안 A 선택 2.0% vs 대안 B 26.0%) -> 첫 화면·명령에서 좌표 용어 제거하고 증상 진단/자동 수리 UX를 앞단에 배치",
+        "Nemotron 일반 직군 풀의 한계 명시 -> 실제 멀티-CLI 헤비유저 10명 대상 실전 인터뷰로 니치 수요 최종 확인"
+      ],
+      "next_real_validations": [
+        "1. [대상: Claude Code + Codex + Cursor/AGY 중 2종 이상을 macOS에서 주 3회 이상 쓰는 실무 개발자 8-10명] 긱뉴스·링크드인 댓글이나 1:1 DM으로 실제 자가 진단 프롬프트를 돌려보게 한 뒤, 끝까지 실행 완료율과 '실제로 몰랐던 문제 발견 여부' 측정 (연결 가설: H1·H2 니치 보완)",
+        "2. [대상: 위 파워유저 중 5명] 같은 엔진을 '온톨로지 아틀라스 CLI(대안 A)' vs '슬래시 명령 /doctor 원클릭 요약(대안 B)' 두 랜딩으로 A/B 제시해 실제 설치 클릭률 비교 (연결 가설: H3)",
+        "3. [대상: 사내 AI 개발 환경·보안 거버넌스 담당 플랫폼 리드 3명] 앱-CLI 바이너리 드리프트와 3런타임 교차 보호 기능이 사내 감사 체크리스트에 편입될 가치가 있는지 15분 인터뷰 (연결 가설: H2)",
+        "4. [대상: Windows/WSL2 기반 백엔드·엔터프라이즈 개발자 5명] 로컬 CLI/IDE AI 플러그인 사용 비중과 macOS 전용 제약이 실제 이탈 원인인지 확인 (연결 가설: H1·FGI 합의 조건)",
+        "5. [계측: GitHub Pages 및 레포] 공개 후 14일간 아틀라스 체류 시간, '프롬프트 복사' 버튼 클릭 수 대비 실제 git clone 및 이슈/PR 전환율 추적 (연결 가설: H1·H3)"
+      ]
+    },
+    "updated_at": "2026-12-30T04:36:39.722983+00:00"
+  },
+  "concept::pp:hypothesis:hso-v3:h1": {
+    "space": "concept",
+    "node_type": "Hypothesis",
+    "node_id": "pp:hypothesis:hso-v3:h1",
+    "properties": {
+      "id": "H1",
+      "statement": "할당 추출된 개발·IT 실무자 패널(N=50) 중 35% 이상이 현재 형태('5차원 온톨로지 + GitHub 클론 후 수동 Python CLI 실행') 그대로 HSO v3.0을 자발적으로 도입(adoption=yes)할 의향을 보인다.",
+      "target_group": "primary",
+      "survey_question_id": "Q1",
+      "idi_probe_id": "P1",
+      "falsify_if": "전체 패널 중 adoption=yes 비율이 35% 미만이면 현재 형태의 범용 개발자 자발적 채택 가설 기각 신호",
+      "metric_rule": {
+        "type": "rate_equals",
+        "field": "adoption",
+        "values": [
+          "yes"
+        ],
+        "falsify_op": "<",
+        "falsify_threshold": 0.35,
+        "subgroup_guard_axis": "quota_segment"
+      },
+      "signal_eval": {
+        "id": "H1",
+        "statement": "할당 추출된 개발·IT 실무자 패널(N=50) 중 35% 이상이 현재 형태('5차원 온톨로지 + GitHub 클론 후 수동 Python CLI 실행') 그대로 HSO v3.0을 자발적으로 도입(adoption=yes)할 의향을 보인다.",
+        "signal": "COUNTER_SIGNAL",
+        "observed_value": 0.02,
+        "threshold": "< 0.35",
+        "n": 50,
+        "falsify_if": "전체 패널 중 adoption=yes 비율이 35% 미만이면 현재 형태의 범용 개발자 자발적 채택 가설 기각 신호",
+        "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+      }
+    },
+    "updated_at": "2026-12-30T04:36:39.723104+00:00"
+  },
+  "concept::pp:hypothesis:hso-v3:h2": {
+    "space": "concept",
+    "node_type": "Hypothesis",
+    "node_id": "pp:hypothesis:hso-v3:h2",
+    "properties": {
+      "id": "H2",
+      "statement": "전체 자발적 채택률이 낮더라도 시니어 시스템·데이터·보안 엔지니어 및 글로벌 소프트웨어 엔지니어 세그먼트에서는 yes 또는 maybe 비율이 50% 이상이며, 비개발·기획 세그먼트 대비 20%p 이상 분기한다.",
+      "target_group": "primary",
+      "survey_question_id": "Q2",
+      "idi_probe_id": "P2",
+      "falsify_if": "전체 yes+maybe 비율이 50% 미만이거나 세그먼트 간 분기가 20%p 미만이면 니치 타깃 가설 기각 신호",
+      "metric_rule": {
+        "type": "rate_equals",
+        "field": "adoption",
+        "values": [
+          "yes",
+          "maybe"
+        ],
+        "falsify_op": "<",
+        "falsify_threshold": 0.5,
+        "subgroup_guard_axis": "quota_segment"
+      },
+      "signal_eval": {
+        "id": "H2",
+        "statement": "전체 자발적 채택률이 낮더라도 시니어 시스템·데이터·보안 엔지니어 및 글로벌 소프트웨어 엔지니어 세그먼트에서는 yes 또는 maybe 비율이 50% 이상이며, 비개발·기획 세그먼트 대비 20%p 이상 분기한다.",
+        "signal": "COUNTER_SIGNAL",
+        "observed_value": 0.08,
+        "threshold": "< 0.5",
+        "n": 50,
+        "falsify_if": "전체 yes+maybe 비율이 50% 미만이거나 세그먼트 간 분기가 20%p 미만이면 니치 타깃 가설 기각 신호",
+        "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+      }
+    },
+    "updated_at": "2026-12-30T04:36:39.723115+00:00"
+  },
+  "concept::pp:hypothesis:hso-v3:h3": {
+    "space": "concept",
+    "node_type": "Hypothesis",
+    "node_id": "pp:hypothesis:hso-v3:h3",
+    "properties": {
+      "id": "H3",
+      "statement": "대안 3종 비교에서 현재 형태인 대안 A(alt_a_ontology_cli: 온톨로지 명세 + 수동 CLI 스캐너) 선택 비율이 25% 이상을 차지한다.",
+      "target_group": "primary",
+      "survey_question_id": "Q3",
+      "idi_probe_id": "P3",
+      "falsify_if": "preferred_solution == alt_a_ontology_cli 비율이 25% 미만이면 온톨로지 전면 배치·수동 CLI 패키징 가설 기각 신호 (원클릭 /doctor 플러그인 또는 무조치 선호)",
+      "metric_rule": {
+        "type": "rate_equals",
+        "field": "preferred_solution",
+        "values": [
+          "alt_a_ontology_cli"
+        ],
+        "falsify_op": "<",
+        "falsify_threshold": 0.25,
+        "subgroup_guard_axis": "quota_segment"
+      },
+      "signal_eval": {
+        "id": "H3",
+        "statement": "대안 3종 비교에서 현재 형태인 대안 A(alt_a_ontology_cli: 온톨로지 명세 + 수동 CLI 스캐너) 선택 비율이 25% 이상을 차지한다.",
+        "signal": "COUNTER_SIGNAL",
+        "observed_value": 0.02,
+        "threshold": "< 0.25",
+        "n": 50,
+        "falsify_if": "preferred_solution == alt_a_ontology_cli 비율이 25% 미만이면 온톨로지 전면 배치·수동 CLI 패키징 가설 기각 신호 (원클릭 /doctor 플러그인 또는 무조치 선호)",
+        "epistemic_label": "합성 응답 신호 · 검증 전 가설"
+      }
+    },
+    "updated_at": "2026-12-30T04:36:39.723124+00:00"
+  },
+  "resource::pp:idi:hso-v3:idi-01": {
+    "space": "resource",
+    "node_type": "InterviewTranscript",
+    "node_id": "pp:idi:hso-v3:idi-01",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_idx": 15,
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "persona_name": "오정아",
+      "quota_segment": "kr_ai_infra_lead",
+      "stakeholder_group": "primary",
+      "one_liner": "온톨로지니 V1-V5니 하는 용어부터가 벌써 머리가 아파요. 이건 저 같은 현장 운영자가 아니라 AI 코딩 툴 여러 개 돌리는 맥북 개발자들 얘기구나 싶어서 바로 창 닫을 것 같아요.",
+      "stance_summary": {
+        "adoption": "no",
+        "conditions": [
+          "본인이 로컬에서 복수 AI 도구를 매일 사용하며 설정 충돌로 실제 업무·퇴근 시간 손실을 겪을 것",
+          "Windows 환경 지원 및 기관 보안 정책을 통과한 내장/원클릭 형태일 것",
+          "온톨로지·V1-V5·C1-C7 같은 전문 용어를 제거하고 쉬운 한국어 진단과 즉시 수정만 제공할 것(대안 B 형태)"
+        ],
+        "dealbreakers": [
+          "다중 로컬 AI CLI/에이전트 자체가 없어 스캔 대상과 문제 통증이 부재함",
+          "교육기관 보안 업데이트·취약점 점검 담당자로서 미검증 GitHub 오픈소스 클론·설치에 대한 강한 보안 거부감",
+          "5차원 온톨로지(V1-V5, C1-C7) 용어 장벽 및 터미널·Python 수동 실행 마찰",
+          "macOS .app 번들 중심 설계와 Windows 기반 행정 운영 환경의 불일치"
+        ],
+        "ungrounded_assumptions": [
+          "프로필에는 '교육기관 학사 행정 시스템 운영자'와 '보안 업데이트 및 취약점 점검'만 명시되어 있으며, 업무용 PC가 Windows 환경이라는 점과 웹 AI 채팅창을 가끔 보조로 쓴다는 구체적 사용 맥락은 국내 교육기관 행정 실무에 근거해 합리적으로 추정한 요소임"
+        ]
+      },
+      "turn_count": 5,
+      "epistemic_label": "합성 응답 · 검증 전 가설"
+    },
+    "updated_at": "2026-12-30T04:36:39.723196+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t1:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t1:0",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "code",
+      "label": "보안 제약으로 인한 컨텍스트 입력 한계",
+      "quote": "보안 때문에 실제 테이블 구조나 학생 데이터는 그대로 못 넣으니까 대충 돌려 말해서 물어봤더니 엉뚱한 답이 계속 나와서"
+    },
+    "updated_at": "2026-12-30T04:36:39.723206+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t1:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t1:1",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "code",
+      "label": "단일 웹 AI의 가벼운 보조 활용",
+      "quote": "급하게 웹에서 AI 채팅창 열어서 쿼리 초안이랑 매뉴얼 문구를 물어봤는데"
+    },
+    "updated_at": "2026-12-30T04:36:39.723212+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t2:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t2:0",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "gap",
+      "label": "다중 로컬 AI 에이전트 사용 경험 없음",
+      "quote": "솔직히 말씀드리면 터미널에서 AI 에이전트를 여러 개 띄워 놓고 쓰는 환경은 전혀 아니에요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723219+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t2:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t2:1",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "caution",
+      "label": "윈도우 기반 보수적 운영 환경",
+      "quote": "저희 기관 업무 PC는 대부분 윈도우 환경이고, 학사 행정 시스템 자체가 안정성이 제일 중요해서 새 도구를 이것저것 깔아 쓸 일이 거의 없거든요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723224+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t2:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t2:2",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "code",
+      "label": "설정 파일 충돌 통증 부재",
+      "quote": "AI 설정 파일이 여러 개 꼬여서 고생해 본 경험은 아예 없어요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723230+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t3:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t3:0",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "caution",
+      "label": "기관 보안·취약점 관리 책임에 따른 설치 거부감",
+      "quote": "제가 시스템 보안 업데이트랑 취약점 점검을 맡고 있는 입장에서, 검증 안 된 오픈소스를 GitHub에서 받아다 업무용 PC에 깔았다가 문제 생기면 감당이 안 되거든요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723235+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t3:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t3:1",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "caution",
+      "label": "터미널·파이썬 설정 학습 비용 대비 낮은 실익",
+      "quote": "굳이 터미널 열고 파이썬 환경 맞추고 사용법 익혀 가면서까지 새 도구를 깔 이유가 없으면 손이 안 가요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723241+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t3:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t3:2",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "opportunity",
+      "label": "현장 즉시 해결형 인터페이스 선호",
+      "quote": "현장에서 바로 클릭해서 해결되는 게 아니면 결국 안 쓰게 되더라고요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723246+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t4:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t4:0",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "code",
+      "label": "현재 방식 유지(대안 C) 선택",
+      "quote": "솔직히 지금 제 상황에서는 대안 C로 그냥 가요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723251+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t4:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t4:1",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "caution",
+      "label": "5차원 온톨로지 용어에 대한 즉각적 피로감",
+      "quote": "일단 온톨로지니 V1-V5니 하는 용어부터가 벌써 머리가 아파요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723258+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t4:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t4:2",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "gap",
+      "label": "OS·스캔 대상 불일치로 인한 대안 A 효용 부재",
+      "quote": "게다가 제가 쓰는 건 윈도우 PC고 로컬에 AI CLI가 깔려 있지도 않은데, 굳이 GitHub 클론해서 파이썬 돌릴 이유가 하나도 없죠."
+    },
+    "updated_at": "2026-12-30T04:36:39.723264+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t4:3": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t4:3",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "opportunity",
+      "label": "향후 공식 도구 도입 시 무용어 내장 진단(대안 B) 조건부 수용",
+      "quote": "따로 뭘 깔지 않고 안에서 버튼이나 명령 한 번 눌러서 어디가 꼬였는지 쉬운 말로 알려준다면 한 번쯤 눌러볼 수는 있겠죠."
+    },
+    "updated_at": "2026-12-30T04:36:39.723269+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t5:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t5:0",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "caution",
+      "label": "온톨로지 표·git clone·macOS 문구에서 10초 내 이탈",
+      "quote": "링크 열자마자 상단에 5차원 온톨로지 표 나오고 V1-V5, C1-C7 설명 쭉 깔려 있고, 밑에 git clone 하고 macOS 앱 번들 기준이라고 적혀 있으면 한 10초 만에 닫을 거예요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723274+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t5:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t5:1",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "gap",
+      "label": "타깃 사용자 불일치 자각",
+      "quote": "이건 저 같은 현장 운영자가 아니라 AI 코딩 툴 여러 개 돌리는 맥북 개발자들 얘기구나 싶어서 바로 창 닫을 것 같아요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723279+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-01:t5:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-01:t5:2",
+    "properties": {
+      "interview_id": "IDI-01",
+      "persona_name": "오정아",
+      "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+      "type": "opportunity",
+      "label": "도입 전환의 두 가지 필수 조건",
+      "quote": "첫째는 저 스스로 로컬에서 AI 도구를 두세 개씩 매일 돌리다가 설정이 꼬여서 퇴근이 늦어지는 고통을 실제로 겪어야 하고, 둘째는 윈도우에서도 별도 클론 없이 클릭 한 번으로 쉬운 한국어 진단 결과만 딱 보여 주는 형태여야 해요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723285+00:00"
+  },
+  "resource::pp:idi:hso-v3:idi-02": {
+    "space": "resource",
+    "node_type": "InterviewTranscript",
+    "node_id": "pp:idi:hso-v3:idi-02",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_idx": 0,
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "persona_name": "이은별",
+      "quota_segment": "kr_app_dev",
+      "stakeholder_group": "primary",
+      "one_liner": "저는 지금 쓰는 도구 하나로 오류 없이 유지보수하는 게 제일 중요해서, 깃허브에서 클론해서 파이썬 돌리고 온톨로지 용어까지 배워야 하면 절대 안 쓸 것 같아요.",
+      "stance_summary": {
+        "adoption": "no",
+        "conditions": [
+          "업무 방식이 바뀌어 복수의 AI 코딩 규칙·설정을 실제로 관리해야 하는 상황이 발생해야 함",
+          "GitHub 클론·Python CLI 없이 기존 Java IDE 공식 마켓플레이스에서 원클릭 설치 및 Windows 네이티브 동작 지원",
+          "온톨로지 용어(V1-V5, C1-C7 등)를 숨기고 쉬운 한국어로 문제 설정만 짚어 주며 사용자 명시 승인 후에만 변경 적용"
+        ],
+        "dealbreakers": [
+          "Windows 데스크톱·IDE 환경 미지원 또는 별도 Python 런타임·GitHub 클론 요구",
+          "온톨로지 좌표 용어와 복잡한 아틀라스 해석에 학습 비용이 드는 구조",
+          "사용자 확인 없이 안정적으로 운영 중인 로컬 설정 파일을 자동 수정하거나 사내 PC 보안·승인 부담을 유발하는 비공식 설치 방식"
+        ],
+        "ungrounded_assumptions": [
+          "프로필에 구체적인 AI 도구 사용 여부나 사내 보안 정책이 명시되어 있지 않아, Java Spring·Oracle SQL·Windows 유지보수 개발자의 일반적 맥락에 기반해 웹 브라우저 ChatGPT 가벼운 참고 및 사내 PC 설치 부담을 추정함",
+          "프로필에 IDE 종류(IntelliJ/Eclipse 등)가 명시되지 않아 일반적 자바 IDE 및 톰캣 로그 맥락으로 일반화함"
+        ]
+      },
+      "turn_count": 5,
+      "epistemic_label": "합성 응답 · 검증 전 가설"
+    },
+    "updated_at": "2026-12-30T04:36:39.723345+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-02:t1:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-02:t1:0",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "이은별",
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "type": "code",
+      "label": "legacy_env_mismatch",
+      "quote": "요즘 최신 스프링 부트 기준으로만 답을 줘서 저희 레거시 환경이랑 아예 안 맞는 설정을 한참 따라 치다가 한 시간 넘게 날렸습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723353+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-02:t1:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-02:t1:1",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "이은별",
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "type": "code",
+      "label": "log_first_debugging",
+      "quote": "결국 AI 창 닫고 제가 직접 톰캣 로그랑 설정 파일 변경 이력을 한 줄씩 훑어서 잡았어요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723359+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-02:t2:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-02:t2:0",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "이은별",
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "type": "gap",
+      "label": "no_multi_agent_setup",
+      "quote": "AI는 막히는 쿼리 문법이나 반복적인 DTO 작성할 때 웹 브라우저로 가볍게 참고하는 정도입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723364+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-02:t2:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-02:t2:1",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "이은별",
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "type": "caution",
+      "label": "stability_over_novelty",
+      "quote": "운영 시스템은 괜히 낯선 도구 들였다가 배포 때 사고 나는 게 제일 무서워서, 결국 제가 확실히 통제할 수 있는 검증된 도구로 안정적으로 끝내는 쪽을 택하게 되더라고요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723369+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-02:t3:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-02:t3:0",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "이은별",
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "type": "caution",
+      "label": "work_pc_install_friction",
+      "quote": "회사 PC에는 검증되지 않은 오픈소스나 파이썬 런타임을 마음대로 깔기도 눈치 보이고, 괜히 진단 도구 돌렸다가 멀쩡히 돌아가던 패치 환경이나 설정 파일이 건드려지면 뒷수습은 다 제 몫이잖아요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723376+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-02:t3:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-02:t3:1",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "이은별",
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "type": "caution",
+      "label": "cli_setup_burden",
+      "quote": "깃허브에서 저장소를 클론해서 터미널 명령어로 환경 맞추고 실행하는 것 자체가 꽤 번거롭게 느껴져요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723381+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-02:t4:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-02:t4:0",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "이은별",
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "type": "code",
+      "label": "prefer_status_quo_now",
+      "quote": "지금 제 업무 환경에서는 대안 C를 그대로 유지할 가능성이 제일 높아요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723386+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-02:t4:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-02:t4:1",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "이은별",
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "type": "caution",
+      "label": "reject_alt_a_jargon_and_os",
+      "quote": "V1이니 C1이니 하는 좌표 용어부터가 업무와 동떨어진 논문 같아서 손이 안 가고, macOS 앱 기준이라는 점도 저한테는 쓸모가 없고요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723392+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-02:t4:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-02:t4:2",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "이은별",
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "type": "opportunity",
+      "label": "conditional_interest_alt_b",
+      "quote": "그나마 대안 B는 나중에 회사에서 IDE 내장 AI 플러그인을 본격적으로 쓰게 됐을 때 설정이 꼬이면 한 번쯤 눌러 볼 만할 것 같아요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723397+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-02:t5:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-02:t5:0",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "이은별",
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "type": "caution",
+      "label": "dealbreaker_os_overwrite_jargon",
+      "quote": "첫째는 윈도우를 제대로 지원하지 않거나 파이썬 환경 설정을 따로 요구하는 거, 둘째는 제 확인 없이 기존 설정 파일을 자동으로 덮어써 버리는 거, 셋째는 전문 용어와 리포트 화면이 너무 복잡해서 문제 원인보다 도구 해석하는 데 시간이 더 드는 겁니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723402+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-02:t5:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-02:t5:1",
+    "properties": {
+      "interview_id": "IDI-02",
+      "persona_name": "이은별",
+      "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+      "type": "opportunity",
+      "label": "threshold_ide_marketplace_korean",
+      "quote": "지금 쓰는 자바 IDE 마켓플레이스에서 공식 플러그인처럼 클릭 한 번에 깔리고, 윈도우에서 아무 충돌 없이 돌아가면서, 문제가 있는 설정 파일 한두 줄만 쉬운 한국어로 짚어 주고 제가 직접 승인했을 때만 바뀌어야 해요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723407+00:00"
+  },
+  "resource::pp:idi:hso-v3:idi-03": {
+    "space": "resource",
+    "node_type": "InterviewTranscript",
+    "node_id": "pp:idi:hso-v3:idi-03",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_idx": 30,
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "persona_name": "오웅기",
+      "quota_segment": "kr_pm_solo_maker",
+      "stakeholder_group": "secondary",
+      "one_liner": "현장 작업자가 바로 못 써먹는 화려한 전략 보고서처럼, 용어만 거창하고 터미널까지 열어야 하는 도구는 저는 절대 안 쓸 겁니다.",
+      "stance_summary": {
+        "adoption": "no",
+        "conditions": [
+          "별도 설치나 터미널·git clone 없이 현재 사용 중인 AI 앱(Windows 환경 포함) 내부에 기본 기능 또는 원클릭 플러그인 형태로 내장될 것",
+          "5차원 온톨로지(V1-V5, C1-C7 등) 같은 이론 용어를 완전히 숨기고, '지침 충돌 건수·낭비 비율'처럼 현장에서 바로 이해되는 평이한 한국어 수치로 한 줄 요약할 것",
+          "고객사 도면·생산 데이터 등 업무 폴더에 접근하지 않음이 명확히 보장될 것"
+        ],
+        "dealbreakers": [
+          "GitHub 저장소 직접 클론 및 터미널 Python CLI 실행 요구",
+          "V1-V5, C1-C7 등 비개발자가 학습해야 하는 온톨로지 전문 용어 노출",
+          "고객사 기밀 자료가 담긴 업무 PC에서 로컬 파일·로그를 스캔하는 외부 미검증 도구에 대한 보안 부담",
+          "복수 코딩 CLI가 없는 단일 AI 앱 사용자에게 과잉 설계된 구조 및 macOS 중심 지원"
+        ],
+        "ungrounded_assumptions": [
+          "프로필에는 중소 제조 공장 데이터 분석과 공정 최적화 모델링 역량만 명시되어 있으며, 실제 사용하는 구체적 AI 도구(ChatGPT/Claude 웹·데스크톱)와 엑셀·간단한 파이썬 스크립트 병행 여부는 직무 특성에서 추정한 내용임",
+          "업무용 노트북이 Windows 환경이고 고객사 도면·ERP 자료가 로컬에 저장되어 있다는 설정은 중소 제조 컨설팅 실무 맥락을 반영한 추정이며 프로필 원문에 OS나 NDA 조건이 직접 명시되어 있지는 않음"
+        ]
+      },
+      "turn_count": 5,
+      "epistemic_label": "합성 응답 · 검증 전 가설"
+    },
+    "updated_at": "2026-12-30T04:36:39.723471+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t1:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t1:0",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "code",
+      "label": "단일_AI앱_웹데스크톱_지침불일치",
+      "quote": "분명히 프로젝트 지침에 '원본 CSV에 없는 추정 수치는 절대 넣지 말고, 단위는 초 단위로 통일하라'고 적어뒀는데, 데스크톱 앱에서 새 대화를 여니까 그 지침이 안 먹혔는지 지 멋대로 분 단위로 환산하고 빠진 구간을 평균값으로 채워놨더라고요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723479+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t1:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t1:1",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "caution",
+      "label": "현장_수치오류_신뢰리스크",
+      "quote": "제조 현장은 숫자 하나 틀리면 컨설턴트 신뢰가 바로 바닥으로 떨어지거든요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723485+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t2:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t2:0",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "gap",
+      "label": "비개발자_다중CLI_미사용",
+      "quote": "저는 전문 개발자가 아니라 경영 컨설턴트라서, 터미널에서 에이전트를 여러 개 돌리고 그런 환경은 애초에 안 씁니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723490+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t2:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t2:1",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "code",
+      "label": "단일툴_내_규칙적용_불투명성",
+      "quote": "내가 쓰는 딱 그 한두 개 툴 안에서조차 내가 정해둔 제약 조건이 지금 적용되고 있는지 안 되고 있는지 눈에 안 보인다는 점입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723496+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t3:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t3:0",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "code",
+      "label": "수동_엑셀검산_및_복붙우회",
+      "quote": "자주 쓰는 지시문은 메모장 텍스트 파일 하나에 모아두고 매번 복사해서 붙여넣는 식으로 바꿨습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723501+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t3:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t3:1",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "caution",
+      "label": "고객사_기밀데이터_로컬스캔_우려",
+      "quote": "제 PC에는 고객사 공장 도면이나 생산량, 단가 같은 민감한 자료가 들어 있는데 출처가 불분명하거나 사내 검증이 안 된 스캐너가 로컬 폴더를 뒤진다는 것 자체가 부담스럽습니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723507+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t3:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t3:2",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "caution",
+      "label": "학습비용_대비_ROI_부재",
+      "quote": "도구 세팅하고 배우는 데 드는 시간이 절약되는 시간보다 크면 그건 도입 실패입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723513+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t3:3": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t3:3",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "gap",
+      "label": "윈도우_업무환경_제약",
+      "quote": "제 업무 노트북은 공장 ERP나 캐드 파일 호환 때문에 윈도우를 쓰는데, 개발자용 맥 환경 기준으로 만든 도구는 아예 검토 대상도 안 됩니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723518+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t4:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t4:0",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "code",
+      "label": "현상유지_대안C_현실적선택",
+      "quote": "솔직하게 말씀드리면 지금 제 업무 패턴에서는 대안 C가 제일 현실적입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723523+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t4:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t4:1",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "opportunity",
+      "label": "대안B_쉬운언어_원클릭점검_제한적수용",
+      "quote": "지금 쓰는 화면 안에서 버튼이나 짧은 명령 한 번으로 '이 지침이 빠져 있다', '설정이 겹친다' 정도만 쉬운 한국어로 알려준다면 검산 시간을 좀 줄일 수도 있으니까요."
+    },
+    "updated_at": "2026-12-30T04:36:39.723528+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t4:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t4:2",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "caution",
+      "label": "대안A_온톨로지용어_및_CLI장벽_강한거부",
+      "quote": "현장 작업자가 바로 못 써먹는 화려한 전략 보고서처럼, 용어만 거창하고 터미널까지 열어야 하는 도구는 저는 절대 안 쓸 겁니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723533+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t4:3": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t4:3",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "gap",
+      "label": "과잉개념화_현장괴리감",
+      "quote": "V1-V5니 C1-C7이니 5차원 온톨로지니 하는 말이 들리는 순간부터 '이건 현장 문제 푸는 도구가 아니라 만든 사람들끼리 쓰는 이론 체계구나' 하는 생각이 먼저 듭니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723538+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t5:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t5:0",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "caution",
+      "label": "3대_절대거부선_CLI_용어_보안",
+      "quote": "첫째, 터미널을 열어서 깃 클론하고 명령어를 쳐야 하는 구조. 둘째, 온톨로지 좌표 같은 어려운 전문 용어를 사용자가 공부해야 이해할 수 있는 화면. 셋째, 고객사 작업 폴더나 사내 문서 경로까지 건드리는지 투명하지 않은 로컬 스캔 방식입니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723544+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-03:t5:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-03:t5:1",
+    "properties": {
+      "interview_id": "IDI-03",
+      "persona_name": "오웅기",
+      "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+      "type": "opportunity",
+      "label": "수치요약_무설치_내장대시보드_최소조건",
+      "quote": "별도 설치 없이 제가 이미 쓰는 윈도우용 AI 앱 안에 기본 기능으로 붙어 있고, '지금 지침 충돌 1건, 불필요한 반복 입력으로 비용 15% 낭비'처럼 수치로 딱 한 줄 요약해 주고 클릭 한 번으로 정리되는 수준이어야 합니다."
+    },
+    "updated_at": "2026-12-30T04:36:39.723551+00:00"
+  },
+  "resource::pp:idi:hso-v3:idi-04": {
+    "space": "resource",
+    "node_type": "InterviewTranscript",
+    "node_id": "pp:idi:hso-v3:idi-04",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_idx": 40,
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "persona_name": "George Burton",
+      "quota_segment": "us_swe_architect",
+      "stakeholder_group": "global",
+      "one_liner": "I don't even know what half of those coordinates mean, and I'm not about to clone a GitHub repo and run Python scripts just to audit tools I don't even have installed.",
+      "stance_summary": {
+        "adoption": "no",
+        "conditions": [
+          "대안 A(HSO v3.0 CLI·5차원 온톨로지)는 현재 직무 및 향후 계획 모두에서 도입 불가",
+          "대안 B 형태로 기존 업무 도구(웹 AI 앱 또는 향후 AR/설계 툴체인) 내부에 무설정·평이한 영어·IT 승인 완료된 원클릭 점검 기능으로 통합될 경우에만 제한적 시도 가능",
+          "향후 부티크 펌에서 전담 소프트웨어 엔지니어를 고용해 복수 코딩 CLI를 운용할 경우 해당 실무자가 대안 B 수준의 도구를 평가할 여지는 있음"
+        ],
+        "dealbreakers": [
+          "git clone 및 Python CLI 터미널 실행 요구",
+          "V1-V5, C1-C7 등 학술적·추상적 5차원 온톨로지 용어 학습 요구",
+          "Windows 기반 AEC(Revit/Navisworks) 워크스테이션 환경 미지원 및 macOS 앱 번들 중심 설계",
+          "사내 IT 승인·규제 준수 검증 없는 로컬 스캐너 스크립트를 고객 도면·예산 PC에서 실행하는 보안 위험",
+          "복수 코딩 CLI나 로컬 규칙 파일 자체를 쓰지 않아 해결해야 할 선행 문제가 부재함"
+        ],
+        "ungrounded_assumptions": [
+          "프로필상 occupation이 architectural_or_engineering_manager(건축·BIM·LEED 중심)이므로, 표본 할당 라벨(us_swe_architect)과 달리 소프트웨어 엔지니어 경력을 창작하지 않았음",
+          "프로필에 AI 도구 사용 여부가 명시되어 있지 않아, 클라이언트 프레젠테이션·LEED 문서 요약에 브라우저 기반 ChatGPT/Claude를 가볍게 쓰는 수준과 Windows 기반 Revit 워크스테이션 및 사내 IT 통제 환경은 건축 엔지니어링 직무 맥락에서 보수적으로 추정함"
+        ]
+      },
+      "turn_count": 5,
+      "epistemic_label": "합성 응답 · 검증 전 가설"
+    },
+    "updated_at": "2026-12-30T04:36:39.723601+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t1:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t1:0",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "gap",
+      "label": "표본 직군 불일치(소프트웨어 아닌 건축 엔지니어)",
+      "quote": "I'm an architectural engineer and design manager, not a software developer, so most of my day is spent in Revit, Navisworks, and AutoCAD rather than code editors."
+    },
+    "updated_at": "2026-12-30T04:36:39.723612+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t1:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t1:1",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "code",
+      "label": "웹 AI 세션 간 맥락·제약 유실",
+      "quote": "when I opened a new thread the next morning to refine the same section, it completely dropped the formatting rules and project constraints I had been feeding it the night before."
+    },
+    "updated_at": "2026-12-30T04:36:39.723617+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t1:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t1:2",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "code",
+      "label": "실제 환경 마찰은 BIM 애드인·템플릿 충돌",
+      "quote": "a Revit add-in update conflicted with our firm's Navisworks export template and threw broken layer mappings."
+    },
+    "updated_at": "2026-12-30T04:36:39.723623+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t2:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t2:0",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "caution",
+      "label": "Windows 기반 AEC 워크스테이션 및 사내 IT 통제",
+      "quote": "At the office I'm on a Windows workstation because Revit and Navisworks basically live on Windows, and we have pretty tight IT controls around project data."
+    },
+    "updated_at": "2026-12-30T04:36:39.723629+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t2:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t2:1",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "gap",
+      "label": "브라우저 단일 AI 사용·터미널 CLI 및 로컬 규칙 파일 부재",
+      "quote": "I don't run terminal coding agents or maintain local markdown rule files across different IDEs—honestly, I wouldn't even have a reason to."
+    },
+    "updated_at": "2026-12-30T04:36:39.723634+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t2:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t2:2",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "code",
+      "label": "핵심 마찰은 BIM 버전·표준 정합성",
+      "quote": "My real software headaches are BIM model coordination, AutoCAD standards, and making sure consultants are on the same software version."
+    },
+    "updated_at": "2026-12-30T04:36:39.723639+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t3:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t3:0",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "code",
+      "label": "수동 체크리스트·직접 검증으로 우회",
+      "quote": "I rolled back the Revit add-in, pasted my own master checklist back into the chat prompt, and manually verified every compliance number against the spec book."
+    },
+    "updated_at": "2026-12-30T04:36:39.723644+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t3:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t3:1",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "caution",
+      "label": "사내 보안·규제 준수로 미검증 오픈소스 설치 불가",
+      "quote": "I cannot just download unvetted open-source scripts onto a work workstation that holds confidential client drawings and budgets."
+    },
+    "updated_at": "2026-12-30T04:36:39.723650+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t3:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t3:2",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "caution",
+      "label": "터미널 조작 및 새 멘탈 모델 학습에 대한 즉각적 거부",
+      "quote": "If a tool asks me to open a command line, install dependencies, or learn a new mental model just to manage my other tools, that's an instant no."
+    },
+    "updated_at": "2026-12-30T04:36:39.723655+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t4:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t4:0",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "caution",
+      "label": "대안 A 전면 거부(용어 불명·CLI 장벽·대상 부재)",
+      "quote": "I don't even know what half of those coordinates mean, and I'm not about to clone a GitHub repo and run Python scripts just to audit tools I don't even have installed."
+    },
+    "updated_at": "2026-12-30T04:36:39.723660+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t4:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t4:1",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "caution",
+      "label": "5차원 온톨로지 용어의 학술적 이질감",
+      "quote": "Calling it a 5-dimensional ontology with V1 through V5 and C1 through C7 sounds like an academic research paper, not something a working project manager wants to look at between client meetings."
+    },
+    "updated_at": "2026-12-30T04:36:39.723666+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t4:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t4:2",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "opportunity",
+      "label": "대안 B는 기존 업무 도구 내 평이한 원클릭 점검 형태일 때만 수용 가능",
+      "quote": "if my actual AI app or Revit had a built-in one-click health check that plain-English told me 'hey, your template rule is conflicting here, click to fix,' I'd actually try that."
+    },
+    "updated_at": "2026-12-30T04:36:39.723672+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t4:3": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t4:3",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "code",
+      "label": "현 시점 실제 선택은 대안 C(기존 방식 유지)",
+      "quote": "I would stick with Alternative C without hesitation, and I would definitely never touch Alternative A."
+    },
+    "updated_at": "2026-12-30T04:36:39.723677+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t5:0": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t5:0",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "caution",
+      "label": "미래 부티크 펌 설립 시에도 본인 직접 사용 의향 없음",
+      "quote": "even if I launch my own boutique firm merging architecture with augmented reality and immersive installations, I still wouldn't personally run a terminal-based ontology scanner."
+    },
+    "updated_at": "2026-12-30T04:36:39.723683+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t5:1": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t5:1",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "caution",
+      "label": "4대 절대 거부선(CLI·추상 용어·Windows 미지원·보안 미승인)",
+      "quote": "the dealbreakers are pretty clear: requiring git clone and Python CLI commands, forcing users to learn abstract ontology labels, not supporting Windows workflows, and asking me to run unapproved local scanners near client project files."
+    },
+    "updated_at": "2026-12-30T04:36:39.723688+00:00"
+  },
+  "concept::pp:qcode:hso-v3:idi-04:t5:2": {
+    "space": "concept",
+    "node_type": "QualitativeCode",
+    "node_id": "pp:qcode:hso-v3:idi-04:t5:2",
+    "properties": {
+      "interview_id": "IDI-04",
+      "persona_name": "George Burton",
+      "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+      "type": "opportunity",
+      "label": "도입 최소 조건은 무설정·평이한 언어·실무 주력 도구 내 통합",
+      "quote": "Unless it's zero-setup, plain language, and directly integrated into the tools my team actually bills hours in, it's a hard pass."
+    },
+    "updated_at": "2026-12-30T04:36:39.723693+00:00"
+  },
+  "resource::pp:fgi:hso-v3:fgi-01": {
+    "space": "resource",
+    "node_type": "FocusGroupSession",
+    "node_id": "pp:fgi:hso-v3:fgi-01",
+    "properties": {
+      "session_id": "FGI-01",
+      "panel_size": 6,
+      "round_count": 3,
+      "pre_stances": [
+        {
+          "seat": "P1",
+          "persona_idx": 15,
+          "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+          "initial_stance": "no",
+          "initial_concern": "교육기관 학사 행정 업무망에서는 검증되지 않은 GitHub 저장소를 내려받아 파이썬 명령을 돌리는 것 자체가 보안 규정상 어렵고, 일상적으로 단일 웹 도구만 쓰다 보니 복잡한 온톨로지 진단 도구를 배울 여력이나 필요성을 못 느낍니다."
+        },
+        {
+          "seat": "P2",
+          "persona_idx": 0,
+          "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+          "initial_stance": "no",
+          "initial_concern": "윈도우 환경에서 자바 스프링과 오라클 위주로 안정적인 유지보수를 하고 있어서, 생소한 5차원 좌표 용어를 외워가며 터미널 스캐너를 따로 설치해 쓸 이유가 떠오르지 않습니다."
+        },
+        {
+          "seat": "P3",
+          "persona_idx": 30,
+          "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+          "initial_stance": "no",
+          "initial_concern": "제조 현장 컨설팅에서도 화려한 프레임워크 이름만 붙은 관리 도구는 도입 공수만 늘리고 금방 버려지는 경우가 많아서, 이것 역시 실무 병목 해결보다는 도구를 위한 메타 장난감일 가능성이 크다고 봅니다."
+        },
+        {
+          "seat": "P4",
+          "persona_idx": 40,
+          "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+          "initial_stance": "maybe",
+          "initial_concern": "I appreciate structured audits when coordinating cross-functional specs across desktop and terminal tools, but adding another taxonomy layer could amplify prep anxiety unless it surfaces clear mismatches immediately."
+        },
+        {
+          "seat": "P5",
+          "persona_idx": 16,
+          "persona_uuid": "07edb3aa0b954ddeb34dadc7cd4bb02e",
+          "initial_stance": "yes",
+          "initial_concern": "여러 AI 실행 환경이 섞이기 시작하면 결국 레거시 시절 형상 관리가 무너지던 것과 같은 장애가 반복되므로, 외부 의존성 없이 로컬 상태를 객관적으로 점검하고 백업·롤백까지 챙겨주는 진단 체계는 시니어 설계자 관점에서 꼭 필요합니다."
+        },
+        {
+          "seat": "P6",
+          "persona_idx": 1,
+          "persona_uuid": "9fd2e16dcf394949885abf782ecca8a5",
+          "initial_stance": "maybe",
+          "initial_concern": "임베디드 디버깅처럼 숨은 설정 충돌을 수치로 찍어볼 수 있다면 흥미롭지만, 실제로 펌웨어 개발 환경에서 얼마나 정확한 원인을 짚어내는지, 또 과한 용어 학습을 강요하지 않는지 따져봐야 합니다."
+        }
+      ],
+      "post_stances": [
+        {
+          "seat": "P1",
+          "persona_idx": 15,
+          "persona_uuid": "a0614bbf34224a3690b2ffef916d7fdd",
+          "final_stance": "no",
+          "shift": "none",
+          "shift_driver": "none",
+          "shift_reason": "멀티 코딩 CLI를 쓰는 전문가들의 고충은 이해했지만, 윈도우 단일 웹 환경과 교육기관 보안 규정 아래에서는 HSO v3.0을 설치할 이유도 조건도 전혀 변하지 않았습니다."
+        },
+        {
+          "seat": "P2",
+          "persona_idx": 0,
+          "persona_uuid": "187a3040351f4d7c9a3cb778d85bc51a",
+          "final_stance": "no",
+          "shift": "hardened",
+          "shift_driver": "genuine_new_info",
+          "shift_reason": "토론 중 macOS 앱 번들 중심 지원과 5차원 온톨로지·CLI 클론 방식의 한계를 구체적으로 확인하면서, 현재 형태의 HSO v3.0은 윈도우 스프링 개발자인 저와 맞지 않는다는 판단이 더 굳어졌습니다. 나중에 IDE 내장 /doctor 플러그인(대안 B)이 윈도우를 지원할 때만 고려하겠습니다."
+        },
+        {
+          "seat": "P3",
+          "persona_idx": 30,
+          "persona_uuid": "cd7506b4767a464dbab4b14baa7df513",
+          "final_stance": "maybe",
+          "shift": "softened",
+          "shift_driver": "genuine_new_info",
+          "shift_reason": "처음엔 순수한 메타 장난감으로 치부했으나, P5·P6의 크로스 런타임 공유 스킬 오판 삭제 방지와 3초 로컬 스캔 사례를 듣고 멀티 에이전트 조직에서는 실제 병목 진단 가치가 있다고 보게 되었습니다. 다만 온톨로지 용어를 걷어낸 요약 UI나 대안 B 형태가 전제되어야 도입을 검토할 수 있습니다."
+        },
+        {
+          "seat": "P4",
+          "persona_idx": 40,
+          "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+          "final_stance": "maybe",
+          "shift": "none",
+          "shift_driver": "none",
+          "shift_reason": "My position remained balanced throughout: the zero-dependency, offline cross-runtime audit solves a real multi-tool coordination gap for leads, but exposing raw ontology codes and requiring a manual CLI clone keeps it out of everyday workflows unless paired with a simple IDE /doctor layer."
+        },
+        {
+          "seat": "P5",
+          "persona_idx": 16,
+          "persona_uuid": "07edb3aa0b954ddeb34dadc7cd4bb02e",
+          "final_stance": "maybe",
+          "shift": "softened",
+          "shift_driver": "genuine_new_info",
+          "shift_reason": "초기에는 시니어 아키텍트 시각에서 즉시 도입 찬성이었으나, P1·P2가 느끼는 git clone과 용어 장벽, 윈도우 환경 배제 문제를 직접 듣고 나니 팀 표준으로 확산하기엔 현재 패키징의 한계가 분명하다고 판단해 조건부 찬성으로 낮췄습니다."
+        },
+        {
+          "seat": "P6",
+          "persona_idx": 1,
+          "persona_uuid": "9fd2e16dcf394949885abf782ecca8a5",
+          "final_stance": "yes",
+          "shift": "softened",
+          "shift_driver": "genuine_new_info",
+          "shift_reason": "외부 패키지나 LLM API 호출 없이 표준 파이썬으로 2-3초 만에 3개 런타임 합집합 실사용을 분석하고 SHA-256 백업·롤백까지 지원한다는 구체 사실을 확인한 뒤, 개인 맥북 멀티 CLI 디버깅 계측기로는 바로 써볼 가치가 충분하다고 결론 내렸습니다."
+        }
+      ],
+      "emergent_fault_lines": [
+        "단일 웹·IDE 및 윈도우 실무자(P1·P2) vs 멀티 런타임·macOS 헤비 유저 및 시니어 아키텍트(P5·P6) 사이의 '진단 대상 자체의 실재 여부' 단층",
+        "크로스 런타임 정밀 계측과 비파괴 감사 가치(P5·P6) vs 5차원 온톨로지 용어(V1-V5, C1-C7)·git clone 마찰로 인한 인지 부하 및 ROI 의문(P2·P3·P4) 사이의 '엔진 가치 대 패키징 장벽' 갈등",
+        "내장 /doctor 플러그인(대안 B)의 단일 도구 시야 한계(P6 지적) vs 독립 CLI 스캐너(대안 A)의 일상 진입 장벽(P2·P3·P4 지적) 사이의 아키텍처 트레이드오프"
+      ],
+      "consensus_conditions": [
+        "외부 LLM API로 로컬 설정·사내 코드를 전송하지 않는 오프라인 무의존 실행과 SHA-256 백업·롤백 같은 비파괴 안전장치 유지",
+        "일상 사용자 첫 화면에서 V1-V5·C1-C7 같은 온톨로지 좌표 용어를 숨기고 '낭비 토큰·충돌 설정 N건' 같은 직관적 진단 요약과 /doctor형 원클릭 실행(대안 B)을 앞단에 배치",
+        "macOS .app 번들 전용 한계를 넘어 Windows 및 Linux 개발 환경까지 지원하는 크로스 OS 확장",
+        "GitHub 수동 클론 대신 단일 패키지 설치(brew/pipx/IDE 플러그인)로 설치 마찰 제거"
+      ],
+      "epistemic_label": "합성 응답 · 검증 전 가설"
+    },
+    "updated_at": "2026-12-30T04:36:39.723805+00:00"
+  },
+  "resource::pp:factcheck:hso-v3:0": {
+    "space": "resource",
+    "node_type": "FactCheck",
+    "node_id": "pp:factcheck:hso-v3:0",
+    "properties": {
+      "claim": "Claude Code 200k 컨텍스트 서브에이전트는 약 8,000자 스킬 설명 예산을 넘으면 설명이 잘린다.",
+      "status": "확인됨",
+      "source": "harnist README 및 로컬 Claude Code lens/세션 실측 (Skill listing over budget)"
+    },
+    "updated_at": "2026-12-30T04:36:39.723842+00:00"
+  },
+  "resource::pp:factcheck:hso-v3:1": {
+    "space": "resource",
+    "node_type": "FactCheck",
+    "node_id": "pp:factcheck:hso-v3:1",
+    "properties": {
+      "claim": "macOS에서 Claude.app과 ChatGPT.app(com.openai.codex)은 호스트 터미널 CLI와 버전이 다른 별도 내부 바이너리/VM을 번들링한다.",
+      "status": "확인됨",
+      "source": "로컬 /Applications/Claude.app, /Applications/ChatGPT.app Info.plist 및 codex-package.json 실측"
+    },
+    "updated_at": "2026-12-30T04:36:39.723849+00:00"
+  },
+  "resource::pp:factcheck:hso-v3:2": {
+    "space": "resource",
+    "node_type": "FactCheck",
+    "node_id": "pp:factcheck:hso-v3:2",
+    "properties": {
+      "claim": "HSO v3.0 현재 버전은 Windows/Linux 데스크톱 앱 번들 드리프트 해부를 지원하지 않는다.",
+      "status": "확인됨",
+      "source": "harness_xray.py probe_app_vs_cli_dissection() 코드 기준 (/Applications/*.app plistlib 전용)"
+    },
+    "updated_at": "2026-12-30T04:36:39.723854+00:00"
+  },
+  "resource::pp:factcheck:hso-v3:3": {
+    "space": "resource",
+    "node_type": "FactCheck",
+    "node_id": "pp:factcheck:hso-v3:3",
+    "properties": {
+      "claim": "일반 한국/미국 소프트웨어 실무자의 상당수는 여전히 Windows 단일 IDE 환경이거나 웹 ChatGPT 중심이어서 복수 로컬 AI 코딩 CLI를 동시에 운용하지 않는다.",
+      "status": "부분 확인",
+      "source": "Nemotron-Personas 직군 분포상 일반 기업/공공/제조 IT 비중이 높으며, 실제 2026년 멀티-CLI 도입률은 외부 개발자 설문(Stack Overflow / JetBrains 등)으로 추가 확인 필요"
+    },
+    "updated_at": "2026-12-30T04:36:39.723859+00:00"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "audited_at": "2026-12-30T04:36:39.699082+00:00",
+  "epistemic_banner": "합성 응답 · 검증 전 가설 (Agreement is not fidelity)",
+  "overall_gate": "PASS",
+  "counts": {
+    "sampled_personas": 50,
+    "survey_n": 50,
+    "idi_count": 4,
+    "fgi_count": 1
+  },
+  "gates": {
+    "G1_uuid_integrity": {
+      "pass": true,
+      "checked_refs": 146,
+      "survey_missing_count": 0,
+      "survey_duplicate_count": 0,
+      "error_count": 0,
+      "errors": []
+    },
+    "G2_quote_grounding": {
+      "pass": true,
+      "quote_checks": 56,
+      "error_count": 0,
+      "errors": [],
+      "ungrounded_assumptions_logged": [
+        "IDI-01: 프로필에는 '교육기관 학사 행정 시스템 운영자'와 '보안 업데이트 및 취약점 점검'만 명시되어 있으며, 업무용 PC가 Windows 환경이라는 점과 웹 AI 채팅창을 가끔 보조로 쓴다는 구체적 사용 맥락은 국내 교육기관 행정 실무에 근거해 합리적으로 추정한 요소임",
+        "IDI-02: 프로필에 구체적인 AI 도구 사용 여부나 사내 보안 정책이 명시되어 있지 않아, Java Spring·Oracle SQL·Windows 유지보수 개발자의 일반적 맥락에 기반해 웹 브라우저 ChatGPT 가벼운 참고 및 사내 PC 설치 부담을 추정함",
+        "IDI-02: 프로필에 IDE 종류(IntelliJ/Eclipse 등)가 명시되지 않아 일반적 자바 IDE 및 톰캣 로그 맥락으로 일반화함",
+        "IDI-03: 프로필에는 중소 제조 공장 데이터 분석과 공정 최적화 모델링 역량만 명시되어 있으며, 실제 사용하는 구체적 AI 도구(ChatGPT/Claude 웹·데스크톱)와 엑셀·간단한 파이썬 스크립트 병행 여부는 직무 특성에서 추정한 내용임",
+        "IDI-03: 업무용 노트북이 Windows 환경이고 고객사 도면·ERP 자료가 로컬에 저장되어 있다는 설정은 중소 제조 컨설팅 실무 맥락을 반영한 추정이며 프로필 원문에 OS나 NDA 조건이 직접 명시되어 있지는 않음",
+        "IDI-04: 프로필상 occupation이 architectural_or_engineering_manager(건축·BIM·LEED 중심)이므로, 표본 할당 라벨(us_swe_architect)과 달리 소프트웨어 엔지니어 경력을 창작하지 않았음",
+        "IDI-04: 프로필에 AI 도구 사용 여부가 명시되어 있지 않아, 클라이언트 프레젠테이션·LEED 문서 요약에 브라우저 기반 ChatGPT/Claude를 가볍게 쓰는 수준과 Windows 기반 Revit 워크스테이션 및 사내 IT 통제 환경은 건축 엔지니어링 직무 맥락에서 보수적으로 추정함"
+      ]
+    },
+    "G3_subgroup_distribution": {
+      "pass": true,
+      "divergence_alert_count": 2,
+      "alerts": [
+        {
+          "axis": "sex",
+          "metric": "yes_maybe_rate",
+          "high_group": "Female (33.3%, n=3)",
+          "low_group": "여자 (0.0%, n=18)",
+          "gap_pct_pt": 33.3,
+          "message": "[분포 분기 경보] sex 축에서 Female vs 여자 격차가 33.3%p — 전체 평균만 보면 왜곡됩니다."
+        },
+        {
+          "axis": "quota_segment",
+          "metric": "yes_maybe_rate",
+          "high_group": "us_swe_architect (20.0%, n=10)",
+          "low_group": "kr_ai_infra_lead (0.0%, n=15)",
+          "gap_pct_pt": 20.0,
+          "message": "[분포 분기 경보] quota_segment 축에서 us_swe_architect vs kr_ai_infra_lead 격차가 20.0%p — 전체 평균만 보면 왜곡됩니다."
+        }
+      ]
+    },
+    "G4_model_convergence": {
+      "pass": true,
+      "warning": false,
+      "idi_mean_jaccard": 0.0622,
+      "idi_repeated_3grams": [
+        {
+          "phrase": "규칙 파일이나 플러그인을",
+          "count": 2,
+          "pct": 50.0
+        },
+        {
+          "phrase": "말씀드리면 지금 업무",
+          "count": 2,
+          "pct": 50.0
+        }
+      ],
+      "fgi_mean_jaccard": 0.0313,
+      "fgi_repeated_3grams": [],
+      "survey_convergence": {
+        "mean_jaccard": 0.0245,
+        "max_jaccard": 0.1818,
+        "repeated_3grams": [],
+        "warning": false,
+        "note": "어휘 다양성 정상 범위"
+      }
+    },
+    "G5_survey_qual_discrepancy": {
+      "pass": true,
+      "discrepancy_count": 0,
+      "discrepancies": [],
+      "fgi_conformity_alerts": []
+    },
+    "G6_epistemic_and_factcheck": {
+      "pass": true,
+      "fact_check_count": 4,
+      "fact_check_status_counts": {
+        "확인됨": 3,
+        "부분 확인": 1
+      },
+      "has_next_real_validations": true,
+      "synthetic_vs_real_conversion_separated": true,
+      "stage2_synthetic_significance_disclaimed": true,
+      "errors": []
+    }
+  }
+}

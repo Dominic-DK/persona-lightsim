@@ -1,0 +1,346 @@
+[
+ {
+  "id": "promises",
+  "score4": 0.085,
+  "mean": 1.77,
+  "top": 0.16,
+  "yes": 13,
+  "maybe": 19,
+  "paid": 4,
+  "enough": 0.08,
+  "rank": 0.0782,
+  "by_country": {
+   "USA": 0.086,
+   "Singapore": 0.033,
+   "India": 0.133
+  },
+  "seg": [
+   [
+    "US_married_28_49",
+    7
+   ],
+   [
+    "US_single_25_39",
+    5
+   ],
+   [
+    "IN_grad_40plus",
+    4
+   ],
+   [
+    "US_office_40_64",
+    4
+   ]
+  ],
+  "age": {
+   "<35": 0.08,
+   "35-54": 0.15,
+   "55+": 0.0
+  },
+  "pass": false
+ },
+ {
+  "id": "sleep_stop",
+  "score4": 0.035,
+  "mean": 1.4,
+  "top": 0.095,
+  "yes": 5,
+  "maybe": 14,
+  "paid": 2,
+  "enough": 0.005,
+  "rank": 0.0348,
+  "by_country": {
+   "USA": 0.043,
+   "Singapore": 0.0,
+   "India": 0.033
+  },
+  "seg": [
+   [
+    "US_single_25_39",
+    5
+   ],
+   [
+    "SG_18_39",
+    4
+   ],
+   [
+    "US_service_shift",
+    3
+   ],
+   [
+    "US_18_24",
+    2
+   ]
+  ],
+  "age": {
+   "<35": 0.05,
+   "35-54": 0.05,
+   "55+": 0.0
+  },
+  "pass": false
+ },
+ {
+  "id": "headcount",
+  "score4": 0.025,
+  "mean": 1.47,
+  "top": 0.04,
+  "yes": 2,
+  "maybe": 6,
+  "paid": 0,
+  "enough": 0.195,
+  "rank": 0.0201,
+  "by_country": {
+   "USA": 0.014,
+   "Singapore": 0.1,
+   "India": 0.0
+  },
+  "seg": [
+   [
+    "SG_40plus",
+    3
+   ],
+   [
+    "US_married_28_49",
+    2
+   ],
+   [
+    "SG_18_39",
+    1
+   ],
+   [
+    "US_18_24",
+    1
+   ]
+  ],
+  "age": {
+   "<35": 0.02,
+   "35-54": 0.02,
+   "55+": 0.04
+  },
+  "pass": false
+ },
+ {
+  "id": "did_i",
+  "score4": 0.02,
+  "mean": 1.33,
+  "top": 0.035,
+  "yes": 2,
+  "maybe": 5,
+  "paid": 1,
+  "enough": 0.055,
+  "rank": 0.0189,
+  "by_country": {
+   "USA": 0.021,
+   "Singapore": 0.033,
+   "India": 0.0
+  },
+  "seg": [
+   [
+    "US_trades_driver",
+    2
+   ],
+   [
+    "US_18_24",
+    2
+   ],
+   [
+    "US_65plus",
+    1
+   ],
+   [
+    "SG_40plus",
+    1
+   ]
+  ],
+  "age": {
+   "<35": 0.0,
+   "35-54": 0.02,
+   "55+": 0.06
+  },
+  "pass": false
+ },
+ {
+  "id": "shift_clash",
+  "score4": 0.02,
+  "mean": 1.37,
+  "top": 0.06,
+  "yes": 3,
+  "maybe": 9,
+  "paid": 1,
+  "enough": 0.11,
+  "rank": 0.0178,
+  "by_country": {
+   "USA": 0.021,
+   "Singapore": 0.033,
+   "India": 0.0
+  },
+  "seg": [
+   [
+    "US_service_shift",
+    5
+   ],
+   [
+    "US_18_24",
+    2
+   ],
+   [
+    "US_single_25_39",
+    2
+   ],
+   [
+    "IN_grad_18_39",
+    1
+   ]
+  ],
+  "age": {
+   "<35": 0.01,
+   "35-54": 0.05,
+   "55+": 0.0
+  },
+  "pass": false
+ },
+ {
+  "id": "letters_scam",
+  "score4": 0.015,
+  "mean": 1.25,
+  "top": 0.05,
+  "yes": 1,
+  "maybe": 9,
+  "paid": 0,
+  "enough": 0.025,
+  "rank": 0.0146,
+  "by_country": {
+   "USA": 0.021,
+   "Singapore": 0.0,
+   "India": 0.0
+  },
+  "seg": [
+   [
+    "US_65plus",
+    6
+   ],
+   [
+    "US_office_40_64",
+    2
+   ],
+   [
+    "SG_40plus",
+    2
+   ]
+  ],
+  "age": {
+   "<35": 0.0,
+   "35-54": 0.0,
+   "55+": 0.06
+  },
+  "pass": false
+ },
+ {
+  "id": "payday",
+  "score4": 0.015,
+  "mean": 1.26,
+  "top": 0.04,
+  "yes": 2,
+  "maybe": 6,
+  "paid": 1,
+  "enough": 0.14,
+  "rank": 0.0129,
+  "by_country": {
+   "USA": 0.021,
+   "Singapore": 0.0,
+   "India": 0.0
+  },
+  "seg": [
+   [
+    "US_18_24",
+    4
+   ],
+   [
+    "US_single_25_39",
+    2
+   ],
+   [
+    "US_trades_driver",
+    2
+   ]
+  ],
+  "age": {
+   "<35": 0.03,
+   "35-54": 0.0,
+   "55+": 0.0
+  },
+  "pass": false
+ },
+ {
+  "id": "already_have",
+  "score4": 0.005,
+  "mean": 1.3,
+  "top": 0.015,
+  "yes": 0,
+  "maybe": 3,
+  "paid": 0,
+  "enough": 0.07,
+  "rank": 0.0046,
+  "by_country": {
+   "USA": 0.007,
+   "Singapore": 0.0,
+   "India": 0.0
+  },
+  "seg": [
+   [
+    "US_18_24",
+    1
+   ],
+   [
+    "US_trades_driver",
+    1
+   ],
+   [
+    "US_single_25_39",
+    1
+   ]
+  ],
+  "age": {
+   "<35": 0.0,
+   "35-54": 0.02,
+   "55+": 0.0
+  },
+  "pass": false
+ },
+ {
+  "id": "eat",
+  "score4": 0.0,
+  "mean": 1.22,
+  "top": 0.02,
+  "yes": 0,
+  "maybe": 4,
+  "paid": 0,
+  "enough": 0.125,
+  "rank": 0.0,
+  "by_country": {
+   "USA": 0.0,
+   "Singapore": 0.0,
+   "India": 0.0
+  },
+  "seg": [
+   [
+    "US_service_shift",
+    2
+   ],
+   [
+    "US_18_24",
+    1
+   ],
+   [
+    "US_office_40_64",
+    1
+   ]
+  ],
+  "age": {
+   "<35": 0.0,
+   "35-54": 0.0,
+   "55+": 0.0
+  },
+  "pass": false
+ }
+]

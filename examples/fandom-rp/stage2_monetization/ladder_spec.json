@@ -1,0 +1,88 @@
+{
+  "created_at": "2026-12-22T13:44:15.259505+00:00",
+  "epistemic_label": "합성 응답 · 검증 전 가설 (Stage 2 Monetization Ladder)",
+  "product_name": "Fandom Timeline RP SNS",
+  "scope": "active_only",
+  "target_count": 33,
+  "target_idxs": [
+    1,
+    4,
+    6,
+    7,
+    8,
+    10,
+    13,
+    14,
+    19,
+    21,
+    22,
+    25,
+    27,
+    31,
+    36,
+    38,
+    42,
+    46,
+    48,
+    50,
+    54,
+    56,
+    59,
+    68,
+    72,
+    73,
+    80,
+    82,
+    84,
+    85,
+    91,
+    93,
+    98
+  ],
+  "price_ladder": {
+    "low": {
+      "label": "인하안 (-45%)",
+      "monthly_krw": 3800,
+      "yearly_krw": 27000,
+      "lifetime_krw": 32000
+    },
+    "base": {
+      "label": "기준안 (현재)",
+      "monthly_krw": 6900,
+      "yearly_krw": 49000,
+      "lifetime_krw": 59000
+    },
+    "high": {
+      "label": "인상·프로안 (+40%, 품질·신뢰 입증 전제)",
+      "monthly_krw": 9700,
+      "yearly_krw": 69000,
+      "lifetime_krw": 83000
+    }
+  },
+  "micro_credit": {
+    "krw": 4900,
+    "label": "비만료 스토리 젬 30턴 팩 (주연 선DM·스캔들 해금, 자동결제 없음)"
+  },
+  "rewarded_ad": {
+    "spec": "피드 배너 광고 0개 유지. 일일 무료 15턴 소진 후 선DM·스캔들 진행 시에만 선택형 30초 보상 광고 1편 시청(+5턴)",
+    "ecpm_krw": 14000.0,
+    "assumed_ads_per_month": 12.0
+  },
+  "slice_files": [
+    "examples/fandom-rp/stage2_monetization/slices/ladder_batch1.jsonl",
+    "examples/fandom-rp/stage2_monetization/slices/ladder_batch2.jsonl"
+  ],
+  "output_schema": {
+    "idx": "int (verbatim from slice)",
+    "uuid": "str (verbatim from slice)",
+    "preferred_model": "free_rewarded_ad|micro_credit|subscription|lifetime|free_only|reject",
+    "wtp_low": "buy|maybe|no",
+    "wtp_base": "buy|maybe|no",
+    "wtp_high": "buy|maybe|no",
+    "max_one_time_krw": "int (0 if refuses cash payment)",
+    "ad_reaction": "accept_and_share|accept_only|reluctant|churn_brand_damage",
+    "refusal_type": "none|free_limit_paradox|subscription_fatigue|quality_unproven|structural_ceiling|budget_zero",
+    "reason": "1-2 sentences grounded in persona profile & Stage 1 objection",
+    "dealbreaker": "exact dealbreaker or null"
+  }
+}

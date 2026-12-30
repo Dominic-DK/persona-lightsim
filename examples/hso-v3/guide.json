@@ -1,0 +1,43 @@
+{
+  "study_id": "hso-v3",
+  "solution_alternatives": [
+    "대안 A (alt_a_ontology_cli): 5차원 하네스 온톨로지 명세(V1-V5, C1-C7)와 로컬 Python CLI 스캐너 레포를 직접 클론해 터미널에서 실행하고 웹 아틀라스로 분석",
+    "대안 B (alt_b_oneclick_plugin): 온톨로지 용어 없이 지금 쓰는 코딩 도구·IDE 안에서 /doctor 명령 한 번으로 토큰 낭비와 깨진 설정만 즉시 알려주고 고쳐주는 내장 플러그인",
+    "대안 C (alt_c_manual_status_quo): 별도 진단 도구를 깔지 않고 기존처럼 단일 AI 앱/툴만 쓰거나 문제가 생길 때만 설정 파일을 직접 손으로 정리"
+  ],
+  "sections": [
+    {
+      "stage": "1_recent_experience",
+      "title": "최근 AI 도구·개발 환경 설정 경험 회상 (해법 언급 금지)",
+      "questions": [
+        {
+          "id": "P1",
+          "hypothesis_id": "H1",
+          "text": "가장 최근에 업무나 개인 프로젝트에서 AI 도구나 개발 환경 설정을 쓰다가 예상과 다르게 동작해 시간을 낭비했던 경험을 떠올려 주시겠어요? 언제, 어떤 작업 중에 겪으셨나요?"
+        }
+      ]
+    },
+    {
+      "stage": "2_pain_and_workaround",
+      "title": "현재 불편·우회 방식·새 도구 도입 거부선",
+      "questions": [
+        {
+          "id": "P2",
+          "hypothesis_id": "H2",
+          "text": "그때 문제가 생겼을 때 실제로 어떻게 해결하셨고, 새로운 진단·관리 오픈소스 도구를 내 PC에 깔아 볼지 말지 결정할 때 가장 걸리는 지점은 무엇인가요?"
+        }
+      ]
+    },
+    {
+      "stage": "3_concept_and_alternatives",
+      "title": "3가지 대안 비교 및 거부선 (마지막 단계)",
+      "questions": [
+        {
+          "id": "P3",
+          "hypothesis_id": "H3",
+          "text": "세 가지 선택지(대안 A: 5차원 온톨로지 명세 + GitHub 클론 Python CLI 스캐너 / 대안 B: 용어 없이 기존 툴 안 /doctor 원클릭 플러그인 / 대안 C: 별도 도구 없이 기존 방식 유지) 중 실제로 쓰실 것과 절대 쓰지 않을 이유를 말씀해 주세요."
+        }
+      ]
+    }
+  ]
+}

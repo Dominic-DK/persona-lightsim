@@ -1,0 +1,37 @@
+{
+  "study_id": "hso-v3",
+  "groups": [
+    {
+      "id": "primary",
+      "label": "한국 웹·앱 개발자 및 시니어 시스템·데이터·보안 엔지니어",
+      "mode": "synthetic",
+      "data_source": "nemotron-personas-korea",
+      "goals": "마감 내 안정적 기능 배포, 개발 환경 유지보수 비용 최소화, 보안·예산 통제",
+      "concerns": "불필요한 메타 도구 학습 피로, 설정 오염, 팀 온보딩 복잡도"
+    },
+    {
+      "id": "secondary",
+      "label": "한국 IT 기획자·디자이너·1인 창업 빌더 (GUI 앱 위주)",
+      "mode": "synthetic",
+      "data_source": "nemotron-personas-korea",
+      "goals": "터미널 없이 빠른 결과물 생산",
+      "concerns": "CLI·개발 용어 장벽, 설치 실패 두려움"
+    },
+    {
+      "id": "global",
+      "label": "미국 소프트웨어·데이터·DevOps 엔지니어 (글로벌 OSS 비교군)",
+      "mode": "synthetic",
+      "data_source": "nemotron-personas-usa",
+      "goals": "검증된 오픈소스 도구로 생산성 및 관측성 확보",
+      "concerns": "과도한 추상화·학술 용어(Ontology), 도구 유지보수 부담"
+    },
+    {
+      "id": "unverified_power_cli_builders",
+      "label": "Claude Code + Codex + Antigravity 3종 CLI 동시 헤비유저 및 사내 AI 거버넌스 보안팀 (합성 풀 부족)",
+      "mode": "real_research_required",
+      "reason": "Nemotron 일반 직군 인구 풀은 2026년 극초기 멀티-CLI 하네스 파워유저 분포를 대표하지 못함 — 실제 긱뉴스·GitHub·사내 플랫폼팀 인터뷰로 별도 검증 필수",
+      "goals": "멀티런타임 토큰·스킬·샌드박스 드리프트 통제",
+      "concerns": "단일 런타임 정리 도구의 교차 오판 및 앱-CLI 버전 불일치"
+    }
+  ]
+}

@@ -79,9 +79,14 @@ python3 "$HARNESS" run-fgi    --session <dir>/fgi/sessions/FGI-01.json --out <di
 
 ## 実使用サンプル出力
 
-- [`examples/quest15/`](examples/quest15/) — 位置ベース・マイクロクエスト iOS アプリ（10か国ラン）
-- [`examples/triproll/`](examples/triproll/) — 旅行共同フィルムロール iOS アプリ（10か国ラン）
-- [`examples/sample-personas.md`](examples/sample-personas.md) — 国あたり n=1,000（seed 42）標本フォーマット例
+無編集の v2 / v2.1 意思決定・仮説駆動 Research Ladder 実行結果（`decision.json`、事前封印 `hypotheses.json`、2パス判定・サブグループ分岐アラート、6ゲート監査 `6/6 PASS`、`persona_pack.sqlite3`、オフライン `research_board.html` 同梱）および Mode 1A 10か国スキャン：
+
+- [`examples/fandom-rp/`](examples/fandom-rp/) — **韓米 B2C ローンチ＆v2.1 Stage 2 収益化・価格弾力性ラダー**（韓国・米国 `n=100` 割当標本、価格3段階×5収益モデル比較でリワード広告のブランド毀損離脱 `30.3%` を検知 + 1:1 IDI 4件）
+- [`examples/en-daily-life/`](examples/en-daily-life/) — **英語圏3か国・3日間行動日記からの課題発掘＆9アプリ候補シュートアウト**（米国・シンガポール・インド `n=200`、事前封印基準で全9案が既存習慣に勝てず `0/9` 棄却）
+- [`examples/hso-v3/`](examples/hso-v3/) — **開発者ツールの4モード完全ラダー（サーベイ + 1:1 IDI + 6人 FGI）**（韓米エンジニア・PM `n=50`、`92% no` で全3仮説を棄却し `/doctor` プラグインへピボット）
+- [`examples/corp-llm-billing/`](examples/corp-llm-billing/) — **B2B 企業の役職別マルチステークホルダー LLM 導入・課金調査**（韓国4階層 `n=100`、API コスト急増と規約制約の説明後に `52%` が態度変容 + IDI 5件）
+- [`examples/quest15/`](examples/quest15/) & [`examples/triproll/`](examples/triproll/) — Mode 1A 10か国×1,000人スクリーニング＋クリティック検証
+- [`examples/sample-personas.md`](examples/sample-personas.md) — 全サンプルの割当（`quota.json`）・シード再現ガイド
 
 ## 注意事項とライセンス
 

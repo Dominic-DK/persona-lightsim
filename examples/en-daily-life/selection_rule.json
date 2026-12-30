@@ -1,0 +1,15 @@
+{
+ "sealed_at": "2026-12-29T12:30:14.401668+00:00",
+ "note": "일지를 보기 전에 봉인. 사후 조정 금지.",
+ "stage1_need_cluster": {
+  "min_persons_share": 0.1,
+  "min_countries": 2,
+  "min_quota_segments": 5
+ },
+ "stage2_candidate_pass": {
+  "score4plus_share_min": 0.3,
+  "top_choice_share_min": 0.08,
+  "min_countries_with_score4plus_20pct": 2
+ },
+ "ranking": "score4plus_share × (1 - 기존 도구로 충분하다고 답한 비율)"
+}

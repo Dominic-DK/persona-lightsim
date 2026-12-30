@@ -1,0 +1,126 @@
+{
+  "mode": "quota_stratified",
+  "study_name": "corp_llm_billing",
+  "seed": 20261223,
+  "full_profile": true,
+  "generated_at": "2026-12-23T00:16:28.292729+00:00",
+  "output_jsonl": "examples/corp-llm-billing/personas/corp_llm_billing.jsonl",
+  "total_sampled": 100,
+  "quotas": [
+    {
+      "id": "exec_owner",
+      "label": "임원·대표이사·오너",
+      "stakeholder_group": "executive_owner",
+      "source": "nemotron-personas-korea",
+      "filters": {
+        "age_min": 35,
+        "age_max": 68,
+        "occupation_regex": "기업 대표이사|기업 고위 임원|공공 기관 임원"
+      },
+      "requested_n": 25,
+      "sampled_n": 25,
+      "matched_population": 4374,
+      "total_population": 1000000,
+      "match_rate_pct": 0.437,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "dept_manager",
+      "label": "부서 관리자·팀장",
+      "stakeholder_group": "middle_manager",
+      "source": "nemotron-personas-korea",
+      "filters": {
+        "age_min": 32,
+        "age_max": 60,
+        "occupation_regex": "관련 관리자|관리자"
+      },
+      "requested_n": 25,
+      "sampled_n": 25,
+      "matched_population": 6123,
+      "total_population": 1000000,
+      "match_rate_pct": 0.612,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "it_dev",
+      "label": "IT·소프트웨어 개발 실무자",
+      "stakeholder_group": "it_practitioner",
+      "source": "nemotron-personas-korea",
+      "filters": {
+        "age_min": 24,
+        "age_max": 55,
+        "occupation_regex": "소프트웨어|프로그래머|네트워크 시스템 개발자|데이터|시스템"
+      },
+      "requested_n": 25,
+      "sampled_n": 25,
+      "matched_population": 13700,
+      "total_population": 1000000,
+      "match_rate_pct": 1.37,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "office_staff",
+      "label": "일반 사무·기획·영업 직장인",
+      "stakeholder_group": "general_worker",
+      "source": "nemotron-personas-korea",
+      "filters": {
+        "age_min": 24,
+        "age_max": 58,
+        "occupation_regex": "경영 기획 사무원|상품 기획자|마케팅 사무원|경리 사무원|회계 사무원|일반 영업원|영업 관리 사무원"
+      },
+      "requested_n": 25,
+      "sampled_n": 25,
+      "matched_population": 38404,
+      "total_population": 1000000,
+      "match_rate_pct": 3.84,
+      "shortfall": 0,
+      "warning": null
+    }
+  ],
+  "demographics": {
+    "n": 100,
+    "age_min": 26,
+    "age_max": 67,
+    "age_mean": 43.7,
+    "age_bands": {
+      "35-54": 68,
+      "55+": 15,
+      "<35": 17
+    },
+    "sex": {
+      "남자": 66,
+      "여자": 34
+    },
+    "province_top5": [
+      [
+        "경기",
+        25
+      ],
+      [
+        "서울",
+        24
+      ],
+      [
+        "부산",
+        7
+      ],
+      [
+        "대구",
+        6
+      ],
+      [
+        "대전",
+        5
+      ]
+    ],
+    "quota_segments": {
+      "exec_owner": 25,
+      "dept_manager": 25,
+      "it_dev": 25,
+      "office_staff": 25
+    }
+  }
+}

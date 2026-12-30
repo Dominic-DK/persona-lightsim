@@ -1,0 +1,41 @@
+{
+  "count": 4,
+  "packets": [
+    {
+      "interview_id": "IDI-01",
+      "persona_idx": 36,
+      "persona_uuid": "0eb6418b99ef4d03b53891f3b8d871cf",
+      "persona_name": "성환선",
+      "quota_segment": "KR_34_40_FANDOM",
+      "packet_json": "examples/fandom-rp/idi/packets/IDI-01.json",
+      "packet_md": "examples/fandom-rp/idi/packets/IDI-01.md"
+    },
+    {
+      "interview_id": "IDI-02",
+      "persona_idx": 80,
+      "persona_uuid": "6815f19a04934e20b247c68e49c4c8d1",
+      "persona_name": "Cathy Mccormick",
+      "quota_segment": "US_34_40_FANDOM",
+      "packet_json": "examples/fandom-rp/idi/packets/IDI-02.json",
+      "packet_md": "examples/fandom-rp/idi/packets/IDI-02.md"
+    },
+    {
+      "interview_id": "IDI-03",
+      "persona_idx": 4,
+      "persona_uuid": "4ec0586f348e42d4acfcaeca12f3ed81",
+      "persona_name": "김설",
+      "quota_segment": "KR_19_26_FANDOM",
+      "packet_json": "examples/fandom-rp/idi/packets/IDI-03.json",
+      "packet_md": "examples/fandom-rp/idi/packets/IDI-03.md"
+    },
+    {
+      "interview_id": "IDI-04",
+      "persona_idx": 14,
+      "persona_uuid": "ba2e910e0da4469a925d5d3f3f5acf0b",
+      "persona_name": "최수진",
+      "quota_segment": "KR_27_33_FANDOM",
+      "packet_json": "examples/fandom-rp/idi/packets/IDI-04.json",
+      "packet_md": "examples/fandom-rp/idi/packets/IDI-04.md"
+    }
+  ]
+}

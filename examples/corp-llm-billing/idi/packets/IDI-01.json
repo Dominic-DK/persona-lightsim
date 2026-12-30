@@ -1,0 +1,141 @@
+{
+  "interview_id": "IDI-01",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "isolation_contract": {
+    "single_persona_only": true,
+    "cross_interviewee_visibility": false,
+    "forbid_profile_fabrication": true,
+    "allow_dont_know": true
+  },
+  "persona_ref": {
+    "idx": 8,
+    "uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+    "persona_name": "서성묵",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner"
+  },
+  "profile": {
+    "uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+    "professional_persona": "서성묵 씨는 부안의 금속 제련 공장에서 수학적 모델링을 활용해 생산 수율을 0.1%라도 더 끌어올리는 정밀한 공정 관리에 집착합니다. 서성묵 씨는 낡은 기계들이 덜컹거리는 현장 분위기를 견디지 못해 모든 공정을 자동화하는 스마트 팩토리 구축에 매달리며 공장장 자리를 꿈꿉니다.",
+    "sports_persona": "서성묵 씨는 거창한 운동보다는 주말이면 아내의 손에 이끌려 변산반도의 완만한 숲길을 천천히 거니는 정도로 몸을 풉니다. 서성묵 씨는 땀 흘리는 격렬한 스포츠보다는 풍경을 보며 생각에 잠기는 정적인 산책에서 안정을 찾습니다.",
+    "arts_persona": "서성묵 씨는 퇴근 후 거실 소파에 파묻혀 모바일 전략 게임 속에서 영토를 확장하고 자원을 배분하는 치밀한 설계 과정에서 쾌감을 느낍니다. 서성묵 씨는 복잡한 예술 작품보다는 TV 속의 논리적인 전개가 돋보이는 다큐멘터리나 정돈된 영상미를 즐깁니다.",
+    "travel_persona": "서성묵 씨는 변산반도의 해안선이나 갯벌의 고요한 풍경을 바라보며 머릿속의 복잡한 수식들을 비워내는 여행을 즐깁니다. 서성묵 씨는 유명 관광지의 북적임보다는 아는 지인들과 함께 한적한 자연 속에서 풍경을 감상하며 느긋하게 시간을 보냅니다.",
+    "culinary_persona": "서성묵 씨는 주말마다 부안읍내의 소고기 전문점에서 육즙 가득한 등심을 굽고, 가끔은 분위기 좋은 양식당에서 스테이크를 썰며 일주일의 스트레스를 풉니다. 서성묵 씨는 배달 음식보다는 직접 식당에 가서 먹는 신선한 한식과 양식을 즐기며, 술 한잔을 곁들이는 외식 자리를 자주 갖습니다.",
+    "family_persona": "서성묵 씨는 부안의 자가 아파트에서 아내와 함께 조용하고 평온한 일상을 공유하며 서로의 영역을 존중하는 관계를 유지합니다. 서성묵 씨는 무뚝뚝한 성격 탓에 다정한 표현은 서툴지만, 아내가 좋아하는 맛집을 미리 예약해 두는 방식으로 마음을 표현합니다.",
+    "persona": "서성묵 씨는 부안의 금속 제조 기업 임원으로, 수학적 정밀함으로 스마트 팩토리를 꿈꾸지만 정작 자신의 고도비만과 혈당 관리는 뒷전인 모순적인 30대 후반 남성입니다.",
+    "cultural_background": "부안의 갯벌 내음과 변산반도의 해안선 속에서 성장했으며, 수학을 전공하며 체득한 논리적 사고가 일상 전반에 깊게 뿌리내려 있습니다. 지역 사회의 보수적인 정서와 현대적인 기업 문화 사이에서 적절한 거리감을 유지하며 살아갑니다.",
+    "skills_and_expertise": "금속 제련 공정에서 발생하는 미세한 수치 오차를 잡아내고, 생산 수율을 극대화하기 위한 수학적 모델링을 현장에 적용하는 데 능숙합니다. 복잡한 공정 데이터를 분석해 병목 구간을 찾아내고 이를 효율적으로 재배치하는 정밀한 관리 능력을 갖추고 있습니다.",
+    "skills_and_expertise_list": "['금속 제련 공정 수율 최적화', '생산 라인 데이터 분석 및 병목 제거', '원가 절감을 위한 수리적 모델링', '제조 공정 품질 관리 표준 수립']",
+    "hobbies_and_interests": "퇴근 후 거실 소파에 깊숙이 파묻혀 모바일 전략 게임의 영토를 확장하며 하루의 긴장을 풀고, 주말에는 아내와 함께 부안읍내의 소고기 전문점에서 두툼한 등심을 굽습니다. 가끔은 변산반도의 한적한 숲길을 천천히 걸으며 복잡한 머릿속을 정리합니다.",
+    "hobbies_and_interests_list": "['전략 시뮬레이션 모바일 게임', '변산반도 국립공원 숲길 산책', '부안읍내 한우 전문점 외식', '이탈리안 레스토랑의 꾸덕한 파스타 탐방', '집에서 즐기는 독한 위스키 한 잔']",
+    "career_goals_and_ambitions": "현장의 구식 공정들을 완전히 자동화하여 업계에서 손꼽히는 스마트 팩토리 모델을 완성하고, 이를 통해 공장장으로서의 입지를 확고히 다지고자 합니다.",
+    "sex": "남자",
+    "age": 38,
+    "marital_status": "배우자있음",
+    "military_status": "비현역",
+    "family_type": "배우자와 거주",
+    "housing_type": "아파트",
+    "education_level": "4년제 대학교",
+    "bachelors_field": "자연과학·수학",
+    "occupation": "기업 고위 임원",
+    "district": "전북-부안군",
+    "province": "전북",
+    "country": "대한민국",
+    "idx": 8,
+    "persona_name": "서성묵",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner",
+    "quota_label": "임원·대표이사·오너"
+  },
+  "guide": {
+    "study_id": "corp-llm-billing",
+    "solution_alternatives": [
+      "대안 1 (personal_sub_shadow): 직원 개인 구독(월 20달러) 각자 사용 또는 법인카드 실비 지원",
+      "대안 2 (team_enterprise_sub): 기업용 팀·엔터프라이즈 정액 구독(인당 월 20-25달러+, 학습 미사용·관리 콘솔 포함)",
+      "대안 3 (pure_api_payg): 전사 사내 시스템·게이트웨이를 통한 순수 API 종량제 직접 서빙",
+      "대안 4 (hybrid_sub_plus_api): 하이브리드 분리(인간 업무 보조 UI는 팀/엔터프라이즈 정액 구독, 사내 자동화·고객 서빙 백엔드만 API 키 분리)",
+      "대안 5 (no_adoption_or_block): 비용·보안 불확실성으로 도입 보류 또는 사내 차단 유지"
+    ],
+    "sections": [
+      {
+        "stage": "1_recent_experience",
+        "title": "최근 업무 중 AI 도구 활용 및 비용·보안 경험 회상 (해법 언급 금지)",
+        "questions": [
+          {
+            "id": "Q1",
+            "hypothesis_id": "H1",
+            "text": "가장 최근에 회사 업무나 팀 운영 과정에서 ChatGPT나 Claude 같은 생성형 AI 도구를 쓰거나 도입 논의가 나왔을 때를 떠올려 주세요. 어떤 계기로 시작했고 결제나 계정 관리는 어떻게 이뤄졌나요?"
+          }
+        ]
+      },
+      {
+        "stage": "2_awareness_and_pain",
+        "title": "과금 구조 및 적법 서빙·약관 제약 사전 인지 점검",
+        "questions": [
+          {
+            "id": "Q2",
+            "hypothesis_id": "H1",
+            "text": "현재 시점에서 정액 구독제와 종량제 API의 비용 차이, 그리고 개인·팀 구독 계정을 회사 시스템이나 여러 직원에게 연결해 쓸 때의 약관 및 보안 제약을 어느 정도 알고 계신가요?"
+          },
+          {
+            "id": "Q3",
+            "hypothesis_id": "H2",
+            "text": "지금 회사에서 AI 도구를 공식 도입하거나 확대할 때 본인 직급 입장에서 가장 걱정되는 걸림돌은 무엇인가요?"
+          }
+        ]
+      },
+      {
+        "stage": "3_fact_brief_and_alternatives",
+        "title": "사실 브리프(비용 현실 + 적법 서빙 경계) 제공 후 5개 대안 비교",
+        "questions": [
+          {
+            "id": "Q4",
+            "hypothesis_id": "H3",
+            "text": "헤비 사용 구간(코딩 에이전트·반복 자동화)에서는 동일 사용량 기준 API 비용이 월 정액 구독보다 수십 배에서 수백 배까지 늘어날 수 있는 반면, 라이트 사무직은 API가 더 저렴할 수 있고, 개인·팀 구독 공유나 백엔드 서빙은 약관 위반이며 대고객·사내 시스템 서빙은 API가 필요하다는 사실을 알고 난 뒤 기존 선택이나 도입 의향이 바뀌셨나요?"
+          },
+          {
+            "id": "Q5",
+            "hypothesis_id": "H4",
+            "text": "개인 구독 실비 지원, 기업용 팀·엔터프라이즈 정액 구독, 전사 순수 API 종량제, 하이브리드(사람은 팀 구독 + 서빙·자동화만 API), 도입 보류 중 현재 회사에 가장 현실적인 선택지와 절대 수용할 수 없는 조건을 말씀해 주세요."
+          }
+        ]
+      }
+    ]
+  },
+  "transcript_output_schema": {
+    "interview_id": "IDI-01",
+    "persona_idx": 8,
+    "persona_uuid": "23e9eed8d25e4f95ac4ec3ac833e06f9",
+    "persona_name": "서성묵",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner",
+    "one_liner": "핵심 한마디 (응답자 원문 인용)",
+    "turns": [
+      {
+        "turn": 1,
+        "interviewer": "질문",
+        "respondent": "응답자 1인칭 발화",
+        "probe_reason": "왜 이 꼬리 질문을 던졌는가",
+        "codes": [
+          {
+            "type": "code|opportunity|caution|gap",
+            "label": "짧은 코드",
+            "quote": "발화 내 원문 인용"
+          }
+        ]
+      }
+    ],
+    "stance_summary": {
+      "adoption": "yes|maybe|no",
+      "conditions": [
+        "수용 조건"
+      ],
+      "dealbreakers": [
+        "거부선"
+      ],
+      "ungrounded_assumptions": [
+        "프로필에 없어 추정한 요소가 있으면 정직하게 기록"
+      ]
+    }
+  }
+}

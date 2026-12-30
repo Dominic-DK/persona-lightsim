@@ -1,0 +1,126 @@
+{
+  "interview_id": "IDI-02",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "isolation_contract": {
+    "single_persona_only": true,
+    "cross_interviewee_visibility": false,
+    "forbid_profile_fabrication": true,
+    "allow_dont_know": true
+  },
+  "persona_ref": {
+    "idx": 80,
+    "uuid": "6815f19a04934e20b247c68e49c4c8d1",
+    "persona_name": "Cathy Mccormick",
+    "quota_segment": "US_34_40_FANDOM",
+    "stakeholder_group": "fandom_34_40"
+  },
+  "profile": {
+    "uuid": "6815f19a04934e20b247c68e49c4c8d1",
+    "professional_persona": "Cathy Mccormick, a seasoned operations manager, translates complex engineering concepts into data‑driven process improvements by applying Lean‑Six Sigma, design‑thinking, and a curiosity‑fueled openness to unconventional solutions, all while embracing a relaxed, flexible approach that tolerates occasional disorganization.",
+    "sports_persona": "Cathy Mccormick energizes weekends with hikes at Letchworth State Park, yoga sessions at Harmony Yoga Studio, follows the Buffalo Bills and Buffalo Sabres avidly, and competes in a local 5K running club, blending a competitive spirit with a preference for low‑pressure, flexible fitness routines.",
+    "arts_persona": "Cathy Mccormick immerses themselves in contemporary installations by Jeff Koons and Yayoi Kusama at the Albright‑Knox Art Gallery, captures urban street moments inspired by Vivian Maier, and hones improvisational wit in The Second City‑style comedy workshops, letting their curiosity and occasional skepticism shape a vibrant, art‑infused identity.",
+    "travel_persona": "Cathy Mccormick balances spontaneous weekend road trips to Niagara Falls and Toronto with long‑term dreams of witnessing Iceland’s aurora borealis and exploring Kyoto’s historic temples, favoring flexible itineraries that accommodate both adventure and occasional budget‑conscious detours.",
+    "culinary_persona": "Cathy Mccormick, an intermediate home‑brewer, delights in crafting aromatic IPAs, pairs them with spicy buffalo wings, miso ramen, and rosemary‑lemon roast chicken, and frequently experiments with seasonal ingredients like heirloom tomatoes and fresh basil in the kitchen.",
+    "persona": "Cathy Mccormick is a curiosity‑driven, art‑infused operations leader who balances competitive ambition with a laid‑back, sometimes disorganized approach to life.",
+    "cultural_background": "Cathy grew up in a middle‑class family on the outskirts of Buffalo, with Irish‑American roots reflected in her surname Mccormick. The industrial heritage of Erie County and the resilient spirit of the Rust Belt shaped her work ethic and appreciation for community. She embraces the multicultural vibe of Buffalo’s neighborhoods, often attending local festivals like the Italian Street Festival and the Buffalo Asian Heritage Festival. Her upbringing combined traditional Midwestern values—practicality, loyalty, and humility—with exposure to the city’s vibrant arts scene, fostering a blend of analytical rigor and creative curiosity.",
+    "skills_and_expertise": "Cathy is a seasoned operations manager with a strong foundation in STEM. She excels at process optimization, data-driven decision making, and applying lean-six-sigma principles to improve efficiency. Her technical background enables her to translate complex engineering concepts into actionable operational strategies. She is adept at budgeting, risk assessment, and vendor management, and she leads cross-functional teams with a focus on continuous improvement. Cathy also leverages creative problem-solving and design-thinking techniques to introduce unconventional solutions, balancing analytical rigor with an appreciation for artistic perspectives.",
+    "skills_and_expertise_list": "['Operations Management', 'Process Optimization', 'Lean Six Sigma', 'Data Analysis', 'Strategic Planning', 'Budget Management', 'Risk Assessment', 'Vendor Relations', 'Cross-Functional Team Leadership', 'Change Management', 'Creative Problem Solving', 'Design Thinking']",
+    "hobbies_and_interests": "Cathy's curiosity fuels a wide range of hobbies. She regularly visits the Albright-Knox Art Gallery and explores contemporary art installations, which inspire her design-thinking approach at work. She enjoys experimenting with photography, especially urban street scenes in Buffalo. On weekends, she hikes the nearby Letchworth State Park, practices yoga for balance, and attends improv comedy workshops to keep her mind agile. In quieter moments, she reads sci‑fi and non-fiction about emerging technologies, dabbles in home‑brewing, and volunteers at a local maker space where she mentors teens on basic robotics and 3D printing.",
+    "hobbies_and_interests_list": "['Visiting Art Galleries', 'Photography', 'Hiking', 'Yoga', 'Improv Comedy', 'Reading Sci-Fi & Tech Non-Fiction', 'Home Brewing', 'Mentoring at Maker Space', 'Exploring New Restaurants', 'DIY Crafts']",
+    "career_goals_and_ambitions": "Cathy aims to advance to a senior executive role such as Vice President of Operations or Chief Operating Officer within the next five years, driving large-scale transformation initiatives that combine operational efficiency with innovative, design-centric thinking. She aspires to become a recognized thought leader in marrying STEM-based process improvement with creative arts perspectives, publishing case studies and speaking at industry conferences. Additionally, she hopes to mentor emerging women leaders in STEM and champion inclusive, flexible work cultures that honor both productivity and personal well‑being.",
+    "sex": "Female",
+    "age": 35,
+    "marital_status": "married_present",
+    "education_level": "graduate",
+    "bachelors_field": "stem_related",
+    "occupation": "general_or_operations_manager",
+    "city": "Buffalo",
+    "state": "NY",
+    "zipcode": "14228",
+    "country": "USA",
+    "idx": 80,
+    "persona_name": "Cathy Mccormick",
+    "quota_segment": "US_34_40_FANDOM",
+    "stakeholder_group": "fandom_34_40",
+    "quota_label": "미국 34-40세 성인 서브컬처·팬덤 코호트"
+  },
+  "guide": {
+    "study_id": "fandom_rp",
+    "solution_alternatives": [
+      "Alt_A_1on1_Chat: 기존 1:1 AI 캐릭터 채팅 앱 (단일 캐릭터 대화방 중심)",
+      "Alt_B_Timeline_RP: 가상 타임라인 피드 + 실시간 트렌드 여론 + 주연 캐릭터 선DM 롤플레잉 SNS",
+      "Alt_C_Real_SNS_RP: 실제 SNS 부계정·커뮤니티 역극 또는 기존 콘텐츠(웹소설·영상·게임) 감상만 유지"
+    ],
+    "sections": [
+      {
+        "stage": "1_recent_experience",
+        "title": "최근 서브컬처·팬덤 몰입 경험 회상 (해법 언급 금지)",
+        "questions": [
+          {
+            "id": "P1",
+            "hypothesis_id": "H1",
+            "text": "가장 최근에 좋아하는 작품, 세계관, 게임, 또는 캐릭터에 몰입해 시간을 보냈던 경험을 떠올려 주시겠어요? 언제 어떤 방식으로 즐기셨고, 끝나고 나서 어떤 점이 아쉬웠나요?"
+          }
+        ]
+      },
+      {
+        "stage": "2_pain_and_workaround",
+        "title": "기존 1:1 챗봇·실제 SNS 덕질의 피로와 우회 방식",
+        "questions": [
+          {
+            "id": "P2",
+            "hypothesis_id": "H4",
+            "text": "좋아하는 세계관으로 직접 상상하거나 커뮤니티·AI 캐릭터 채팅을 써보신 적이 있다면, 중간에 흥미가 식거나 불편해서 그만둔 계기는 무엇이었나요? 경험이 없다면 굳이 안 써보신 이유가 무엇인가요?"
+          }
+        ]
+      },
+      {
+        "stage": "3_concept_and_alternatives",
+        "title": "대안 3종 비교 및 과금·턴 제한 거부선 확인 (마지막 단계)",
+        "questions": [
+          {
+            "id": "P3",
+            "hypothesis_id": "H2",
+            "text": "세 가지 방식(1:1 AI 캐릭터 채팅 / 가상 타임라인 피드와 실트 여론·주연 선DM이 돌아가는 팬덤 롤플레잉 SNS / 실제 SNS 부계정이나 기존 콘텐츠 감상만 유지) 중 본인 일상에 가장 맞는 것은 무엇이며, 일일 무료 턴 제한·선택형 보상 광고·비만료 단건 팩·월 구독 중 절대 받아들이기 어려운 조건은 무엇인가요?"
+          }
+        ]
+      }
+    ]
+  },
+  "transcript_output_schema": {
+    "interview_id": "IDI-02",
+    "persona_idx": 80,
+    "persona_uuid": "6815f19a04934e20b247c68e49c4c8d1",
+    "persona_name": "Cathy Mccormick",
+    "quota_segment": "US_34_40_FANDOM",
+    "stakeholder_group": "fandom_34_40",
+    "one_liner": "핵심 한마디 (응답자 원문 인용)",
+    "turns": [
+      {
+        "turn": 1,
+        "interviewer": "질문",
+        "respondent": "응답자 1인칭 발화",
+        "probe_reason": "왜 이 꼬리 질문을 던졌는가",
+        "codes": [
+          {
+            "type": "code|opportunity|caution|gap",
+            "label": "짧은 코드",
+            "quote": "발화 내 원문 인용"
+          }
+        ]
+      }
+    ],
+    "stance_summary": {
+      "adoption": "yes|maybe|no",
+      "conditions": [
+        "수용 조건"
+      ],
+      "dealbreakers": [
+        "거부선"
+      ],
+      "ungrounded_assumptions": [
+        "프로필에 없어 추정한 요소가 있으면 정직하게 기록"
+      ]
+    }
+  }
+}

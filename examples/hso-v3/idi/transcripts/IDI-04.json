@@ -1,0 +1,150 @@
+{
+  "interview_id": "IDI-04",
+  "persona_idx": 40,
+  "persona_uuid": "8bfbe2c988d6473b817e26615a8682d9",
+  "persona_name": "George Burton",
+  "quota_segment": "us_swe_architect",
+  "stakeholder_group": "global",
+  "one_liner": "I don't even know what half of those coordinates mean, and I'm not about to clone a GitHub repo and run Python scripts just to audit tools I don't even have installed.",
+  "turns": [
+    {
+      "turn": 1,
+      "interviewer": "Thanks for making time, George. To start off, could you think of the most recent time in your work or a personal project when an AI tool or a software environment setup behaved differently from what you expected and ended up wasting your time? When did that happen, and what were you working on?",
+      "respondent": "Sure. Honestly, just to set expectations, I'm an architectural engineer and design manager, not a software developer, so most of my day is spent in Revit, Navisworks, and AutoCAD rather than code editors. The most recent time an AI tool really burned me was about two weeks ago at 11 p.m. while I was over-preparing a client presentation and a LEED sustainability narrative for a mixed-use project in Manhattan. I was using a browser-based AI chat to help condense regulatory compliance notes and draft stakeholder talking points, and when I opened a new thread the next morning to refine the same section, it completely dropped the formatting rules and project constraints I had been feeding it the night before. On top of that, right before the review, a Revit add-in update conflicted with our firm's Navisworks export template and threw broken layer mappings. I lost almost two hours manually cross-checking every slide and drawing sheet because I couldn't trust either output.",
+      "probe_reason": "P1(H1) 비유도 질문으로 최근 실제 업무 중 AI 도구 및 작업 환경 설정으로 시간을 낭비한 구체적 에피소드를 회상시키고, 응답자의 실제 직무 맥락(건축 엔지니어링·BIM)을 확인하기 위함.",
+      "codes": [
+        {
+          "type": "gap",
+          "label": "표본 직군 불일치(소프트웨어 아닌 건축 엔지니어)",
+          "quote": "I'm an architectural engineer and design manager, not a software developer, so most of my day is spent in Revit, Navisworks, and AutoCAD rather than code editors."
+        },
+        {
+          "type": "code",
+          "label": "웹 AI 세션 간 맥락·제약 유실",
+          "quote": "when I opened a new thread the next morning to refine the same section, it completely dropped the formatting rules and project constraints I had been feeding it the night before."
+        },
+        {
+          "type": "code",
+          "label": "실제 환경 마찰은 BIM 애드인·템플릿 충돌",
+          "quote": "a Revit add-in update conflicted with our firm's Navisworks export template and threw broken layer mappings."
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "interviewer": "That sounds stressful right before a client review. Could you walk me through what your actual day-to-day AI and software setup looks like right now—which apps or environments you use, on what operating system, and whether you ever juggle multiple AI tools or local config files?",
+      "respondent": "At the office I'm on a Windows workstation because Revit and Navisworks basically live on Windows, and we have pretty tight IT controls around project data. For AI, I keep it very simple: I use ChatGPT or Claude in the browser for drafting client narratives, summarizing zoning or LEED requirements, and occasionally brainstorming design research. I don't run terminal coding agents or maintain local markdown rule files across different IDEs—honestly, I wouldn't even have a reason to. Outside of work I'm more likely to be sketching cityscapes in watercolor or running in Central Park than tinkering with local developer configs. My real software headaches are BIM model coordination, AutoCAD standards, and making sure consultants are on the same software version.",
+      "probe_reason": "H1·H2 검증을 위해 응답자가 복수 코딩 CLI·로컬 설정 파일·macOS 번들 드리프트라는 문제 영역에 실제로 노출되어 있는지 구체적 사용 환경과 OS를 확인하기 위함.",
+      "codes": [
+        {
+          "type": "caution",
+          "label": "Windows 기반 AEC 워크스테이션 및 사내 IT 통제",
+          "quote": "At the office I'm on a Windows workstation because Revit and Navisworks basically live on Windows, and we have pretty tight IT controls around project data."
+        },
+        {
+          "type": "gap",
+          "label": "브라우저 단일 AI 사용·터미널 CLI 및 로컬 규칙 파일 부재",
+          "quote": "I don't run terminal coding agents or maintain local markdown rule files across different IDEs—honestly, I wouldn't even have a reason to."
+        },
+        {
+          "type": "code",
+          "label": "핵심 마찰은 BIM 버전·표준 정합성",
+          "quote": "My real software headaches are BIM model coordination, AutoCAD standards, and making sure consultants are on the same software version."
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "interviewer": "When those formatting drifts or add-in conflicts hit two weeks ago, how did you end up fixing them? And more broadly, when you consider installing a new open-source diagnostic or management tool on your PC, what are the biggest things that make you hesitate?",
+      "respondent": "I fixed it the boring way: I rolled back the Revit add-in, pasted my own master checklist back into the chat prompt, and manually verified every compliance number against the spec book. I'm pretty detail-obsessed and stress-prone before big presentations, so doing a manual pass is honestly the only way I calm down anyway. As for installing some new open-source diagnostic tool on my machine, there are two immediate walls. First, regulatory compliance and IT security—I cannot just download unvetted open-source scripts onto a work workstation that holds confidential client drawings and budgets. Second, my time and cognitive load. If a tool asks me to open a command line, install dependencies, or learn a new mental model just to manage my other tools, that's an instant no. I already over-schedule my week trying to balance projects and stay sane.",
+      "probe_reason": "P2(H2) 질문으로 현재 우회 방식과 로컬 오픈소스 진단 도구 도입 시 실제 거부 요인(보안·IT·CLI 장벽·인지 부하)을 탐색하기 위함.",
+      "codes": [
+        {
+          "type": "code",
+          "label": "수동 체크리스트·직접 검증으로 우회",
+          "quote": "I rolled back the Revit add-in, pasted my own master checklist back into the chat prompt, and manually verified every compliance number against the spec book."
+        },
+        {
+          "type": "caution",
+          "label": "사내 보안·규제 준수로 미검증 오픈소스 설치 불가",
+          "quote": "I cannot just download unvetted open-source scripts onto a work workstation that holds confidential client drawings and budgets."
+        },
+        {
+          "type": "caution",
+          "label": "터미널 조작 및 새 멘탈 모델 학습에 대한 즉각적 거부",
+          "quote": "If a tool asks me to open a command line, install dependencies, or learn a new mental model just to manage my other tools, that's an instant no."
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "interviewer": "Now I'd like to get your honest reaction to three different approaches to managing AI tool setups, with no right answer. Alternative A is a free, MIT open-source local scanner based on a 5-dimensional harness ontology (using coordinates like V1-V5 for runtimes and C1-C7 for config axes): you clone the GitHub repo, run a Python CLI script locally—no API calls—and inspect a 7-view offline HTML atlas, with its app-bundle drift check currently built for macOS. Alternative B hides all ontology terminology and lives as a one-click /doctor plugin inside the tool or IDE you already use, simply flagging broken settings or wasted context and offering a quick fix. Alternative C is using no separate diagnostic tool at all—just sticking to a single AI tool and adjusting settings manually when something breaks. Which of these would you actually use, and what would you refuse to touch?",
+      "respondent": "I would stick with Alternative C without hesitation, and I would definitely never touch Alternative A. Look, I appreciate that Alternative A is free and runs locally, but I don't even know what half of those coordinates mean, and I'm not about to clone a GitHub repo and run Python scripts just to audit tools I don't even have installed. Calling it a 5-dimensional ontology with V1 through V5 and C1 through C7 sounds like an academic research paper, not something a working project manager wants to look at between client meetings. Plus, macOS app-bundle checking does nothing for a Windows Revit shop. Between A and B, Alternative B is the only diagnostic idea that makes any intuitive sense to me—if my actual AI app or Revit had a built-in one-click health check that plain-English told me 'hey, your template rule is conflicting here, click to fix,' I'd actually try that. Until then, Alternative C is all I need.",
+      "probe_reason": "P3(H3) 중립 3대안 비교를 통해 HSO v3.0(대안 A)의 실제 마찰(용어·CLI·OS·대상 불일치)과 대안 B/C 선호 구조를 확인하기 위함.",
+      "codes": [
+        {
+          "type": "caution",
+          "label": "대안 A 전면 거부(용어 불명·CLI 장벽·대상 부재)",
+          "quote": "I don't even know what half of those coordinates mean, and I'm not about to clone a GitHub repo and run Python scripts just to audit tools I don't even have installed."
+        },
+        {
+          "type": "caution",
+          "label": "5차원 온톨로지 용어의 학술적 이질감",
+          "quote": "Calling it a 5-dimensional ontology with V1 through V5 and C1 through C7 sounds like an academic research paper, not something a working project manager wants to look at between client meetings."
+        },
+        {
+          "type": "opportunity",
+          "label": "대안 B는 기존 업무 도구 내 평이한 원클릭 점검 형태일 때만 수용 가능",
+          "quote": "if my actual AI app or Revit had a built-in one-click health check that plain-English told me 'hey, your template rule is conflicting here, click to fix,' I'd actually try that."
+        },
+        {
+          "type": "code",
+          "label": "현 시점 실제 선택은 대안 C(기존 방식 유지)",
+          "quote": "I would stick with Alternative C without hesitation, and I would definitely never touch Alternative A."
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "interviewer": "Thinking ahead—say in a few years if you're leading a larger design-and-tech practice or building immersive AR experiences alongside software engineers—is there any realistic threshold where a tool like this would become worth adopting for you, or what are your absolute dealbreakers?",
+      "respondent": "Honestly, even if I launch my own boutique firm merging architecture with augmented reality and immersive installations, I still wouldn't personally run a terminal-based ontology scanner. Maybe if I hired dedicated software engineers or creative technologists who were juggling three different coding CLIs every day, *they* might care about something like that—though even then, I'd push them toward something IT-vetted and simple like Alternative B rather than a custom jargon-heavy dashboard. For me personally, the dealbreakers are pretty clear: requiring git clone and Python CLI commands, forcing users to learn abstract ontology labels, not supporting Windows workflows, and asking me to run unapproved local scanners near client project files. Unless it's zero-setup, plain language, and directly integrated into the tools my team actually bills hours in, it's a hard pass.",
+      "probe_reason": "향후 커리어 목표(부티크 펌·AR 융합 프로젝트) 맥락에서도 도입 임계치와 절대 거부선이 어떻게 유지되는지 확인해 최종 수용 판정 근거를 확정하기 위함.",
+      "codes": [
+        {
+          "type": "caution",
+          "label": "미래 부티크 펌 설립 시에도 본인 직접 사용 의향 없음",
+          "quote": "even if I launch my own boutique firm merging architecture with augmented reality and immersive installations, I still wouldn't personally run a terminal-based ontology scanner."
+        },
+        {
+          "type": "caution",
+          "label": "4대 절대 거부선(CLI·추상 용어·Windows 미지원·보안 미승인)",
+          "quote": "the dealbreakers are pretty clear: requiring git clone and Python CLI commands, forcing users to learn abstract ontology labels, not supporting Windows workflows, and asking me to run unapproved local scanners near client project files."
+        },
+        {
+          "type": "opportunity",
+          "label": "도입 최소 조건은 무설정·평이한 언어·실무 주력 도구 내 통합",
+          "quote": "Unless it's zero-setup, plain language, and directly integrated into the tools my team actually bills hours in, it's a hard pass."
+        }
+      ]
+    }
+  ],
+  "stance_summary": {
+    "adoption": "no",
+    "conditions": [
+      "대안 A(HSO v3.0 CLI·5차원 온톨로지)는 현재 직무 및 향후 계획 모두에서 도입 불가",
+      "대안 B 형태로 기존 업무 도구(웹 AI 앱 또는 향후 AR/설계 툴체인) 내부에 무설정·평이한 영어·IT 승인 완료된 원클릭 점검 기능으로 통합될 경우에만 제한적 시도 가능",
+      "향후 부티크 펌에서 전담 소프트웨어 엔지니어를 고용해 복수 코딩 CLI를 운용할 경우 해당 실무자가 대안 B 수준의 도구를 평가할 여지는 있음"
+    ],
+    "dealbreakers": [
+      "git clone 및 Python CLI 터미널 실행 요구",
+      "V1-V5, C1-C7 등 학술적·추상적 5차원 온톨로지 용어 학습 요구",
+      "Windows 기반 AEC(Revit/Navisworks) 워크스테이션 환경 미지원 및 macOS 앱 번들 중심 설계",
+      "사내 IT 승인·규제 준수 검증 없는 로컬 스캐너 스크립트를 고객 도면·예산 PC에서 실행하는 보안 위험",
+      "복수 코딩 CLI나 로컬 규칙 파일 자체를 쓰지 않아 해결해야 할 선행 문제가 부재함"
+    ],
+    "ungrounded_assumptions": [
+      "프로필상 occupation이 architectural_or_engineering_manager(건축·BIM·LEED 중심)이므로, 표본 할당 라벨(us_swe_architect)과 달리 소프트웨어 엔지니어 경력을 창작하지 않았음",
+      "프로필에 AI 도구 사용 여부가 명시되어 있지 않아, 클라이언트 프레젠테이션·LEED 문서 요약에 브라우저 기반 ChatGPT/Claude를 가볍게 쓰는 수준과 Windows 기반 Revit 워크스테이션 및 사내 IT 통제 환경은 건축 엔지니어링 직무 맥락에서 보수적으로 추정함"
+    ]
+  }
+}

@@ -79,9 +79,14 @@ python3 "$HARNESS" run-fgi    --session <dir>/fgi/sessions/FGI-01.json --out <di
 
 ## 真实运行示例
 
-- [`examples/quest15/`](examples/quest15/) — 基于位置的微冒险 iOS 应用（十国运行实录）
-- [`examples/triproll/`](examples/triproll/) — 旅途共创胶卷 iOS 应用（十国运行实录）
-- [`examples/sample-personas.md`](examples/sample-personas.md) — 每国 n=1,000（seed 42）样本格式参考
+未经删改的 v2 / v2.1 决策与假设驱动 Research Ladder 实录（均包含 `decision.json`、事前封印 `hypotheses.json`、2-Pass 判定与子群体分化告警、6 门禁审计 `6/6 PASS`、可查询 `persona_pack.sqlite3` 及离线 `research_board.html`）与 Mode 1A 十国市场扫描：
+
+- [`examples/fandom-rp/`](examples/fandom-rp/) — **韩美 B2C 上线与 v2.1 Stage 2 变现及价格弹性阶梯**（韩国+美国 `n=100` 配额样本，3 档价格×5 种变现模型捕捉激励广告 `30.3%` 品牌折损流失 + 4 场 1:1 IDI）
+- [`examples/en-daily-life/`](examples/en-daily-life/) — **英语三国 3 日行为日记需求挖掘与 9 款候选应用淘汰赛**（美国+新加坡+印度 `n=200`，按事前封印门槛诚实否决全部 `0/9` 候选方案）
+- [`examples/hso-v3/`](examples/hso-v3/) — **开源开发者工具全 4 模式阶梯（问卷 + 1:1 IDI + 6 人 FGI）**（韩美工程师与 PM `n=50`，`92% no` 证伪全部 3 项创始人假设并转向 `/doctor` 一键插件）
+- [`examples/corp-llm-billing/`](examples/corp-llm-billing/) — **B2B 企业跨职级多利益相关者 LLM 采购与计费研究**（韩国高管/部门主管/IT研发/行政职员四层 `n=100`，披露重度 Agent API 成本与条款限制后 `52%` 立场转向混合部署 + 5 场跨职级 IDI）
+- [`examples/quest15/`](examples/quest15/) & [`examples/triproll/`](examples/triproll/) — Mode 1A 十国×1,000 人本地语言筛选精读与对抗评审
+- [`examples/sample-personas.md`](examples/sample-personas.md) — 所有配额（`quota.json`）与固定随机种子样本的确定性复现指南
 
 ## 注意事项与开源协议
 

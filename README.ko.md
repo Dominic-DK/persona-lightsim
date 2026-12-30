@@ -199,11 +199,14 @@ python3 "$PACK" query --pack _workspace/demo/persona_pack.sqlite3 --q hypothesis
 
 ## 실사용 산출물 예시
 
-v1 하네스로 수행한 무편집 10개국 리서치 런(감사 브리프, 10개국 리포트, 교차 종합, 적대 크리틱 판정):
+무편집 v2 / v2.1 결정·가설 기반 Research Ladder 실전 산출물(`decision.json`, 사전 봉인 `hypotheses.json`, 2-Pass 판정·서브그룹 분기 경보, `6/6 PASS` 함정 감사, 즉시 질의 가능한 `persona_pack.sqlite3`, 오프라인 `research_board.html` 포함) 및 Mode 1A 10개국 스캔 예시:
 
-- [`examples/quest15/`](examples/quest15/) — 위치 기반 마이크로 퀘스트 iOS 앱
-- [`examples/triproll/`](examples/triproll/) — 여행 공동 필름롤 iOS 앱
-- [`examples/sample-personas.md`](examples/sample-personas.md) — 국가당 n=1,000(seed 42) 표본 형식 예시
+- [`examples/fandom-rp/`](examples/fandom-rp/) — **한·미 B2C 출시 & v2.1 Stage 2 수익화·가격 탄력성 사다리** (한국·미국 `n=100` 할당 표본, `-45%/기준/+40%` 가격 탄력성·5종 수익모델 비교로 보상형 광고 브랜드 훼손 이탈 `30.3%` 포착 + 1:1 IDI 4건)
+- [`examples/en-daily-life/`](examples/en-daily-life/) — **영어권 3개국 행동 일지 기반 문제 발굴 & 9개 앱 후보 경합** (미국·싱가포르·인도 `n=200`, 앱 언급 없는 3일 일지 → 순서 편향 제거 9개 후보 브리프 → 사전 봉인 합격선 기준 `0/9` 정직 기각)
+- [`examples/hso-v3/`](examples/hso-v3/) — **오픈소스 개발 도구 4-Mode 풀 래더 (설문 + 1:1 IDI + 6인 FGI)** (한·미 개발자·인프라·PM `n=50`, 창업자 가설 3종 전원 기각 `no 92%` 및 6인 5라운드 FGI 동조 분리로 원클릭 `/doctor` 플러그인 피벗 도출)
+- [`examples/corp-llm-billing/`](examples/corp-llm-billing/) — **B2B 기업 직급별 다중 이해관계자 과금·도입 연구** (한국 임원/오너·팀장·IT/개발·일반사무 4개 직급 `n=100`, 헤비 에이전트 API 비용·약관 제약 브리핑 후 `52%` 입장 전환 및 하이브리드 분리 전략 도출 + 직급별 IDI 5건)
+- [`examples/quest15/`](examples/quest15/) & [`examples/triproll/`](examples/triproll/) — Mode 1A 10개국 × 1,000명 현지어 스크리닝·정독 및 적대 크리틱 판정
+- [`examples/sample-personas.md`](examples/sample-personas.md) — 모든 예제의 할당(`quota.json`) 및 시드 기반 표본 결정론 재현 가이드
 
 ## 주의·한계 및 출처
 

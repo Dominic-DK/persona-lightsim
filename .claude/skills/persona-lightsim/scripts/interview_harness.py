@@ -21,6 +21,7 @@ MarketFitLab '대한민국 퍼소나 데이터셋으로 사용자 조사하기 v
 from __future__ import annotations
 
 import argparse
+import glob
 import html
 import json
 import os
@@ -91,6 +92,21 @@ def cmd_init_study(args: argparse.Namespace) -> int:
         "before_decision": args.decision or "조사 전 초기 결정안",
         "after_decision_candidate": "",
         "decision_changes": [],
+        "conversion_separation_ledger": {
+            "synthetic_stated_intent": {
+                "adoption_yes_pct": None,
+                "paid_intent_pct": None,
+                "note": "합성 페르소나 진술 의향 신호 (실제 시장 구매 전환율 아님)",
+            },
+            "observed_real_conversion": {
+                "status": "UNMEASURED",
+                "actual_signup_rate_pct": None,
+                "actual_purchase_rate_pct": None,
+                "sample_n": None,
+                "channel_or_experiment": None,
+                "measured_at": None,
+            },
+        },
         "next_real_validations": [],
     }
 
@@ -612,32 +628,166 @@ def run_audit(study_dir: str, personas_path: str) -> Dict[str, Any]:
     decision_path = os.path.join(study_dir, "decision.json")
     decision_doc = json.load(open(decision_path, encoding="utf-8")) if os.path.exists(decision_path) else {}
 
-    # Gate 1: UUID & Identity Integrity (ID 날조 0건 강제)
+    # Gate 1: UUID, Missing-Response & Duplicate Integrity (ID 날조·UUID 누락·응답 누락·중복 0건 강제)
     id_errors: List[str] = []
     checked_refs = 0
+    survey_missing_count = 0
+    survey_duplicate_count = 0
     if survey_agg and survey_agg.get("id_violation_count", 0) > 0:
-        id_errors.extend(survey_agg.get("id_violations") or ["survey id violation"])
+        for v in survey_agg.get("id_violations") or ["survey id violation"]:
+            if v not in id_errors:
+                id_errors.append(v)
 
     def _check_ref(src: str, idx_val: Any, uuid_val: Any) -> None:
         nonlocal checked_refs
         checked_refs += 1
-        if idx_val is None or int(idx_val) not in by_idx:
+        try:
+            i_int = int(idx_val) if idx_val is not None else None
+        except (ValueError, TypeError):
+            id_errors.append(f"{src}: 정수가 아닌 persona_idx={idx_val}")
+            return
+        if i_int is None or i_int not in by_idx:
             id_errors.append(f"{src}: 존재하지 않는 persona_idx={idx_val}")
             return
-        real_uuid = str(by_idx[int(idx_val)].get("uuid") or "")
-        if not uuid_val:
-            id_errors.append(f"{src}: persona_uuid 누락 (idx={idx_val})")
-        elif real_uuid and str(uuid_val) != real_uuid:
-            id_errors.append(f"{src}: uuid 불일치 (got={uuid_val}, expected={real_uuid})")
+        real_uuid = str(by_idx[i_int].get("uuid") or "").strip()
+        got_uuid = str(uuid_val or "").strip()
+        if not got_uuid:
+            id_errors.append(f"{src}: persona_uuid 누락 (idx={i_int})")
+        elif real_uuid and got_uuid != real_uuid:
+            id_errors.append(f"{src}: uuid 불일치 (got={got_uuid}, expected={real_uuid})")
 
+    # 1a) Raw Survey Judgments Direct Verification (pass1 & pass2)
+    judg_dir = os.path.join(study_dir, "judgments")
+    if os.path.isdir(judg_dir):
+        for pass_name in ("pass1", "pass2"):
+            pfiles = sorted(glob.glob(os.path.join(judg_dir, f"{pass_name}_*.jsonl")))
+            if not pfiles:
+                continue
+            seen_p_idxs: Dict[int, str] = {}
+            seen_p_uuids: Dict[str, str] = {}
+            for pf in pfiles:
+                bfn = os.path.basename(pf)
+                for ln, raw in enumerate(open(pf, encoding="utf-8"), 1):
+                    line = raw.strip()
+                    if not line:
+                        continue
+                    loc = f"SURVEY:{pass_name}:{bfn}:{ln}"
+                    try:
+                        jr = json.loads(line)
+                    except json.JSONDecodeError as exc:
+                        id_errors.append(f"{loc}: JSON 파싱 실패 ({exc})")
+                        continue
+                    raw_idx = jr.get("idx", jr.get("persona_idx"))
+                    raw_uid = jr.get("uuid")
+                    _check_ref(loc, raw_idx, raw_uid)
+                    try:
+                        i_int = int(raw_idx)
+                        if i_int in seen_p_idxs:
+                            survey_duplicate_count += 1
+                            id_errors.append(f"{loc}: 중복 idx={i_int} (최초={seen_p_idxs[i_int]})")
+                        else:
+                            seen_p_idxs[i_int] = loc
+                    except (ValueError, TypeError):
+                        pass
+                    uid_s = str(raw_uid or "").strip()
+                    if uid_s:
+                        if uid_s in seen_p_uuids:
+                            survey_duplicate_count += 1
+                            id_errors.append(f"{loc}: 중복 uuid={uid_s} (최초={seen_p_uuids[uid_s]})")
+                        else:
+                            seen_p_uuids[uid_s] = loc
+            if by_idx:
+                missing_for_pass = sorted(set(by_idx.keys()) - set(seen_p_idxs.keys()))
+                if missing_for_pass:
+                    survey_missing_count += len(missing_for_pass)
+                    preview = ",".join(map(str, missing_for_pass[:10]))
+                    id_errors.append(
+                        f"SURVEY:{pass_name}: 표본 응답 누락 {len(missing_for_pass)}건 (idx={preview}{'...' if len(missing_for_pass) > 10 else ''})"
+                    )
+
+    # 1b) Stage 2 Monetization Ladder Direct Verification (when present)
+    s2_spec_path = os.path.join(study_dir, "stage2_monetization", "ladder_spec.json")
+    s2_judg_dir = os.path.join(study_dir, "stage2_monetization", "judgments")
+    if os.path.exists(s2_spec_path) and os.path.isdir(s2_judg_dir):
+        s2_spec = json.load(open(s2_spec_path, encoding="utf-8"))
+        s2_targets = [int(x) for x in (s2_spec.get("target_idxs") or [])]
+        lfiles = sorted(glob.glob(os.path.join(s2_judg_dir, "ladder_*.jsonl")))
+        if lfiles:
+            seen_l_idxs: Dict[int, str] = {}
+            seen_l_uuids: Dict[str, str] = {}
+            for lf in lfiles:
+                bfn = os.path.basename(lf)
+                for ln, raw in enumerate(open(lf, encoding="utf-8"), 1):
+                    line = raw.strip()
+                    if not line:
+                        continue
+                    loc = f"STAGE2:{bfn}:{ln}"
+                    try:
+                        lr = json.loads(line)
+                    except json.JSONDecodeError as exc:
+                        id_errors.append(f"{loc}: JSON 파싱 실패 ({exc})")
+                        continue
+                    raw_idx = lr.get("idx", lr.get("persona_idx"))
+                    raw_uid = lr.get("uuid")
+                    _check_ref(loc, raw_idx, raw_uid)
+                    try:
+                        i_int = int(raw_idx)
+                        if i_int in seen_l_idxs:
+                            survey_duplicate_count += 1
+                            id_errors.append(f"{loc}: 중복 idx={i_int} (최초={seen_l_idxs[i_int]})")
+                        else:
+                            seen_l_idxs[i_int] = loc
+                    except (ValueError, TypeError):
+                        pass
+                    uid_s = str(raw_uid or "").strip()
+                    if uid_s:
+                        if uid_s in seen_l_uuids:
+                            survey_duplicate_count += 1
+                            id_errors.append(f"{loc}: 중복 uuid={uid_s} (최초={seen_l_uuids[uid_s]})")
+                        else:
+                            seen_l_uuids[uid_s] = loc
+            missing_s2 = sorted(set(s2_targets) - set(seen_l_idxs.keys()))
+            if missing_s2:
+                survey_missing_count += len(missing_s2)
+                id_errors.append(f"STAGE2: 대상 페르소나 응답 누락 {len(missing_s2)}건 (idx={missing_s2[:10]})")
+
+    # 1c) IDI, FGI (pre/rounds/post) & Distilled Cards Verification
+    seen_idi_ids: set = set()
     for d in idi_docs:
-        _check_ref(f"IDI:{d.get('interview_id')}", d.get("persona_idx"), d.get("persona_uuid"))
+        iid = str(d.get("interview_id") or "")
+        if iid in seen_idi_ids:
+            id_errors.append(f"IDI:{iid}: 중복 interview_id")
+        seen_idi_ids.add(iid)
+        _check_ref(f"IDI:{iid}", d.get("persona_idx"), d.get("persona_uuid"))
     for f in fgi_docs:
+        sid = f.get("session_id")
+        pre_seats = []
         for st in f.get("pre_stances") or []:
-            _check_ref(f"FGI:{f.get('session_id')}:pre:{st.get('seat')}", st.get("persona_idx"), st.get("persona_uuid"))
+            pre_seats.append(str(st.get("seat") or ""))
+            _check_ref(f"FGI:{sid}:pre:{st.get('seat')}", st.get("persona_idx"), st.get("persona_uuid"))
+        if len(pre_seats) != len(set(pre_seats)):
+            id_errors.append(f"FGI:{sid}: pre_stances 좌석 중복")
         for rd in f.get("rounds") or []:
             for ut in rd.get("utterances") or []:
-                _check_ref(f"FGI:{f.get('session_id')}:r{rd.get('round')}:{ut.get('seat')}", ut.get("persona_idx"), ut.get("persona_uuid"))
+                _check_ref(f"FGI:{sid}:r{rd.get('round')}:{ut.get('seat')}", ut.get("persona_idx"), ut.get("persona_uuid"))
+        post_seats = []
+        for pst in f.get("post_stances") or []:
+            post_seats.append(str(pst.get("seat") or ""))
+            _check_ref(f"FGI:{sid}:post:{pst.get('seat')}", pst.get("persona_idx"), pst.get("persona_uuid"))
+        if len(post_seats) != len(set(post_seats)):
+            id_errors.append(f"FGI:{sid}: post_stances 좌석 중복")
+        if pre_seats and set(pre_seats) != set(post_seats):
+            id_errors.append(f"FGI:{sid}: pre_stances와 post_stances 좌석 불일치 ({sorted(set(pre_seats) ^ set(post_seats))})")
+
+    cards_path = os.path.join(study_dir, "cards.json")
+    if os.path.exists(cards_path):
+        cdoc = json.load(open(cards_path, encoding="utf-8"))
+        clist = cdoc.get("cards") if isinstance(cdoc, dict) else cdoc
+        for c in clist or []:
+            cid = c.get("card_id") or c.get("segment")
+            for ei, ev in enumerate(c.get("evidence") or []):
+                if ev.get("persona_idx") is not None or ev.get("persona_uuid") is not None:
+                    _check_ref(f"CARD:{cid}:ev{ei}", ev.get("persona_idx"), ev.get("persona_uuid"))
 
     g1_pass = len(id_errors) == 0 and (checked_refs > 0 or survey_agg is not None)
 
@@ -717,7 +867,7 @@ def run_audit(study_dir: str, personas_path: str) -> Dict[str, Any]:
             elif conf > len(posts) / 2:
                 fgi_conformity_alerts.append(f"{f.get('session_id')}: 단순 집단 동조({conf}/{len(posts)}) 과다")
 
-    # Gate 6: Fact-Check & Epistemic Hygiene
+    # Gate 6: Fact-Check, Epistemic Hygiene & Synthetic-vs-Real Conversion Separation
     fc_items = fact_doc.get("items") or []
     fc_errors = [
         f"잘못된 팩트체크 상태: {it.get('status')}"
@@ -726,12 +876,36 @@ def run_audit(study_dir: str, personas_path: str) -> Dict[str, Any]:
     ]
     has_real_next = len(decision_doc.get("next_real_validations") or []) > 0
     has_epistemic = "가설" in str(decision_doc.get("epistemic_label") or "")
+
+    conv_ledger = (
+        decision_doc.get("conversion_separation_ledger")
+        or (survey_agg or {}).get("intent_vs_real_conversion")
+        or {}
+    )
+    obs_real = conv_ledger.get("observed_real_conversion") or {}
+    if (
+        obs_real.get("actual_purchase_rate") is not None
+        or obs_real.get("actual_purchase_rate_pct") is not None
+    ) and not obs_real.get("sample_n"):
+        fc_errors.append("실제 구매율(actual_purchase_rate)이 기록되었으나 실측 표본 수(sample_n) 근거가 누락됨 (합성 의향 혼입 금지)")
+
+    s2_agg_path = os.path.join(study_dir, "stage2_monetization", "aggregate", "ladder_aggregate.json")
+    s2_sig_disclaimed = True
+    if os.path.exists(s2_agg_path):
+        s2_agg = json.load(open(s2_agg_path, encoding="utf-8"))
+        mcn = s2_agg.get("vs_stage1_cash_mcnemar") or {}
+        if mcn.get("is_real_market_significance") is True:
+            fc_errors.append("Stage 2 합성 McNemar 검정을 실제 시장 통계 유의성(is_real_market_significance=True)으로 오기함")
+            s2_sig_disclaimed = False
+
     g6_pass = len(fc_errors) == 0 and has_epistemic
 
     gates = {
         "G1_uuid_integrity": {
             "pass": g1_pass,
             "checked_refs": checked_refs,
+            "survey_missing_count": survey_missing_count,
+            "survey_duplicate_count": survey_duplicate_count,
             "error_count": len(id_errors),
             "errors": id_errors,
         },
@@ -767,6 +941,8 @@ def run_audit(study_dir: str, personas_path: str) -> Dict[str, Any]:
             "fact_check_count": len(fc_items),
             "fact_check_status_counts": dict(Counter(it.get("status") for it in fc_items)),
             "has_next_real_validations": has_real_next,
+            "synthetic_vs_real_conversion_separated": bool(conv_ledger),
+            "stage2_synthetic_significance_disclaimed": s2_sig_disclaimed,
             "errors": fc_errors,
         },
     }
@@ -803,7 +979,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
         "",
         "| 게이트 | 판정 | 요약 |",
         "|---|---|---|",
-        f"| G1 UUID 실물 정합성 | {'PASS' if g['G1_uuid_integrity']['pass'] else 'FAIL'} | 검증 참조 {g['G1_uuid_integrity']['checked_refs']}건, 오류 {g['G1_uuid_integrity']['error_count']}건 |",
+        f"| G1 UUID·누락·중복 정합성 | {'PASS' if g['G1_uuid_integrity']['pass'] else 'FAIL'} | 검증 참조 {g['G1_uuid_integrity']['checked_refs']}건, 누락 {g['G1_uuid_integrity']['survey_missing_count']}건, 중복 {g['G1_uuid_integrity']['survey_duplicate_count']}건, 오류 {g['G1_uuid_integrity']['error_count']}건 |",
         f"| G2 인용·프로필 근거 | {'PASS' if g['G2_quote_grounding']['pass'] else 'FAIL'} | 인용 검증 {g['G2_quote_grounding']['quote_checks']}건, 오류 {g['G2_quote_grounding']['error_count']}건 |",
         f"| G3 서브그룹 분포 가시화 | {'PASS' if g['G3_subgroup_distribution']['pass'] else 'FAIL'} | 분포 분기 경보 {g['G3_subgroup_distribution']['divergence_alert_count']}건 |",
         f"| G4 모델 수렴도 검사 | {'WARN' if g['G4_model_convergence']['warning'] else 'PASS'} | IDI Jaccard={g['G4_model_convergence']['idi_mean_jaccard']}, FGI Jaccard={g['G4_model_convergence']['fgi_mean_jaccard']} |",
@@ -835,6 +1011,7 @@ def cmd_render_board(args: argparse.Namespace) -> int:
     stakeholders = _read_opt("stakeholders.json", {"groups": []})
     fact_check = _read_opt("fact_check.json", {"items": []})
     agg = _read_opt("aggregate/pass2_aggregate.json", None) or _read_opt("aggregate/pass1_aggregate.json", {})
+    stage2_ladder = _read_opt("stage2_monetization/aggregate/ladder_aggregate.json", None)
     audit = _read_opt("audit/audit_report.json", None) or run_audit(study_dir, args.personas)
 
     idi_docs = []
@@ -859,6 +1036,7 @@ def cmd_render_board(args: argparse.Namespace) -> int:
         "stakeholders": stakeholders,
         "fact_check": fact_check,
         "aggregate": agg,
+        "stage2_ladder": stage2_ladder,
         "audit": audit,
         "idi": idi_docs,
         "fgi": fgi_docs,
@@ -985,14 +1163,35 @@ document.querySelectorAll('nav.tabs button').forEach(btn => {{
     </div>`).join('');
   const nexts = (D.decision.next_real_validations || []).map((n,i) => `<li><strong>0${{i+1}}</strong> ${{esc(typeof n==='string'?n:`${{n.question}} — ${{n.method}} (${{n.hypothesis||''}})`)}}</li>`).join('') || '<li class="muted">아직 실제 검증 항목이 등록되지 않았습니다.</li>';
 
+  const nTot = Math.max(D.aggregate?.n || 1, 1);
+  const ad = D.aggregate?.adoption || {{}};
+  const pay = D.aggregate?.payment || {{}};
+  const synYesPct = (((ad.yes || 0) / nTot) * 100).toFixed(1);
+  const synPaidPct = ((((pay.lifetime || 0) + (pay.monthly || 0) + (pay.paid || 0)) / nTot) * 100).toFixed(1);
+  const realObs = (D.decision?.conversion_separation_ledger?.observed_real_conversion) || (D.aggregate?.intent_vs_real_conversion?.observed_real_conversion) || {{}};
+  const realAdoptTxt = realObs.actual_signup_rate_pct != null ? `${{esc(realObs.actual_signup_rate_pct)}}% (n=${{esc(realObs.sample_n)}})` : (realObs.actual_adoption_rate != null ? `${{esc((realObs.actual_adoption_rate*100).toFixed(1))}}% (n=${{esc(realObs.sample_n)}})` : '미측정 (UNMEASURED)');
+  const realBuyTxt = realObs.actual_purchase_rate_pct != null ? `${{esc(realObs.actual_purchase_rate_pct)}}% (n=${{esc(realObs.sample_n)}})` : (realObs.actual_purchase_rate != null ? `${{esc((realObs.actual_purchase_rate*100).toFixed(1))}}% (n=${{esc(realObs.sample_n)}})` : '미측정 (UNMEASURED)');
+  const s2Warn = D.stage2_ladder?.vs_stage1_cash_mcnemar ? `<div class="alert-box" style="margin-top:12px;">⚠️ <strong>가격 실험 해석 주의:</strong> Stage 2 Exact McNemar <code>p=${{esc(D.stage2_ladder.vs_stage1_cash_mcnemar.exact_two_sided_p)}}</code>는 동일 LLM 합성 응답 간 프롬프트 조건 민감도일 뿐 <strong>실제 시장의 통계적 유의성이 아닙니다.</strong> 실제 페이월·결제 전환율은 반드시 분리 측정하세요.</div>` : '';
+
   el.innerHTML = `
     <div class="card" style="margin-bottom:18px;">
       <h3>결정안 변화 (Decision Delta · 검증 전 후보)</h3>
       <div class="delta-box">
-        <div class="card" style="background:var(--panel2);"><div class="muted">조사 전 결정안</div><div style="font-weight:700;margin-top:4px;">${{esc(D.decision.before_decision || D.decision.decision_question)}}</div></div>
+        <div class="card" style="background:var(--panel2);"><div class="muted">조사 전 결정안</div><div style="font-weight:700;margin-top:4px;">${{esc(D.decision.before_decision || D.decision.decision_question || D.decision.decision_before || D.decision.decision)}}</div></div>
         <div style="font-size:24px;text-align:center;color:var(--accent);">→</div>
-        <div class="card" style="background:var(--panel2);border-color:var(--accent);"><div class="muted">조사 후 결정안 후보 (실제 검증 전)</div><div style="font-weight:700;margin-top:4px;">${{esc(D.decision.after_decision_candidate || '조사 신호 종합 중')}}</div></div>
+        <div class="card" style="background:var(--panel2);border-color:var(--accent);"><div class="muted">조사 후 결정안 후보 (실제 검증 전)</div><div style="font-weight:700;margin-top:4px;">${{esc(D.decision.after_decision_candidate || D.decision.decision_after_candidate || '조사 신호 종합 중')}}</div></div>
       </div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <h3>합성 진술 의향 vs 실제 시장 구매율 분리 원장 (Synthetic Intent != Real Conversion)</h3>
+      <table>
+        <thead><tr><th>지표 구분</th><th>합성 페르소나 진술 신호 (Synthetic Stated Intent)</th><th>실제 시장 실측치 (Observed Real Conversion)</th><th>해석 규율</th></tr></thead>
+        <tbody>
+          <tr><td><strong>채택·가입</strong></td><td><code>yes ${{synYesPct}}%</code> (n=${{esc(D.aggregate?.n || 0)}})</td><td><span class="badge b-warn">${{realAdoptTxt}}</span></td><td class="muted">합성 채택 의향은 문제 공감도 필터일 뿐 실제 가입률과 동일시 금지</td></tr>
+          <tr><td><strong>유료 구매·결제</strong></td><td><code>paid/sub/lifetime ${{synPaidPct}}%</code> (n=${{esc(D.aggregate?.n || 0)}})</td><td><span class="badge b-warn">${{realBuyTxt}}</span></td><td class="muted">합성 지불 의향(WTP)과 실제 결제 전환율은 반드시 별도 슬롯에 분리 기록</td></tr>
+        </tbody>
+      </table>
+      ${{s2Warn}}
     </div>
     <div class="card" style="margin-bottom:18px;">
       <h3>사전 봉인 가설 스코어카드</h3>

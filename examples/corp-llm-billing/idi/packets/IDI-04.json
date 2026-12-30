@@ -1,0 +1,141 @@
+{
+  "interview_id": "IDI-04",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "isolation_contract": {
+    "single_persona_only": true,
+    "cross_interviewee_visibility": false,
+    "forbid_profile_fabrication": true,
+    "allow_dont_know": true
+  },
+  "persona_ref": {
+    "idx": 21,
+    "uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+    "persona_name": "고상수",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner"
+  },
+  "profile": {
+    "uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+    "professional_persona": "고상수 씨는 전문 공사업체 대표로서 도면의 수치보다는 현장의 공기와 공간의 효율성을 먼저 살피며, 거친 현장 인부들의 마음을 다독여 공기를 맞추는 유연한 리더십을 발휘합니다. 고상수 씨는 나주 외곽에 본인의 예술적 철학을 담은 작은 건축 실험실을 짓고 후배들을 양성하는 은퇴 후의 삶을 구체적으로 그려나가고 있습니다.",
+    "sports_persona": "고상수 씨는 직접 땀 흘리는 운동보다는 거실 소파에 깊숙이 파묻혀 TV로 중계되는 스포츠 경기를 관람하며 전술적인 흐름을 분석하는 시간을 즐깁니다. 고상수 씨는 경기 중간중간 나오는 선수들의 심리전에 몰입하며 혼자만의 짜릿한 쾌감을 느낍니다.",
+    "arts_persona": "고상수 씨는 늦은 밤 서재의 불을 켜고 복잡한 전략 시뮬레이션 게임 속 세상에 몰입하며 현실의 압박감을 잊어냅니다. 고상수 씨는 정형화된 건축 양식에서 벗어나 공간이 주는 여백과 묘한 분위기에 매료되어 자신만의 예술적 영감을 수집합니다.",
+    "travel_persona": "고상수 씨는 주말이면 홀로 차를 몰아 전라남도 곳곳에 숨겨진 드라마 촬영지를 찾아다니며 정적인 고립을 만끽합니다. 고상수 씨는 유명 관광지의 북적임 없이 조용히 풍경 속에 머물며 그 장소가 품은 서사와 분위기를 기록합니다.",
+    "culinary_persona": "고상수 씨는 나주 곰탕 거리의 정취가 살아있는 한식당에서 고기 없는 깔끔한 찬 위주의 식사를 즐기며, 저녁에는 단골 주점에서 가벼운 술잔을 기울입니다. 고상수 씨는 배달 음식의 편리함보다는 직접 식당을 찾아가 주인과 짧은 안부를 나누는 외식의 과정에서 더 큰 만족을 얻습니다.",
+    "family_persona": "고상수 씨는 배우자와 자녀들이 함께 사는 단독주택에서 권위적인 아버지보다는 다정하고 부드러운 조언자로서의 역할을 수행합니다. 고상수 씨는 집안의 정리정돈에는 다소 무심해 가족들의 잔소리를 듣기도 하지만, 특유의 온화한 성격으로 집안의 분위기를 평온하게 유지합니다.",
+    "persona": "고상수 씨는 공학적 전문성과 예술적 감수성을 동시에 지닌 채, 나주의 여백 속에서 자신만의 건축 철학을 완성해가는 낭만적인 기업가입니다.",
+    "cultural_background": "나주 곰탕 거리의 오래된 정취와 빛가람 혁신도시의 계획된 정갈함을 동시에 품고 살아가며, 공학적 논리보다는 공간이 주는 분위기와 여백의 미에 더 마음을 둡니다.",
+    "skills_and_expertise": "전문 공사업체 대표로서 도면의 수치 너머에 있는 공간의 효율성을 짚어내며, 현장 인부들의 고충을 세밀하게 살펴 공기를 맞추는 유연한 소통 능력을 갖췄습니다.",
+    "skills_and_expertise_list": "['특수 구조물 시공 설계', '현장 인력 관리 및 갈등 중재', '건축 관련 법규 해석', '공정 효율화 전략 수립']",
+    "hobbies_and_interests": "혼자 차를 몰아 전남 곳곳의 드라마 촬영지를 찾아다니며 정적인 시간을 보내거나, 밤늦게 서재에서 전략 시뮬레이션 게임에 몰두하며 일상의 긴장을 해소합니다.",
+    "hobbies_and_interests_list": "['전남 지역 드라마 촬영지 답사', '문명 시리즈 같은 전략 시뮬레이션 게임', '나주 영산강변 느릿한 산책', '단골 주점에서의 가벼운 반주와 담소']",
+    "career_goals_and_ambitions": "회사의 외형적 성장보다는 나주 외곽에 본인의 예술적 취향을 담은 작은 건축 실험실을 짓고, 은퇴 후 후배들에게 기술과 철학을 나누는 삶을 준비합니다.",
+    "sex": "남자",
+    "age": 56,
+    "marital_status": "배우자있음",
+    "military_status": "비현역",
+    "family_type": "배우자·자녀와 거주",
+    "housing_type": "단독주택",
+    "education_level": "대학원",
+    "bachelors_field": "공학·제조·건설",
+    "occupation": "기업 대표이사",
+    "district": "전라남-나주시",
+    "province": "전라남",
+    "country": "대한민국",
+    "idx": 21,
+    "persona_name": "고상수",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner",
+    "quota_label": "임원·대표이사·오너"
+  },
+  "guide": {
+    "study_id": "corp-llm-billing",
+    "solution_alternatives": [
+      "대안 1 (personal_sub_shadow): 직원 개인 구독(월 20달러) 각자 사용 또는 법인카드 실비 지원",
+      "대안 2 (team_enterprise_sub): 기업용 팀·엔터프라이즈 정액 구독(인당 월 20-25달러+, 학습 미사용·관리 콘솔 포함)",
+      "대안 3 (pure_api_payg): 전사 사내 시스템·게이트웨이를 통한 순수 API 종량제 직접 서빙",
+      "대안 4 (hybrid_sub_plus_api): 하이브리드 분리(인간 업무 보조 UI는 팀/엔터프라이즈 정액 구독, 사내 자동화·고객 서빙 백엔드만 API 키 분리)",
+      "대안 5 (no_adoption_or_block): 비용·보안 불확실성으로 도입 보류 또는 사내 차단 유지"
+    ],
+    "sections": [
+      {
+        "stage": "1_recent_experience",
+        "title": "최근 업무 중 AI 도구 활용 및 비용·보안 경험 회상 (해법 언급 금지)",
+        "questions": [
+          {
+            "id": "Q1",
+            "hypothesis_id": "H1",
+            "text": "가장 최근에 회사 업무나 팀 운영 과정에서 ChatGPT나 Claude 같은 생성형 AI 도구를 쓰거나 도입 논의가 나왔을 때를 떠올려 주세요. 어떤 계기로 시작했고 결제나 계정 관리는 어떻게 이뤄졌나요?"
+          }
+        ]
+      },
+      {
+        "stage": "2_awareness_and_pain",
+        "title": "과금 구조 및 적법 서빙·약관 제약 사전 인지 점검",
+        "questions": [
+          {
+            "id": "Q2",
+            "hypothesis_id": "H1",
+            "text": "현재 시점에서 정액 구독제와 종량제 API의 비용 차이, 그리고 개인·팀 구독 계정을 회사 시스템이나 여러 직원에게 연결해 쓸 때의 약관 및 보안 제약을 어느 정도 알고 계신가요?"
+          },
+          {
+            "id": "Q3",
+            "hypothesis_id": "H2",
+            "text": "지금 회사에서 AI 도구를 공식 도입하거나 확대할 때 본인 직급 입장에서 가장 걱정되는 걸림돌은 무엇인가요?"
+          }
+        ]
+      },
+      {
+        "stage": "3_fact_brief_and_alternatives",
+        "title": "사실 브리프(비용 현실 + 적법 서빙 경계) 제공 후 5개 대안 비교",
+        "questions": [
+          {
+            "id": "Q4",
+            "hypothesis_id": "H3",
+            "text": "헤비 사용 구간(코딩 에이전트·반복 자동화)에서는 동일 사용량 기준 API 비용이 월 정액 구독보다 수십 배에서 수백 배까지 늘어날 수 있는 반면, 라이트 사무직은 API가 더 저렴할 수 있고, 개인·팀 구독 공유나 백엔드 서빙은 약관 위반이며 대고객·사내 시스템 서빙은 API가 필요하다는 사실을 알고 난 뒤 기존 선택이나 도입 의향이 바뀌셨나요?"
+          },
+          {
+            "id": "Q5",
+            "hypothesis_id": "H4",
+            "text": "개인 구독 실비 지원, 기업용 팀·엔터프라이즈 정액 구독, 전사 순수 API 종량제, 하이브리드(사람은 팀 구독 + 서빙·자동화만 API), 도입 보류 중 현재 회사에 가장 현실적인 선택지와 절대 수용할 수 없는 조건을 말씀해 주세요."
+          }
+        ]
+      }
+    ]
+  },
+  "transcript_output_schema": {
+    "interview_id": "IDI-04",
+    "persona_idx": 21,
+    "persona_uuid": "c07b3d6279da48479ada3a4e2ef4cfce",
+    "persona_name": "고상수",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner",
+    "one_liner": "핵심 한마디 (응답자 원문 인용)",
+    "turns": [
+      {
+        "turn": 1,
+        "interviewer": "질문",
+        "respondent": "응답자 1인칭 발화",
+        "probe_reason": "왜 이 꼬리 질문을 던졌는가",
+        "codes": [
+          {
+            "type": "code|opportunity|caution|gap",
+            "label": "짧은 코드",
+            "quote": "발화 내 원문 인용"
+          }
+        ]
+      }
+    ],
+    "stance_summary": {
+      "adoption": "yes|maybe|no",
+      "conditions": [
+        "수용 조건"
+      ],
+      "dealbreakers": [
+        "거부선"
+      ],
+      "ungrounded_assumptions": [
+        "프로필에 없어 추정한 요소가 있으면 정직하게 기록"
+      ]
+    }
+  }
+}

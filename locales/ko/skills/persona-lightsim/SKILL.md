@@ -90,7 +90,7 @@ python3 "$SCRIPTS/aggregate_judgments.py" \
   --hypotheses <run dir>/hypotheses.json \
   --out <run dir>/aggregate --expected-n <표본수>
 ```
-게이트 조건: 스키마 유효율 ≥95%, **ID/UUID 위반 0건**, 기대 인원 ≥95%. 산출물 중 `pass1_opinion_summary.md`는 유도 표현 없는 중립 분포 메모로 2차 패스 재주입에 사용한다.
+게이트 조건: **스키마 유효율 100%(`--max-missing-rate 0.0` 기본값)**, **누락 응답 0건**, **`idx`/`uuid` 중복 0건**, **UUID 누락·불일치·날조 0건**. 집계 산출물(`intent_vs_real_conversion`)은 합성 진술 구매·채택 의향과 실제 시장 구매율(`UNMEASURED`)을 별도 슬롯으로 분리 기록한다. `pass1_opinion_summary.md`는 유도 표현 없는 중립 분포 메모로 2차 패스 재주입에 사용한다.
 
 ### 4단: 여론 재주입 (2-pass, mean-field)
 같은 슬라이스에 `pass1_opinion_summary.md`를 추가해 재판정한다. 2차 스키마는 1차 + `"opinion_shift": "none|softened|hardened"` + `"shift_reason"`. 변화율이 0% 또는 100%면 프롬프트 점검 후 재실행한다.
@@ -122,7 +122,29 @@ python3 "$SCRIPTS/interview_harness.py" render-board \
 | 상황 | 처리 |
 |---|---|
 | 가이드 린트 FAIL | 유도 표현/선제시/기각선 누락 수정 후 재린트 (통과 전 표본 판정 금지) |
-| UUID/idx 불일치 또는 날조 ≥1건 | 즉시 FAIL — 해당 배치 폐기 후 원문 `idx`/`uuid` 그대로 재스폰 |
+| UUID 누락·불일치·날조, 응답 누락, `idx`/`uuid` 중복 ≥1건 | 즉시 FAIL — 해당 배치 폐기 후 원문 `idx`/`uuid` 1:1 전수 일치로 재스폰 |
+| 합성 구매 의향·가격 실험 `p`-값 기록 시 | 합성 진술 의향과 실제 구매율(`observed_real_conversion: UNMEASURED`)을 반드시 분리 기록하며, 합성 McNemar `p`를 실제 시장 통계 유의성으로 해석 금지 |
 | 모델 수렴 경고 (`convergence.warning=true`) | 리포트·보드에 명시 경고 + 실제 사용자 인터뷰 검증 항목에 최우선 등재 |
 | 분포 분기 경보 발생 | 전체 평균 단독 인용 금지 — 분기 축별 수치 병기 및 `persona-idi` 심층 확인 |
 | 2차 변화율 0% 또는 100% | 중립 재주입 문구 점검 후 1회 재실행, 반복 시 경고 명시 |
+
+## Stage 2 (v2.1): 가격 탄력성 & 수익모델 분기 사다리 (`scripts/monetization_ladder.py`)
+
+Stage 1(Pass 2 균형)에서 활성·관심층과 무료 잠식 신호를 확인한 뒤, **3단계 가격 탄력성**(인하안 / 기준안 / 품질 입증 인상안)과 **5종 수익모델**(`free_rewarded_ad`, `micro_credit`, `subscription`, `lifetime`, `free_only`/`reject`)을 쌍대 비교한다:
+
+```bash
+python3 "$SCRIPTS/monetization_ladder.py" prepare \
+  --personas <run dir>/personas/<study>.jsonl \
+  --baseline-judgments <run dir>/judgments --baseline-pass pass2 \
+  --config <run dir>/monetization_config.json --scope active_only \
+  --out <run dir>/stage2_monetization
+
+python3 "$SCRIPTS/monetization_ladder.py" aggregate \
+  --personas <run dir>/personas/<study>.jsonl \
+  --baseline-judgments <run dir>/judgments --baseline-pass pass2 \
+  --ladder-judgments <run dir>/stage2_monetization/judgments \
+  --spec <run dir>/stage2_monetization/ladder_spec.json \
+  --out <run dir>/stage2_monetization/aggregate
+```
+
+집계 결과는 가격별 합성 의향 상대 지수, 보상형 광고 바이럴 대 브랜드 훼손 이탈률(`churn_brand_damage`), 무료 한도 역설 비율(`free_limit_paradox`), 동일 모델 내 합성 프롬프트 쌍대 민감도(`Exact McNemar p`, `is_real_market_significance: false` 고정), 합성 구매 의향 대 실제 구매율 분리 원장(`intent_vs_real_conversion`), 그리고 Stage 3 `persona-idi` 우선 대상(`stage3_idi_recommended_idxs`)을 산출한다.

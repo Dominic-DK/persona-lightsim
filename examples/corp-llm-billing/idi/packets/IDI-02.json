@@ -1,0 +1,141 @@
+{
+  "interview_id": "IDI-02",
+  "epistemic_label": "합성 응답 · 검증 전 가설",
+  "isolation_contract": {
+    "single_persona_only": true,
+    "cross_interviewee_visibility": false,
+    "forbid_profile_fabrication": true,
+    "allow_dont_know": true
+  },
+  "persona_ref": {
+    "idx": 18,
+    "uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+    "persona_name": "류광수",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner"
+  },
+  "profile": {
+    "uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+    "professional_persona": "류광수 씨는 창원 물류센터 현장에서 작업복 차림으로 노동자들과 믹스커피를 마시며 갈등을 중재하는 유연한 임원입니다. 류광수 씨는 운송 경로가 꼬여 아수라장이 된 상황에서도 당황하지 않고 빠르게 우회로를 찾아내 해결하는 실무 능력을 보여주지만, 정작 본인의 책상 위 서류 뭉치는 늘 무질서하게 쌓여 있습니다.",
+    "sports_persona": "류광수 씨는 주말이면 가족들의 손에 이끌려 마산 무학산 둘레길을 천천히 걸으며 이름 모를 들꽃과 나무의 변화를 관찰합니다. 류광수 씨는 숨이 턱까지 차오르는 격렬한 운동보다는 땀이 살짝 배어 나올 정도의 느긋한 산책을 즐기며 복잡한 머릿속을 비워냅니다.",
+    "arts_persona": "류광수 씨는 대학 시절 전공한 인문학적 소양을 바탕으로 퇴근길 단골 이자카야에서 혼자만의 사색에 잠기며 삶의 철학을 정리합니다. 류광수 씨는 최신 유행하는 전시회보다는 오래된 헌책방에서 먼지 쌓인 시집을 뒤적이며 문장 하나하나를 곱씹는 시간을 소중히 여깁니다.",
+    "travel_persona": "류광수 씨는 휴가철이면 가족들과 함께 강원도 평창의 울창한 숲이나 제주도의 고요한 오름을 찾아가 풍경을 멍하니 바라보는 여행을 떠납니다. 류광수 씨는 빡빡한 여행 일정표를 짜는 대신, 발길 닿는 대로 걷다가 마음에 드는 벤치가 보이면 한참을 앉아 쉬어가는 느린 여행을 추구합니다.",
+    "culinary_persona": "류광수 씨는 주 5회 이상 외식을 하며, 기름진 고기보다는 정갈한 나물 반찬과 찌개가 나오는 한정식집이나 분위기 좋은 이탈리아 레스토랑에서 파스타를 즐깁니다. 류광수 씨는 가끔 귀찮은 일요일 저녁이면 아내와 함께 배달 앱으로 떡볶이나 족발을 시켜 먹으며 일주일의 피로를 풉니다.",
+    "family_persona": "류광수 씨는 집에서는 권위를 내려놓고 자녀들의 고민을 묵묵히 들어주는 다정한 아버지이자, 아내의 잔소리에도 허허 웃으며 맞장구치는 유순한 남편입니다. 류광수 씨는 가끔 정리정돈을 못 해 아내에게 핀잔을 듣기도 하지만, 특유의 온화함으로 집안의 분위기를 부드럽게 만드는 평화주의자입니다.",
+    "persona": "류광수 씨는 인문학적 통찰력과 유연한 리더십을 겸비한 물류 기업 임원이자, 가족과 자연을 사랑하는 여유로운 중년 남성입니다.",
+    "cultural_background": "마산합포구의 항구 도시 정서와 대학 시절 익힌 인문학적 소양이 어우러져, 겉으로는 온화하지만 내면에는 삶에 대한 깊은 성찰과 포용력을 지니고 있습니다.",
+    "skills_and_expertise": "물류 현장 노동자들의 정서를 세심히 살펴 갈등을 조율하는 유연한 리더십과 복잡한 운송 경로의 병목 현상을 빠르게 해결하는 실무 감각을 갖췄습니다.",
+    "skills_and_expertise_list": "['공급망 리스크 관리 및 최적화', '현장 중심의 갈등 중재 및 소통', '물류 센터 운영 효율화 전략', '인문학적 관점의 조직 문화 설계']",
+    "hobbies_and_interests": "주말이면 가족들과 무학산 둘레길을 느릿하게 걸으며 계절의 변화를 감상하고, 평일 저녁에는 동네 단골 이자카야에서 생맥주 한 잔과 함께 하루의 긴장을 내려놓습니다.",
+    "hobbies_and_interests_list": "['무학산 자락 숲길 산책', '유튜브를 통한 최신 건축 및 인테리어 영상 시청', '동네 목욕탕 온탕에서 즐기는 명상', '가족과 함께하는 정갈한 이탈리안 레스토랑 탐방']",
+    "career_goals_and_ambitions": "현장에서 쌓은 물류 운영 노하우를 체계적으로 정리해 후배들에게 전수하며, 사람이 중심이 되는 물류 생태계를 만드는 멘토가 되기를 희망합니다.",
+    "sex": "남자",
+    "age": 57,
+    "marital_status": "배우자있음",
+    "military_status": "비현역",
+    "family_type": "배우자·자녀와 거주",
+    "housing_type": "아파트",
+    "education_level": "4년제 대학교",
+    "bachelors_field": "예술·인문",
+    "occupation": "기업 고위 임원",
+    "district": "경상남-창원시 마산합포구",
+    "province": "경상남",
+    "country": "대한민국",
+    "idx": 18,
+    "persona_name": "류광수",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner",
+    "quota_label": "임원·대표이사·오너"
+  },
+  "guide": {
+    "study_id": "corp-llm-billing",
+    "solution_alternatives": [
+      "대안 1 (personal_sub_shadow): 직원 개인 구독(월 20달러) 각자 사용 또는 법인카드 실비 지원",
+      "대안 2 (team_enterprise_sub): 기업용 팀·엔터프라이즈 정액 구독(인당 월 20-25달러+, 학습 미사용·관리 콘솔 포함)",
+      "대안 3 (pure_api_payg): 전사 사내 시스템·게이트웨이를 통한 순수 API 종량제 직접 서빙",
+      "대안 4 (hybrid_sub_plus_api): 하이브리드 분리(인간 업무 보조 UI는 팀/엔터프라이즈 정액 구독, 사내 자동화·고객 서빙 백엔드만 API 키 분리)",
+      "대안 5 (no_adoption_or_block): 비용·보안 불확실성으로 도입 보류 또는 사내 차단 유지"
+    ],
+    "sections": [
+      {
+        "stage": "1_recent_experience",
+        "title": "최근 업무 중 AI 도구 활용 및 비용·보안 경험 회상 (해법 언급 금지)",
+        "questions": [
+          {
+            "id": "Q1",
+            "hypothesis_id": "H1",
+            "text": "가장 최근에 회사 업무나 팀 운영 과정에서 ChatGPT나 Claude 같은 생성형 AI 도구를 쓰거나 도입 논의가 나왔을 때를 떠올려 주세요. 어떤 계기로 시작했고 결제나 계정 관리는 어떻게 이뤄졌나요?"
+          }
+        ]
+      },
+      {
+        "stage": "2_awareness_and_pain",
+        "title": "과금 구조 및 적법 서빙·약관 제약 사전 인지 점검",
+        "questions": [
+          {
+            "id": "Q2",
+            "hypothesis_id": "H1",
+            "text": "현재 시점에서 정액 구독제와 종량제 API의 비용 차이, 그리고 개인·팀 구독 계정을 회사 시스템이나 여러 직원에게 연결해 쓸 때의 약관 및 보안 제약을 어느 정도 알고 계신가요?"
+          },
+          {
+            "id": "Q3",
+            "hypothesis_id": "H2",
+            "text": "지금 회사에서 AI 도구를 공식 도입하거나 확대할 때 본인 직급 입장에서 가장 걱정되는 걸림돌은 무엇인가요?"
+          }
+        ]
+      },
+      {
+        "stage": "3_fact_brief_and_alternatives",
+        "title": "사실 브리프(비용 현실 + 적법 서빙 경계) 제공 후 5개 대안 비교",
+        "questions": [
+          {
+            "id": "Q4",
+            "hypothesis_id": "H3",
+            "text": "헤비 사용 구간(코딩 에이전트·반복 자동화)에서는 동일 사용량 기준 API 비용이 월 정액 구독보다 수십 배에서 수백 배까지 늘어날 수 있는 반면, 라이트 사무직은 API가 더 저렴할 수 있고, 개인·팀 구독 공유나 백엔드 서빙은 약관 위반이며 대고객·사내 시스템 서빙은 API가 필요하다는 사실을 알고 난 뒤 기존 선택이나 도입 의향이 바뀌셨나요?"
+          },
+          {
+            "id": "Q5",
+            "hypothesis_id": "H4",
+            "text": "개인 구독 실비 지원, 기업용 팀·엔터프라이즈 정액 구독, 전사 순수 API 종량제, 하이브리드(사람은 팀 구독 + 서빙·자동화만 API), 도입 보류 중 현재 회사에 가장 현실적인 선택지와 절대 수용할 수 없는 조건을 말씀해 주세요."
+          }
+        ]
+      }
+    ]
+  },
+  "transcript_output_schema": {
+    "interview_id": "IDI-02",
+    "persona_idx": 18,
+    "persona_uuid": "472d701f5fa2413ca064f9489e5e1ad8",
+    "persona_name": "류광수",
+    "quota_segment": "exec_owner",
+    "stakeholder_group": "executive_owner",
+    "one_liner": "핵심 한마디 (응답자 원문 인용)",
+    "turns": [
+      {
+        "turn": 1,
+        "interviewer": "질문",
+        "respondent": "응답자 1인칭 발화",
+        "probe_reason": "왜 이 꼬리 질문을 던졌는가",
+        "codes": [
+          {
+            "type": "code|opportunity|caution|gap",
+            "label": "짧은 코드",
+            "quote": "발화 내 원문 인용"
+          }
+        ]
+      }
+    ],
+    "stance_summary": {
+      "adoption": "yes|maybe|no",
+      "conditions": [
+        "수용 조건"
+      ],
+      "dealbreakers": [
+        "거부선"
+      ],
+      "ungrounded_assumptions": [
+        "프로필에 없어 추정한 요소가 있으면 정직하게 기록"
+      ]
+    }
+  }
+}

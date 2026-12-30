@@ -1,0 +1,236 @@
+{
+  "mode": "quota_stratified",
+  "study_name": "en-daily-life",
+  "seed": 20261229,
+  "full_profile": true,
+  "generated_at": "2026-12-29T12:30:19.241933+00:00",
+  "output_jsonl": "examples/en-daily-life/personas/en-daily-life.jsonl",
+  "total_sampled": 200,
+  "quotas": [
+    {
+      "id": "US_18_24",
+      "label": "미국 18-24세",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "age_min": 18,
+        "age_max": 24
+      },
+      "requested_n": 20,
+      "sampled_n": 20,
+      "matched_population": 91408,
+      "total_population": 1000000,
+      "match_rate_pct": 9.141,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "US_single_25_39",
+      "label": "미국 25-39세 미혼",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "age_min": 25,
+        "age_max": 39,
+        "marital_status": "never_married"
+      },
+      "requested_n": 20,
+      "sampled_n": 20,
+      "matched_population": 100420,
+      "total_population": 1000000,
+      "match_rate_pct": 10.042,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "US_married_28_49",
+      "label": "미국 28-49세 기혼",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "age_min": 28,
+        "age_max": 49,
+        "marital_status": "married_present"
+      },
+      "requested_n": 20,
+      "sampled_n": 20,
+      "matched_population": 155129,
+      "total_population": 1000000,
+      "match_rate_pct": 15.513,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "US_service_shift",
+      "label": "미국 서비스·교대 근무",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "age_min": 18,
+        "age_max": 66,
+        "occupation_regex": "cashier|retail_sales|cook|waiter|food_service|nurs|personal_care|security_guard|customer_service|stocker"
+      },
+      "requested_n": 20,
+      "sampled_n": 20,
+      "matched_population": 79880,
+      "total_population": 1000000,
+      "match_rate_pct": 7.988,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "US_trades_driver",
+      "label": "미국 현장·운전직",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "age_min": 18,
+        "age_max": 68,
+        "occupation_regex": "driver|construction|carpenter|electrician|plumber|maintenance|mechanic|painter|laborer|janitor|cleaner"
+      },
+      "requested_n": 20,
+      "sampled_n": 20,
+      "matched_population": 79266,
+      "total_population": 1000000,
+      "match_rate_pct": 7.927,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "US_office_40_64",
+      "label": "미국 40-64세 사무·전문직",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "age_min": 40,
+        "age_max": 64,
+        "occupation_regex": "manager|accountant|teacher|analyst|software|administrative|engineer|human_resources|clerk"
+      },
+      "requested_n": 20,
+      "sampled_n": 20,
+      "matched_population": 83050,
+      "total_population": 1000000,
+      "match_rate_pct": 8.305,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "US_65plus",
+      "label": "미국 65세 이상",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-usa",
+      "filters": {
+        "age_min": 65
+      },
+      "requested_n": 20,
+      "sampled_n": 20,
+      "matched_population": 170292,
+      "total_population": 1000000,
+      "match_rate_pct": 17.029,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "SG_18_39",
+      "label": "싱가포르 18-39세",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-singapore",
+      "filters": {
+        "age_min": 18,
+        "age_max": 39
+      },
+      "requested_n": 15,
+      "sampled_n": 15,
+      "matched_population": 3630,
+      "total_population": 10000,
+      "match_rate_pct": 36.3,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "SG_40plus",
+      "label": "싱가포르 40세 이상",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-singapore",
+      "filters": {
+        "age_min": 40
+      },
+      "requested_n": 15,
+      "sampled_n": 15,
+      "matched_population": 6370,
+      "total_population": 10000,
+      "match_rate_pct": 63.7,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "IN_grad_18_39",
+      "label": "인도 대졸 18-39세",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-india",
+      "filters": {
+        "age_min": 18,
+        "age_max": 39,
+        "education_level": "Graduate & above"
+      },
+      "requested_n": 15,
+      "sampled_n": 15,
+      "matched_population": 585,
+      "total_population": 9999,
+      "match_rate_pct": 5.851,
+      "shortfall": 0,
+      "warning": null
+    },
+    {
+      "id": "IN_grad_40plus",
+      "label": "인도 대졸 40세 이상",
+      "stakeholder_group": "primary",
+      "source": "nemotron-personas-india",
+      "filters": {
+        "age_min": 40,
+        "education_level": "Graduate & above"
+      },
+      "requested_n": 15,
+      "sampled_n": 15,
+      "matched_population": 281,
+      "total_population": 9999,
+      "match_rate_pct": 2.81,
+      "shortfall": 0,
+      "warning": null
+    }
+  ],
+  "demographics": {
+    "n": 200,
+    "age_min": 18,
+    "age_max": 96,
+    "age_mean": 42.4,
+    "age_bands": {
+      "<35": 87,
+      "35-54": 65,
+      "55+": 48
+    },
+    "sex": {
+      "Male": 94,
+      "Female": 106
+    },
+    "province_top5": [
+      [
+        "unknown",
+        200
+      ]
+    ],
+    "quota_segments": {
+      "US_18_24": 20,
+      "US_single_25_39": 20,
+      "US_married_28_49": 20,
+      "US_service_shift": 20,
+      "US_trades_driver": 20,
+      "US_office_40_64": 20,
+      "US_65plus": 20,
+      "SG_18_39": 15,
+      "SG_40plus": 15,
+      "IN_grad_18_39": 15,
+      "IN_grad_40plus": 15
+    }
+  }
+}
